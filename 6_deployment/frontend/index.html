@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LangChain AI 助理（Vercel 網頁前端）</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      display: flex;
+      justify-content: center;
+      padding: 24px 16px;
+    }
+    .container {
+      width: 100%;
+      max-width: 720px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+    }
+    h1 { margin: 0 0 6px; font-size: 1.4rem; }
+    .subtitle { margin: 0 0 18px; color: var(--muted); font-size: 0.92rem; }
+    .config-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 16px;
+    }
+    label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 6px; }
+    input[type="url"], textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font: inherit;
+    }
+    textarea { min-height: 96px; resize: vertical; }
+    .actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    button {
+      background: var(--primary);
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      padding: 10px 20px;
+      font: inherit;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button:hover { background: var(--primary-hover); }
+    button:disabled { opacity: 0.6; cursor: not-allowed; }
+    .reply-box {
+      margin-top: 20px;
+      padding: 16px;
+      border-radius: 10px;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      white-space: pre-wrap;
+      line-height: 1.6;
+      display: none;
+    }
+    .error {
+      background: #fef2f2;
+      border-color: #fecaca;
+      color: #991b1b;
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <h1>LangChain AI 職場助理</h1>
+    <p class="subtitle">Vercel 靜態網頁前端 ＋ Python FastAPI 後端範例</p>
+
+    <div class="config-box">
+      <label for="apiUrl">後端 API 網址（部署到 Render 後請換成你的雲端網址）</label>
+      <input id="apiUrl" type="url" value="http://localhost:8000/api/chat" />
+    </div>
+
+    <label for="question">請輸入你的問題</label>
+    <textarea id="question" placeholder="例如：請幫我草擬一封禮貌婉拒報價過高的商務信件..."></textarea>
+
+    <div class="actions">
+      <button id="sendBtn" type="button">送出提問</button>
+    </div>
+
+    <div id="replyBox" class="reply-box" aria-live="polite"></div>
+  </main>
+
+  <script>
+    const apiUrlInput = document.getElementById("apiUrl");
+    const questionInput = document.getElementById("question");
+    const sendBtn = document.getElementById("sendBtn");
+    const replyBox = document.getElementById("replyBox");
+
+    sendBtn.addEventListener("click", async () => {
+      const apiUrl = apiUrlInput.value.trim();
+      const message = questionInput.value.trim();
+      if (!message) {
+        alert("請先輸入問題內容");
+        return;
+      }
+
+      sendBtn.disabled = true;
+      sendBtn.textContent = "思考中...";
+      replyBox.style.display = "block";
+      replyBox.classList.remove("error");
+      replyBox.textContent = "正在等待 Python 後端回覆...";
+
+      try {
+        const res = await fetch(apiUrl, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ message }),
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          throw new Error(data.detail || `HTTP ${res.status}`);
+        }
+        replyBox.textContent = data.reply;
+      } catch (err) {
+        replyBox.classList.add("error");
+        replyBox.textContent = `連線失敗：${err.message}\n請確認後端服務已啟動，且後端網址與 CORS 設定正確。`;
+      } finally {
+        sendBtn.disabled = false;
+        sendBtn.textContent = "送出提問";
+      }
+    });
+  </script>
+</body>
+</html>

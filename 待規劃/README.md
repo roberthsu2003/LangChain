@@ -1,4 +1,10 @@
-###  LangChain官方文件  
+[課程總覽](../README.md) › 待規劃課程草案
+
+[🏠 回課程總覽](../README.md)
+
+# 課程大綱與待規劃筆記
+
+###  LangChain 官方文件  
 - https://docs.langchain.com  
 -  裡面有 “Getting Started”, “Use   Cases”, “Cookbook”, 等模組化教學。
 - 可從 "Quickstart" 中的範例開始，每個單元都很適合當課堂小專案。  
@@ -19,9 +25,6 @@ https://github.com/langchain-ai/langgraph
 ## 上課流程規畫
 
 任務導向 + 實作範例的方式來降低學習門檻，同時引發動機。
-
-
-9 天 × 6 小時
 
 ## 設計原則：
 -	第一週：基礎語法與 AI 概念導入

@@ -1,4 +1,8 @@
-# 🤖 LangChain Chat Models Gradio 應用程式
+[課程總覽](../../README.md) › [第 4 章 聊天模型](../README.md) › Gradio 應用程式開發說明
+
+[⬅️ 返回第 4 章 聊天模型](../README.md)
+
+# LangChain Chat Models Gradio 應用程式
 
 ## 📋 專案概述
 
@@ -7,10 +11,9 @@
 ## 🎯 主要特色
 
 ### 🔄 多模型支援
-- **Ollama (llama3.2)** - 本地運行，免費使用
+- **Ollama (llama3.2)** - 本機運行，免費使用
 - **Google Gemini** - Google 的最新 AI 模型
 - **OpenAI GPT-4o-mini** - OpenAI 的高效模型
-- **Anthropic Claude** - Anthropic 的強大模型
 
 ### 🧠 智能對話管理
 - 完整的對話記憶功能

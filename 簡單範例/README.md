@@ -146,4 +146,4 @@ print(response.content)
 
 ---
 
-[⬅️ 上一章：第 8 章 代理與工具](../5_agents_and_tools/README.md) ｜ [🏠 回課程總覽](../README.md)
+[⬅️ 上一章：第 8 章 代理與工具](../5_agents_and_tools/README.md) ｜ [🏠 回課程總覽](../README.md) ｜ [下一章：第 10 章 實戰部署 ➔](../6_deployment/README.md)

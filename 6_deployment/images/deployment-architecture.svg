@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 1200 620"
+     width="100%" height="100%"
+     preserveAspectRatio="xMidYMid meet"
+     style="background-color: #fff"
+     font-family="system-ui, -apple-system, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif">
+  <title>Python × LangChain 雙前端部署架構圖（LINE 與 Vercel）</title>
+  <desc>展示使用者透過手機 LINE 聊天室或瀏覽器 Vercel 網頁前端，共同連線至雲端 Python FastAPI 與 LangChain 後端取得 AI 回覆的架構。</desc>
+  <rect width="100%" height="100%" fill="#FFFFFF" />
+
+  <defs>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#16A34A" />
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563EB" />
+    </marker>
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#7C3AED" />
+    </marker>
+  </defs>
+
+  <!-- 標題 -->
+  <text x="600" y="48" text-anchor="middle" font-size="26" font-weight="700" fill="#0F172A">Python × LangChain 雙前端實戰部署架構</text>
+  <text x="600" y="80" text-anchor="middle" font-size="15" fill="#475569">一套 Python FastAPI 後端同時支援 LINE 官方帳號與 Vercel 網頁前端</text>
+
+  <!-- 左欄：兩個前端 -->
+  <!-- 前端 1：LINE -->
+  <rect x="60" y="130" width="320" height="185" rx="16" fill="#F0FDF4" stroke="#22C55E" stroke-width="2" />
+  <rect x="60" y="130" width="320" height="48" rx="16" fill="#16A34A" />
+  <rect x="60" y="156" width="320" height="22" fill="#16A34A" />
+  <text x="220" y="160" text-anchor="middle" font-size="18" font-weight="700" fill="#FFFFFF">前端方案 1：LINE 官方帳號</text>
+  <text x="220" y="210" text-anchor="middle" font-size="15" font-weight="700" fill="#166534">LINE Messaging API</text>
+  <text x="220" y="238" text-anchor="middle" font-size="13" fill="#334155">學生在手機 LINE 聊天室輸入問題</text>
+  <text x="220" y="262" text-anchor="middle" font-size="13" fill="#334155">LINE 平台透過 Webhook 送出事件</text>
+  <text x="220" y="290" text-anchor="middle" font-size="12" font-weight="600" fill="#15803D">驗證 X-Line-Signature 簽章確保安全</text>
+
+  <!-- 前端 2：Vercel -->
+  <rect x="60" y="345" width="320" height="185" rx="16" fill="#EFF6FF" stroke="#3B82F6" stroke-width="2" />
+  <rect x="60" y="345" width="320" height="48" rx="16" fill="#1D4ED8" />
+  <rect x="60" y="371" width="320" height="22" fill="#1D4ED8" />
+  <text x="220" y="375" text-anchor="middle" font-size="18" font-weight="700" fill="#FFFFFF">前端方案 2：Vercel 網頁</text>
+  <text x="220" y="425" text-anchor="middle" font-size="15" font-weight="700" fill="#1E40AF">靜態 HTML / 網頁應用</text>
+  <text x="220" y="453" text-anchor="middle" font-size="13" fill="#334155">瀏覽器開啟 Vercel 免費託管網址</text>
+  <text x="220" y="477" text-anchor="middle" font-size="13" fill="#334155">透過 fetch() 呼叫後端 API</text>
+  <text x="220" y="505" text-anchor="middle" font-size="12" font-weight="600" fill="#1D4ED8">透過 CORS 跨來源設定授權存取</text>
+
+  <!-- 連線箭頭到中間後端 -->
+  <path d="M 385 222 L 475 265" fill="none" stroke="#16A34A" stroke-width="2.5" marker-start="url(#arrow-green)" marker-end="url(#arrow-green)" />
+  <text x="430" y="220" text-anchor="middle" font-size="12" font-weight="700" fill="#15803D">POST</text>
+  <text x="430" y="236" text-anchor="middle" font-size="11" fill="#15803D">/line/webhook</text>
+
+  <path d="M 385 438 L 475 395" fill="none" stroke="#2563EB" stroke-width="2.5" marker-start="url(#arrow-blue)" marker-end="url(#arrow-blue)" />
+  <text x="430" y="446" text-anchor="middle" font-size="12" font-weight="700" fill="#1D4ED8">POST</text>
+  <text x="430" y="462" text-anchor="middle" font-size="11" fill="#1D4ED8">/api/chat</text>
+
+  <!-- 中欄：Python 後端 -->
+  <rect x="480" y="155" width="370" height="350" rx="18" fill="#F8FAFC" stroke="#6366F1" stroke-width="2.5" />
+  <rect x="480" y="155" width="370" height="54" rx="18" fill="#4338CA" />
+  <rect x="480" y="187" width="370" height="22" fill="#4338CA" />
+  <text x="665" y="189" text-anchor="middle" font-size="18" font-weight="700" fill="#FFFFFF">Python 雲端後端（Render）</text>
+
+  <rect x="508" y="232" width="314" height="72" rx="10" fill="#FFFFFF" stroke="#C7D2FE" stroke-width="1.5" />
+  <text x="665" y="262" text-anchor="middle" font-size="15" font-weight="700" fill="#312E81">FastAPI 應用程式介面（API）</text>
+  <text x="665" y="286" text-anchor="middle" font-size="12" fill="#475569">統一接收 LINE Webhook 與網頁請求</text>
+
+  <rect x="508" y="320" width="314" height="76" rx="10" fill="#EEF2FF" stroke="#818CF8" stroke-width="1.5" />
+  <text x="665" y="350" text-anchor="middle" font-size="15" font-weight="700" fill="#3730A3">LangChain 核心邏輯</text>
+  <text x="665" y="374" text-anchor="middle" font-size="12" fill="#4338CA">提示樣板 ＋ 鏈（Chain）＋ RAG 知識庫</text>
+
+  <rect x="508" y="412" width="314" height="68" rx="10" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1.5" />
+  <text x="665" y="440" text-anchor="middle" font-size="14" font-weight="700" fill="#92400E">環境變數（Environment Variables）</text>
+  <text x="665" y="462" text-anchor="middle" font-size="12" fill="#78350F">安全保存 API 金鑰與 LINE Token</text>
+
+  <!-- 右欄：大型語言模型 -->
+  <line x1="855" y1="330" x2="915" y2="330" stroke="#7C3AED" stroke-width="3" marker-start="url(#arrow-purple)" marker-end="url(#arrow-purple)" />
+
+  <rect x="922" y="210" width="218" height="240" rx="16" fill="#F5F3FF" stroke="#8B5CF6" stroke-width="2" />
+  <text x="1031" y="254" text-anchor="middle" font-size="17" font-weight="700" fill="#4C1D95">大型語言模型（LLM）</text>
+  <rect x="944" y="278" width="174" height="66" rx="10" fill="#FFFFFF" stroke="#DDD6FE" stroke-width="1.5" />
+  <text x="1031" y="306" text-anchor="middle" font-size="14" font-weight="700" fill="#5B21B6">Google Gemini</text>
+  <text x="1031" y="328" text-anchor="middle" font-size="12" fill="#64748B">雲端推論（推薦部署用）</text>
+
+  <rect x="944" y="362" width="174" height="66" rx="10" fill="#FFFFFF" stroke="#DDD6FE" stroke-width="1.5" />
+  <text x="1031" y="390" text-anchor="middle" font-size="14" font-weight="700" fill="#5B21B6">OpenAI GPT</text>
+  <text x="1031" y="412" text-anchor="middle" font-size="12" fill="#64748B">依環境變數彈性切換</text>
+
+  <!-- 底部註記 -->
+  <text x="600" y="578" text-anchor="middle" font-size="14" fill="#64748B">本機開發可使用 ngrok 取得暫時 HTTPS 網址測試 LINE Webhook；正式上線再部署至 Render 與 Vercel</text>
+</svg>

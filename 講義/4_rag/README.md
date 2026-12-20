@@ -76,9 +76,15 @@ python case2_document_comparison_system.py # 案例 2（瀏覽器開啟 7861 連
 
 ### 1. 安裝必要套件
 
+在專案根目錄執行以下指令，安裝課程鎖定的套件版本：
+
 ```bash
-pip install langchain langchain-community langchain-huggingface chromadb sentence-transformers
+uv sync
 ```
+
+若使用 Conda 或 pip，請先啟用虛擬環境，再於專案根目錄執行 `pip install -r requirements.txt`。
+
+> 請勿單獨執行 `pip install langchain`。課程範例採用 LangChain 0.3 寫法，未指定版本會裝到 1.x，執行時會出現 `ModuleNotFoundError`。
 
 ### 2. 建立第一個 RAG 問答基礎流程
 

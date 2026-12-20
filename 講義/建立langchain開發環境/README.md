@@ -37,11 +37,15 @@
 4. **安裝 Miniconda**：Miniconda 是輕量級的 Python **套件管理（Package Management）** 與虛擬環境工具，請依指南完成安裝與初始化。
    - 參考指南：[Miniconda 基本設定與常用指令](https://github.com/roberthsu2003/python/tree/master/mini_conda)
 5. **下載課程專案**：連線至 GitHub，將本課程專案複製（Clone）到電腦的資料夾中，並用編輯器開啟該資料夾。
-6. **安裝課程所需的 Python 套件**：在編輯器的終端機（Terminal）切換至你的虛擬環境後，執行以下指令安裝 `langchain`、`python-dotenv` 與 `gradio`：
+6. **安裝課程所需的 Python 套件**：在編輯器的終端機（Terminal）切換至專案根目錄，依序建立 Python 3.11 虛擬環境、啟用環境，再安裝課程指定版本的套件：
 
 ```bash
-conda install langchain python-dotenv gradio -y
+conda create -n langchain python=3.11 -y
+conda activate langchain
+pip install -r requirements.txt
 ```
+
+> 請勿改用 `conda install langchain`。課程範例採用 LangChain 0.3 寫法，`requirements.txt` 已限制版本；未指定版本可能裝到 1.x，執行時會出現 `ModuleNotFoundError`。
 
 7. **安裝本機模型工具 Ollama**：若想在自己電腦離線執行 **大型語言模型（LLM）**，請安裝 Ollama：
    - [Ollama 官方下載頁面](https://ollama.com/download)
@@ -68,11 +72,15 @@ docker run -it --name langchain-dev -d roberthsu2003/conda_uv_npx
 ```
 
 5. **在容器內下載課程專案**：透過編輯器的 `Dev Containers` 功能連線進入 `langchain-dev` 容器後，連線 GitHub 並下載（Clone）本課程專案。
-6. **安裝課程所需的 Python 套件**：在容器內的終端機執行以下指令：
+6. **安裝課程所需的 Python 套件**：在容器內的終端機切換至專案根目錄，依序執行以下指令：
 
 ```bash
-conda install langchain python-dotenv gradio -y
+conda create -n langchain python=3.11 -y
+conda activate langchain
+pip install -r requirements.txt
 ```
+
+> 請勿改用 `conda install langchain`。課程範例採用 LangChain 0.3 寫法，`requirements.txt` 已限制版本；未指定版本可能裝到 1.x，執行時會出現 `ModuleNotFoundError`。
 
 7. **在本機電腦安裝 Ollama**：Ollama 建議直接安裝在你的主機電腦（而非容器內），以直接發揮電腦的顯示卡與記憶體效能：
    - [Ollama 官方下載頁面](https://ollama.com/download)

@@ -39,13 +39,8 @@
    # 使用 uv 同步依賴（推薦，會自動安裝 pyproject.toml 中的所有依賴）
    uv sync
    
-   # 或使用 pip 安裝
-   pip install gradio
-   pip install python-dotenv
-   pip install langchain-ollama
-   pip install langchain-openai
-   pip install langchain-anthropic
-   pip install langchain-google-genai
+   # 或在專案根目錄使用 pip 安裝相同版本範圍的套件
+   pip install -r requirements.txt
    ```
 
 4. **設定環境變數（重要）**

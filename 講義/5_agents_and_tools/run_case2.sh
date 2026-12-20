@@ -34,14 +34,14 @@ echo "檢查必要套件..."
 python3 -c "import langchain" 2>/dev/null
 if [ $? -ne 0 ]; then
     echo "❌ 錯誤：未安裝 langchain"
-    echo "請執行：pip install langchain langchain-openai langchain-community"
+    echo "請在專案根目錄執行：uv sync，並啟用 .venv 虛擬環境"
     exit 1
 fi
 
 python3 -c "import gradio" 2>/dev/null
 if [ $? -ne 0 ]; then
     echo "❌ 錯誤：未安裝 gradio"
-    echo "請執行：pip install gradio"
+    echo "請在專案根目錄執行：uv sync，並啟用 .venv 虛擬環境"
     exit 1
 fi
 

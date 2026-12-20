@@ -18,11 +18,15 @@ LangChain 的 **聊天模型（Chat Models）** 提供統一的呼叫介面。�
 
 ### 1. 安裝對應的模型整合套件
 
-依你預計使用的模型服務安裝套件：
+在專案根目錄執行以下指令，安裝課程鎖定的套件版本：
 
 ```bash
-pip install langchain-google-genai langchain-openai langchain-ollama python-dotenv
+uv sync
 ```
+
+若使用 Conda 或 pip，請先啟用虛擬環境，再於專案根目錄執行 `pip install -r requirements.txt`。
+
+> 請勿單獨執行 `pip install langchain`。課程範例採用 LangChain 0.3 寫法，未指定版本會裝到 1.x，執行時會出現 `ModuleNotFoundError`。
 
 ### 2. 申請應用程式介面（API）金鑰
 
@@ -190,9 +194,9 @@ if __name__ == "__main__":
    ```bash
    gcloud config set project <你的專案ID>
    ```
-6. 安裝 Python 套件：
+6. 確認已在專案根目錄安裝課程套件（已包含 Firestore 所需套件）：
    ```bash
-   pip install google-cloud-firestore langchain-google-firestore
+   uv sync
    ```
 
 </details>

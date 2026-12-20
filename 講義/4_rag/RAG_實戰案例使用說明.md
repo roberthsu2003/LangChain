@@ -78,16 +78,15 @@ python case2_document_comparison_system.py
 
 ### 必要套件
 
+在專案根目錄執行以下指令，安裝課程鎖定的套件版本：
+
 ```bash
-pip install langchain
-pip install langchain-community
-pip install langchain-ollama
-pip install langchain-huggingface
-pip install chromadb
-pip install gradio
-pip install sentence-transformers
-pip install python-dotenv
+uv sync
 ```
+
+若使用 Conda 或 pip，請先啟用虛擬環境，再於專案根目錄執行 `pip install -r requirements.txt`。
+
+> 請勿單獨執行 `pip install langchain`。課程範例採用 LangChain 0.3 寫法，未指定版本會裝到 1.x，執行時會出現 `ModuleNotFoundError`。
 
 ### 系統需求
 

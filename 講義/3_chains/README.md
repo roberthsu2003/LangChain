@@ -54,9 +54,15 @@ LangChain 使用 **LangChain 表達式語言（LCEL，LangChain Expression Langu
 
 ### 1. 確認必要套件與環境變數
 
+在專案根目錄執行以下指令，安裝課程鎖定的套件版本：
+
 ```bash
-pip install langchain langchain-ollama langchain-google-genai python-dotenv
+uv sync
 ```
+
+若使用 Conda 或 pip，請先啟用虛擬環境，再於專案根目錄執行 `pip install -r requirements.txt`。
+
+> 請勿單獨執行 `pip install langchain`。課程範例採用 LangChain 0.3 寫法，未指定版本會裝到 1.x，執行時會出現 `ModuleNotFoundError`。
 
 若使用 Gemini，請確認專案根目錄的 `.env` 檔案已設定 `GOOGLE_API_KEY`。
 

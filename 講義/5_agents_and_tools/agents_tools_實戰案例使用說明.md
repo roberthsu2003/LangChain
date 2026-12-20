@@ -32,24 +32,26 @@
 
 ### 1. 系統需求
 
-- Python 3.8 或以上
+- Python 3.11 或以上
 - 網路連線（用於 API 調用）
 - 至少 2GB 可用記憶體
 
 ### 2. 安裝必要套件
 
+在專案根目錄執行以下指令，安裝課程鎖定的套件版本（已包含案例 1 需要的 `tavily-python` 與 `wikipedia`）：
+
 ```bash
-# 基礎套件
-pip install langchain langchain-openai langchain-community python-dotenv
+uv sync
+```
 
-# Gradio 介面
-pip install gradio
+若使用 Conda 或 pip，請先啟用虛擬環境，再於專案根目錄執行 `pip install -r requirements.txt`。
 
-# 案例 1 額外需要的套件
-pip install tavily-python wikipedia
+> 請勿單獨執行 `pip install langchain`。課程範例採用 LangChain 0.3 寫法，未指定版本會裝到 1.x，執行時會出現 `ModuleNotFoundError`。
 
-# 檢查安裝
-python -c "import langchain, gradio; print('✅ 安裝成功')"
+安裝後執行以下指令檢查：
+
+```bash
+uv run python -c "import langchain, gradio; print('✅ 安裝成功')"
 ```
 
 ### 3. 設定環境變數
@@ -327,8 +329,10 @@ ModuleNotFoundError: No module named 'langchain'
 ```
 
 **解決方法：**
+在專案根目錄執行以下指令，並確認執行程式時使用的是專案的 `.venv` 環境：
+
 ```bash
-pip install langchain langchain-openai langchain-community gradio
+uv sync
 ```
 
 ---

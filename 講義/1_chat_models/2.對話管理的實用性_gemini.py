@@ -7,7 +7,7 @@ import time
 load_dotenv()
 
 # 建立一個 google 模型
-model = ChatGoogleGenerativeAI(model="gemini-2.5-flash")
+model = ChatGoogleGenerativeAI(model="gemini-flash-latest")
 
 def print_separator(title):
     """印出分隔線"""

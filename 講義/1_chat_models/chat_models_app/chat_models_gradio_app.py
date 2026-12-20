@@ -48,8 +48,8 @@ class ChatModelsManager:
         try:
             # Google Gemini 模型
             if os.getenv("GOOGLE_API_KEY"):
-                self.models["Gemini (gemini-2.5-flash)"] = ChatGoogleGenerativeAI(
-                    model="gemini-2.5-flash"
+                self.models["Gemini (gemini-flash-latest)"] = ChatGoogleGenerativeAI(
+                    model="gemini-flash-latest"
                 )
         except Exception as e:
             print(f"無法初始化 Gemini 模型: {e}")

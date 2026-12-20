@@ -43,16 +43,7 @@
    pip install -r requirements.txt
    ```
 
-4. **設定環境變數（重要）**
-   ```bash
-   # 如果遇到 VIRTUAL_ENV 警告，執行以下指令設定正確的環境變數
-   export VIRTUAL_ENV=/Users/roberthsu2003/Documents/GitHub/langchain_project/.venv
-   
-   # 或使用專案提供的設定腳本
-   ./setup_env.sh
-   ```
-
-3. **環境變數設定**
+4. **環境變數設定**
    在專案根目錄建立 `.env` 檔案：
    ```bash
    # Ollama (本地運行，不需要 API 金鑰)
@@ -69,7 +60,7 @@
    ANTHROPIC_API_KEY=your_anthropic_api_key_here
    ```
 
-4. **啟動 Ollama (如果使用 Ollama 模型)**
+5. **啟動 Ollama (如果使用 Ollama 模型)**
    ```bash
    # 安裝並啟動 Ollama
    ollama serve

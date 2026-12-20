@@ -46,7 +46,7 @@ def build_chain():
     if not api_key:
         raise RuntimeError("尚未設定 GOOGLE_API_KEY 環境變數")
 
-    model_name = os.getenv("GEMINI_MODEL", "gemini-2.5-flash")
+    model_name = os.getenv("GEMINI_MODEL", "gemini-flash-latest")
     llm = ChatGoogleGenerativeAI(model=model_name, google_api_key=api_key)
     prompt = ChatPromptTemplate.from_messages(
         [

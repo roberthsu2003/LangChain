@@ -59,7 +59,7 @@ from langchain_google_genai import ChatGoogleGenerativeAI
 
 load_dotenv()  # 讀取 .env 中的 GOOGLE_API_KEY
 
-model = ChatGoogleGenerativeAI(model="gemini-2.5-flash")
+model = ChatGoogleGenerativeAI(model="gemini-flash-latest")
 result = model.invoke("81除以9的答案是?")
 print(result.content)
 ```

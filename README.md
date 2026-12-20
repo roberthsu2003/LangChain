@@ -25,7 +25,7 @@
 | 章節 | 主題 | 說明 | 完成後會看到 |
 | :--- | :--- | :--- | :--- |
 | **第 0 章** | [何謂 AI 代理](./何謂AIAgent/README.md) | 認識 **工作流（Workflow）** 與 **代理（Agent）** 的核心差異與常見架構模式 | 能分辨固定流程與自主決策代理的適用情境 |
-| **第 1 章** | [建立 LangChain 開發環境](./建立langchain開發環境/README.md) | 使用 Miniconda 或 Docker 建置 Python、LangChain 與本機模型環境 | 電腦可成功執行 Python 並匯入 LangChain 套件 |
+| **第 1 章** | [建立 LangChain 開發環境](./建立langchain開發環境/README.md) | 使用 Miniconda、Docker 或 uv 建置 Python、LangChain 與本機模型環境 | 電腦可成功執行 Python 並匯入 LangChain 套件 |
 
 ### 階段 2：核心元件操作
 

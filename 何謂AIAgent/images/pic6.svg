@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 1200 620"
+     width="100%" height="100%"
+     preserveAspectRatio="xMidYMid meet"
+     style="background-color: #fff"
+     font-family="system-ui, -apple-system, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif">
+  <title>工作流模式 4：協調者與工作者（Orchestrator-Workers）</title>
+  <desc>展示協調者模型依據具體輸入動態拆解子任務，指派給多個工作者模型執行後再由整合器彙整結果。</desc>
+  <rect width="100%" height="100%" fill="#FFFFFF" />
+
+  <defs>
+    <marker id="arrow-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569" />
+    </marker>
+  </defs>
+
+  <!-- 標題 -->
+  <text x="600" y="48" text-anchor="middle" font-size="26" font-weight="700" fill="#0F172A">工作流 4：協調者與工作者（Orchestrator-Workers）</text>
+  <text x="600" y="80" text-anchor="middle" font-size="15" fill="#475569">子任務不是事先寫死的，而是由協調者模型根據實際輸入動態拆解並指派</text>
+
+  <!-- 主流程框 -->
+  <rect x="60" y="115" width="1080" height="295" rx="18" fill="#F8FAFC" stroke="#94A3B8" stroke-width="2" />
+
+  <!-- In -->
+  <rect x="88" y="235" width="84" height="56" rx="28" fill="#DCFCE7" stroke="#22C55E" stroke-width="2" />
+  <text x="130" y="269" text-anchor="middle" font-size="15" font-weight="700" fill="#166534">輸入</text>
+  <line x1="176" y1="263" x2="215" y2="263" stroke="#475569" stroke-width="2.5" marker-end="url(#arrow-dark)" />
+
+  <!-- Orchestrator -->
+  <rect x="222" y="213" width="210" height="100" rx="14" fill="#E0F2FE" stroke="#0284C7" stroke-width="2.5" />
+  <text x="327" y="255" text-anchor="middle" font-size="17" font-weight="700" fill="#0369A1">協調者模型</text>
+  <text x="327" y="282" text-anchor="middle" font-size="13" fill="#0C4A6E">Orchestrator 動態拆解任務</text>
+
+  <!-- 動態分派線 -->
+  <path d="M 436 245 L 485 245 L 485 172 L 525 172" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow-dark)" />
+  <line x1="436" y1="263" x2="525" y2="263" stroke="#475569" stroke-width="2.5" marker-end="url(#arrow-dark)" />
+  <path d="M 436 281 L 485 281 L 485 354 L 525 354" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow-dark)" />
+
+  <!-- 三個工作者 -->
+  <rect x="532" y="138" width="205" height="68" rx="12" fill="#EDE9FE" stroke="#8B5CF6" stroke-width="2" />
+  <text x="634" y="168" text-anchor="middle" font-size="15" font-weight="700" fill="#4C1D95">工作者 LLM 1</text>
+  <text x="634" y="190" text-anchor="middle" font-size="12" fill="#5B21B6">執行指派的子任務 1</text>
+
+  <rect x="532" y="229" width="205" height="68" rx="12" fill="#EDE9FE" stroke="#8B5CF6" stroke-width="2" />
+  <text x="634" y="259" text-anchor="middle" font-size="15" font-weight="700" fill="#4C1D95">工作者 LLM 2</text>
+  <text x="634" y="281" text-anchor="middle" font-size="12" fill="#5B21B6">執行指派的子任務 2</text>
+
+  <rect x="532" y="320" width="205" height="68" rx="12" fill="#EDE9FE" stroke="#8B5CF6" stroke-width="2" />
+  <text x="634" y="350" text-anchor="middle" font-size="15" font-weight="700" fill="#4C1D95">工作者 LLM 3</text>
+  <text x="634" y="372" text-anchor="middle" font-size="12" fill="#5B21B6">執行指派的子任務 3</text>
+
+  <!-- 匯整到 Synthesizer -->
+  <path d="M 741 172 L 785 172 L 785 245 L 818 245" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow-dark)" />
+  <line x1="741" y1="263" x2="818" y2="263" stroke="#475569" stroke-width="2.5" marker-end="url(#arrow-dark)" />
+  <path d="M 741 354 L 785 354 L 785 281 L 818 281" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow-dark)" />
+
+  <rect x="825" y="213" width="190" height="100" rx="14" fill="#E0F2FE" stroke="#0284C7" stroke-width="2.5" />
+  <text x="920" y="255" text-anchor="middle" font-size="17" font-weight="700" fill="#0369A1">整合器</text>
+  <text x="920" y="282" text-anchor="middle" font-size="13" fill="#0C4A6E">Synthesizer 統整成品</text>
+
+  <line x1="1020" y1="263" x2="1046" y2="263" stroke="#475569" stroke-width="2.5" marker-end="url(#arrow-dark)" />
+
+  <!-- Out -->
+  <rect x="1052" y="235" width="72" height="56" rx="28" fill="#DBEAFE" stroke="#3B82F6" stroke-width="2" />
+  <text x="1088" y="269" text-anchor="middle" font-size="15" font-weight="700" fill="#1E40AF">輸出</text>
+
+  <!-- 案例卡片 -->
+  <rect x="60" y="434" width="1080" height="142" rx="14" fill="#FEF3C7" stroke="#F59E0B" stroke-width="2" />
+  <text x="95" y="470" font-size="17" font-weight="700" fill="#92400E">職場應用案例</text>
+  <text x="95" y="504" font-size="14" fill="#78350F">1. 跨檔案程式開發：每次需修改的檔案數量與細節都依具體需求而定，由協調者動態分配修改任務。</text>
+  <text x="95" y="536" font-size="14" fill="#78350F">2. 多來源研究搜尋：視主題需要從多個不同來源收集資訊並分析，再彙整成一份完整研究報告。</text>
+</svg>

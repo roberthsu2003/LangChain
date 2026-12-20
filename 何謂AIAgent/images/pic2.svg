@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 1200 620"
+     width="100%" height="100%"
+     preserveAspectRatio="xMidYMid meet"
+     style="background-color: #fff"
+     font-family="system-ui, -apple-system, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif">
+  <title>基本構成元素：增強型大型語言模型（Augmented LLM）</title>
+  <desc>展示增強型大型語言模型結合檢索、工具呼叫與記憶讀寫能力，接收輸入並產生輸出。</desc>
+  <rect width="100%" height="100%" fill="#FFFFFF" />
+
+  <defs>
+    <marker id="arrow-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569" />
+    </marker>
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#6366F1" />
+    </marker>
+  </defs>
+
+  <!-- 標題 -->
+  <text x="600" y="50" text-anchor="middle" font-size="26" font-weight="700" fill="#0F172A">基本構成元素：增強型大型語言模型（Augmented LLM）</text>
+  <text x="600" y="82" text-anchor="middle" font-size="15" fill="#475569">單純的語言模型只能對文字接龍；加上「檢索、工具、記憶」三種能力後，才具備實戰能力</text>
+
+  <!-- 輸入 -->
+  <rect x="65" y="290" width="130" height="72" rx="36" fill="#DCFCE7" stroke="#22C55E" stroke-width="2" />
+  <text x="130" y="324" text-anchor="middle" font-size="16" font-weight="700" fill="#166534">輸入（In）</text>
+  <text x="130" y="346" text-anchor="middle" font-size="12" fill="#15803D">問題／資料</text>
+
+  <line x1="200" y1="326" x2="268" y2="326" stroke="#475569" stroke-width="2.5" marker-end="url(#arrow-dark)" />
+
+  <!-- 中央外框：Augmented LLM -->
+  <rect x="275" y="125" width="650" height="430" rx="20" fill="#F8FAFC" stroke="#94A3B8" stroke-width="2" />
+  <rect x="300" y="108" width="310" height="36" rx="18" fill="#475569" />
+  <text x="455" y="131" text-anchor="middle" font-size="14" font-weight="700" fill="#FFFFFF">增強型大型語言模型（Augmented LLM）</text>
+
+  <!-- 核心 LLM -->
+  <rect x="470" y="168" width="260" height="90" rx="14" fill="#EDE9FE" stroke="#8B5CF6" stroke-width="2.5" />
+  <text x="600" y="208" text-anchor="middle" font-size="19" font-weight="700" fill="#4C1D95">大型語言模型（LLM）</text>
+  <text x="600" y="236" text-anchor="middle" font-size="13" fill="#5B21B6">負責理解指令、思考與生成內容</text>
+
+  <!-- 雙向連線至三大增強元件 -->
+  <!-- 左：Retrieval -->
+  <path d="M 520 262 L 520 330 L 390 330 L 390 400" fill="none" stroke="#6366F1" stroke-width="2.5" marker-start="url(#arrow-purple)" marker-end="url(#arrow-purple)" />
+  <rect x="345" y="312" width="140" height="30" rx="6" fill="#FFFFFF" stroke="#E2E8F0" />
+  <text x="415" y="332" text-anchor="middle" font-size="12" font-weight="600" fill="#334155">查詢 / 取得結果</text>
+
+  <rect x="300" y="408" width="180" height="106" rx="12" fill="#E0F2FE" stroke="#0284C7" stroke-width="2" />
+  <text x="390" y="444" text-anchor="middle" font-size="16" font-weight="700" fill="#0369A1">檢索（Retrieval）</text>
+  <text x="390" y="472" text-anchor="middle" font-size="12" fill="#0C4A6E">搜尋公司知識庫</text>
+  <text x="390" y="492" text-anchor="middle" font-size="12" fill="#0C4A6E">或向量資料庫</text>
+
+  <!-- 中：Tools -->
+  <line x1="600" y1="264" x2="600" y2="400" stroke="#6366F1" stroke-width="2.5" marker-start="url(#arrow-purple)" marker-end="url(#arrow-purple)" />
+  <rect x="530" y="312" width="140" height="30" rx="6" fill="#FFFFFF" stroke="#E2E8F0" />
+  <text x="600" y="332" text-anchor="middle" font-size="12" font-weight="600" fill="#334155">呼叫 / 回傳執行</text>
+
+  <rect x="510" y="408" width="180" height="106" rx="12" fill="#FEF3C7" stroke="#D97706" stroke-width="2" />
+  <text x="600" y="444" text-anchor="middle" font-size="16" font-weight="700" fill="#92400E">工具（Tools）</text>
+  <text x="600" y="472" text-anchor="middle" font-size="12" fill="#78350F">呼叫外部 API、</text>
+  <text x="600" y="492" text-anchor="middle" font-size="12" fill="#78350F">寄信或查詢資料庫</text>
+
+  <!-- 右：Memory -->
+  <path d="M 680 262 L 680 330 L 810 330 L 810 400" fill="none" stroke="#6366F1" stroke-width="2.5" marker-start="url(#arrow-purple)" marker-end="url(#arrow-purple)" />
+  <rect x="715" y="312" width="140" height="30" rx="6" fill="#FFFFFF" stroke="#E2E8F0" />
+  <text x="785" y="332" text-anchor="middle" font-size="12" font-weight="600" fill="#334155">讀取 / 寫入記憶</text>
+
+  <rect x="720" y="408" width="180" height="106" rx="12" fill="#E0E7FF" stroke="#4F46E5" stroke-width="2" />
+  <text x="810" y="444" text-anchor="middle" font-size="16" font-weight="700" fill="#3730A3">記憶（Memory）</text>
+  <text x="810" y="472" text-anchor="middle" font-size="12" fill="#312E81">保存對話歷史與</text>
+  <text x="810" y="492" text-anchor="middle" font-size="12" fill="#312E81">使用者偏好狀態</text>
+
+  <!-- 輸出 -->
+  <line x1="930" y1="326" x2="998" y2="326" stroke="#475569" stroke-width="2.5" marker-end="url(#arrow-dark)" />
+  <rect x="1005" y="290" width="130" height="72" rx="36" fill="#DBEAFE" stroke="#3B82F6" stroke-width="2" />
+  <text x="1070" y="324" text-anchor="middle" font-size="16" font-weight="700" fill="#1E40AF">輸出（Out）</text>
+  <text x="1070" y="346" text-anchor="middle" font-size="12" fill="#1D4ED8">答案／動作</text>
+</svg>

@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 1200 620"
+     width="100%" height="100%"
+     preserveAspectRatio="xMidYMid meet"
+     style="background-color: #fff"
+     font-family="system-ui, -apple-system, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif">
+  <title>工作流模式 2：路徑選擇（Routing）</title>
+  <desc>展示先由路由器模型對輸入進行分類，再將請求導向最適合的專屬後續任務。</desc>
+  <rect width="100%" height="100%" fill="#FFFFFF" />
+
+  <defs>
+    <marker id="arrow-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569" />
+    </marker>
+  </defs>
+
+  <!-- 標題 -->
+  <text x="600" y="48" text-anchor="middle" font-size="26" font-weight="700" fill="#0F172A">工作流 2：路徑選擇（Routing）</text>
+  <text x="600" y="80" text-anchor="middle" font-size="15" fill="#475569">先對輸入內容進行分類，再精準導向對應的專屬處理流程</text>
+
+  <!-- 主流程框 -->
+  <rect x="60" y="115" width="1080" height="295" rx="18" fill="#F8FAFC" stroke="#94A3B8" stroke-width="2" />
+
+  <!-- In -->
+  <rect x="95" y="235" width="90" height="56" rx="28" fill="#DCFCE7" stroke="#22C55E" stroke-width="2" />
+  <text x="140" y="269" text-anchor="middle" font-size="15" font-weight="700" fill="#166534">輸入</text>
+  <line x1="190" y1="263" x2="245" y2="263" stroke="#475569" stroke-width="2.5" marker-end="url(#arrow-dark)" />
+
+  <!-- Router -->
+  <rect x="252" y="213" width="210" height="100" rx="14" fill="#E0E7FF" stroke="#4F46E5" stroke-width="2.5" />
+  <text x="357" y="255" text-anchor="middle" font-size="17" font-weight="700" fill="#312E81">分類路由器</text>
+  <text x="357" y="282" text-anchor="middle" font-size="13" fill="#4338CA">LLM Router 判斷類型</text>
+
+  <!-- 分支箭頭 -->
+  <line x1="468" y1="245" x2="600" y2="178" stroke="#475569" stroke-width="2.5" marker-end="url(#arrow-dark)" />
+  <text x="530" y="198" text-anchor="middle" font-size="12" font-weight="600" fill="#1E40AF">路徑 1</text>
+
+  <line x1="468" y1="263" x2="600" y2="263" stroke="#475569" stroke-width="2.5" marker-end="url(#arrow-dark)" />
+  <text x="534" y="254" text-anchor="middle" font-size="12" font-weight="600" fill="#1E40AF">路徑 2</text>
+
+  <line x1="468" y1="281" x2="600" y2="348" stroke="#475569" stroke-width="2.5" marker-end="url(#arrow-dark)" />
+  <text x="530" y="334" text-anchor="middle" font-size="12" font-weight="600" fill="#1E40AF">路徑 3</text>
+
+  <!-- 三條處理路徑 -->
+  <rect x="608" y="138" width="260" height="68" rx="12" fill="#EDE9FE" stroke="#8B5CF6" stroke-width="2" />
+  <text x="738" y="168" text-anchor="middle" font-size="15" font-weight="700" fill="#4C1D95">專屬流程 1（一般諮詢）</text>
+  <text x="738" y="190" text-anchor="middle" font-size="12" fill="#5B21B6">由輕量快速模型回覆</text>
+
+  <rect x="608" y="229" width="260" height="68" rx="12" fill="#EDE9FE" stroke="#8B5CF6" stroke-width="2" />
+  <text x="738" y="259" text-anchor="middle" font-size="15" font-weight="700" fill="#4C1D95">專屬流程 2（帳款問題）</text>
+  <text x="738" y="281" text-anchor="middle" font-size="12" fill="#5B21B6">串接帳務規則與查詢工具</text>
+
+  <rect x="608" y="320" width="260" height="68" rx="12" fill="#EDE9FE" stroke="#8B5CF6" stroke-width="2" />
+  <text x="738" y="350" text-anchor="middle" font-size="15" font-weight="700" fill="#4C1D95">專屬流程 3（技術支援）</text>
+  <text x="738" y="372" text-anchor="middle" font-size="12" fill="#5B21B6">交由高推理能力模型處理</text>
+
+  <!-- 匯出到 Out -->
+  <path d="M 872 172 L 935 172 L 935 263 L 990 263" fill="none" stroke="#475569" stroke-width="2" />
+  <line x1="872" y1="263" x2="990" y2="263" stroke="#475569" stroke-width="2.5" marker-end="url(#arrow-dark)" />
+  <path d="M 872 354 L 935 354 L 935 263" fill="none" stroke="#475569" stroke-width="2" />
+
+  <rect x="998" y="235" width="105" height="56" rx="28" fill="#DBEAFE" stroke="#3B82F6" stroke-width="2" />
+  <text x="1050" y="269" text-anchor="middle" font-size="15" font-weight="700" fill="#1E40AF">輸出</text>
+
+  <!-- 案例卡片 -->
+  <rect x="60" y="434" width="1080" height="142" rx="14" fill="#FEF3C7" stroke="#F59E0B" stroke-width="2" />
+  <text x="95" y="470" font-size="17" font-weight="700" fill="#92400E">職場應用案例</text>
+  <text x="95" y="504" font-size="14" fill="#78350F">1. 客服工單分流：將來信分類為「一般諮詢」、「帳務退費」或「技術支援」，並轉交對應處理流程。</text>
+  <text x="95" y="536" font-size="14" fill="#78350F">2. 模型成本最佳化：簡單常見問題路由給較小且快速的模型，複雜罕見問題才交給高階模型。</text>
+</svg>

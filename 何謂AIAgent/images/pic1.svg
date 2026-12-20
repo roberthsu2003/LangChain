@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 1200 620"
+     width="100%" height="100%"
+     preserveAspectRatio="xMidYMid meet"
+     style="background-color: #fff"
+     font-family="system-ui, -apple-system, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif">
+  <title>代理系統（Agentic Systems）分類：工作流與代理</title>
+  <desc>比較工作流（預先定義固定路徑）與代理（由大型語言模型動態引導流程與工具使用並自主決定完成任務）。</desc>
+  <rect width="100%" height="100%" fill="#FFFFFF" />
+
+  <defs>
+    <marker id="arrow-gray" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748B" />
+    </marker>
+  </defs>
+
+  <!-- 頂層標題 -->
+  <text x="600" y="52" text-anchor="middle" font-size="26" font-weight="700" fill="#0F172A">代理系統（Agentic Systems）的兩種架構</text>
+  <text x="600" y="84" text-anchor="middle" font-size="15" fill="#475569">依任務步驟是否固定，可分為「工作流」與「代理」兩大類</text>
+
+  <!-- 頂層母節點 -->
+  <rect x="420" y="118" width="360" height="84" rx="42" fill="#EEF2FF" stroke="#6366F1" stroke-width="2.5" />
+  <text x="600" y="155" text-anchor="middle" font-size="19" font-weight="700" fill="#312E81">代理系統（Agentic Systems）</text>
+  <text x="600" y="182" text-anchor="middle" font-size="14" fill="#4338CA">智慧自動化系統設計總稱</text>
+
+  <!-- 分支線 -->
+  <path d="M 600 202 L 600 245 L 320 245 L 320 285" fill="none" stroke="#64748B" stroke-width="2.5" marker-end="url(#arrow-gray)" />
+  <path d="M 600 202 L 600 245 L 880 245 L 880 285" fill="none" stroke="#64748B" stroke-width="2.5" marker-end="url(#arrow-gray)" />
+
+  <!-- 左側：工作流 -->
+  <rect x="90" y="295" width="460" height="260" rx="18" fill="#EFF6FF" stroke="#3B82F6" stroke-width="2.5" />
+  <rect x="90" y="295" width="460" height="58" rx="18" fill="#1D4ED8" />
+  <rect x="90" y="331" width="460" height="22" fill="#1D4ED8" />
+  <text x="320" y="332" text-anchor="middle" font-size="20" font-weight="700" fill="#FFFFFF">工作流（Workflows）</text>
+
+  <text x="320" y="395" text-anchor="middle" font-size="16" font-weight="700" fill="#1E3A8A">有預先定義的固定路徑</text>
+  <text x="320" y="430" text-anchor="middle" font-size="14" fill="#334155">由開發者事先寫好執行順序與條件，</text>
+  <text x="320" y="454" text-anchor="middle" font-size="14" fill="#334155">模型只在特定節點負責處理文字或分類。</text>
+  <rect x="140" y="484" width="360" height="44" rx="10" fill="#DBEAFE" />
+  <text x="320" y="511" text-anchor="middle" font-size="13" font-weight="600" fill="#1E40AF">特性：結果穩定、成本較低、容易預測</text>
+
+  <!-- 右側：代理 -->
+  <rect x="650" y="295" width="460" height="260" rx="18" fill="#ECFDF5" stroke="#10B981" stroke-width="2.5" />
+  <rect x="650" y="295" width="460" height="58" rx="18" fill="#059669" />
+  <rect x="650" y="331" width="460" height="22" fill="#059669" />
+  <text x="880" y="332" text-anchor="middle" font-size="20" font-weight="700" fill="#FFFFFF">代理（Agents）</text>
+
+  <text x="880" y="395" text-anchor="middle" font-size="16" font-weight="700" fill="#065F46">由模型動態決定流程與工具使用</text>
+  <text x="880" y="430" text-anchor="middle" font-size="14" fill="#334155">大型語言模型（LLM）在執行任務時，</text>
+  <text x="880" y="454" text-anchor="middle" font-size="14" fill="#334155">自主規劃下一步、呼叫工具並依回饋調整。</text>
+  <rect x="700" y="484" width="360" height="44" rx="10" fill="#D1FAE5" />
+  <text x="880" y="511" text-anchor="middle" font-size="13" font-weight="600" fill="#065F46">特性：高度彈性、可應對步驟不固定的開放問題</text>
+</svg>

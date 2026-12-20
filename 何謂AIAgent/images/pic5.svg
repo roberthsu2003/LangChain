@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 1200 620"
+     width="100%" height="100%"
+     preserveAspectRatio="xMidYMid meet"
+     style="background-color: #fff"
+     font-family="system-ui, -apple-system, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif">
+  <title>工作流模式 3：平行處理（Parallelization）</title>
+  <desc>展示多個語言模型同時執行任務，再透過彙整器整合輸出的分段處理與投票機制。</desc>
+  <rect width="100%" height="100%" fill="#FFFFFF" />
+
+  <defs>
+    <marker id="arrow-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569" />
+    </marker>
+  </defs>
+
+  <!-- 標題 -->
+  <text x="600" y="48" text-anchor="middle" font-size="26" font-weight="700" fill="#0F172A">工作流 3：平行處理（Parallelization）</text>
+  <text x="600" y="80" text-anchor="middle" font-size="15" fill="#475569">同時向多個模型發送任務並透過程式彙整結果，兼顧執行速度與判斷準確度</text>
+
+  <!-- 主流程框 -->
+  <rect x="60" y="115" width="1080" height="295" rx="18" fill="#F8FAFC" stroke="#94A3B8" stroke-width="2" />
+
+  <!-- In -->
+  <rect x="95" y="235" width="90" height="56" rx="28" fill="#DCFCE7" stroke="#22C55E" stroke-width="2" />
+  <text x="140" y="269" text-anchor="middle" font-size="15" font-weight="700" fill="#166534">輸入</text>
+
+  <!-- 同時分派 -->
+  <path d="M 190 263 L 260 263 L 330 172" fill="none" stroke="#475569" stroke-width="2.5" marker-end="url(#arrow-dark)" />
+  <line x1="190" y1="263" x2="330" y2="263" stroke="#475569" stroke-width="2.5" marker-end="url(#arrow-dark)" />
+  <path d="M 190 263 L 260 263 L 330 354" fill="none" stroke="#475569" stroke-width="2.5" marker-end="url(#arrow-dark)" />
+  <text x="235" y="310" text-anchor="middle" font-size="12" font-weight="600" fill="#475569">同時傳送</text>
+
+  <!-- 三個平行 LLM -->
+  <rect x="338" y="138" width="240" height="68" rx="12" fill="#EDE9FE" stroke="#8B5CF6" stroke-width="2" />
+  <text x="458" y="168" text-anchor="middle" font-size="15" font-weight="700" fill="#4C1D95">LLM 呼叫 1</text>
+  <text x="458" y="190" text-anchor="middle" font-size="12" fill="#5B21B6">任務面向 A / 評估實例 1</text>
+
+  <rect x="338" y="229" width="240" height="68" rx="12" fill="#EDE9FE" stroke="#8B5CF6" stroke-width="2" />
+  <text x="458" y="259" text-anchor="middle" font-size="15" font-weight="700" fill="#4C1D95">LLM 呼叫 2</text>
+  <text x="458" y="281" text-anchor="middle" font-size="12" fill="#5B21B6">任務面向 B / 評估實例 2</text>
+
+  <rect x="338" y="320" width="240" height="68" rx="12" fill="#EDE9FE" stroke="#8B5CF6" stroke-width="2" />
+  <text x="458" y="350" text-anchor="middle" font-size="15" font-weight="700" fill="#4C1D95">LLM 呼叫 3</text>
+  <text x="458" y="372" text-anchor="middle" font-size="12" fill="#5B21B6">任務面向 C / 評估實例 3</text>
+
+  <!-- 彙整連線 -->
+  <path d="M 582 172 L 645 172 L 695 245" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow-dark)" />
+  <line x1="582" y1="263" x2="695" y2="263" stroke="#475569" stroke-width="2.5" marker-end="url(#arrow-dark)" />
+  <path d="M 582 354 L 645 354 L 695 281" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow-dark)" />
+
+  <!-- Aggregator -->
+  <rect x="702" y="213" width="220" height="100" rx="14" fill="#E0F2FE" stroke="#0284C7" stroke-width="2.5" />
+  <text x="812" y="255" text-anchor="middle" font-size="17" font-weight="700" fill="#0369A1">彙整器（Aggregator）</text>
+  <text x="812" y="282" text-anchor="middle" font-size="13" fill="#0C4A6E">程式化整合或投票表決</text>
+
+  <line x1="928" y1="263" x2="988" y2="263" stroke="#475569" stroke-width="2.5" marker-end="url(#arrow-dark)" />
+
+  <!-- Out -->
+  <rect x="995" y="235" width="105" height="56" rx="28" fill="#DBEAFE" stroke="#3B82F6" stroke-width="2" />
+  <text x="1047" y="269" text-anchor="middle" font-size="15" font-weight="700" fill="#1E40AF">輸出</text>
+
+  <!-- 案例卡片 -->
+  <rect x="60" y="434" width="1080" height="148" rx="14" fill="#FEF3C7" stroke="#F59E0B" stroke-width="2" />
+  <text x="95" y="468" font-size="17" font-weight="700" fill="#92400E">兩種用法與職場案例</text>
+  <text x="95" y="500" font-size="14" fill="#78350F">• 分段處理（Sectioning）：一個模型實例負責回答使用者提問，另一個模型同時檢查內容是否合規，比單一模型兼顧更有效率。</text>
+  <text x="95" y="532" font-size="14" fill="#78350F">• 投票機制（Voting）：對同一份審查任務執行多次運算，透過多數決提升判斷準確率。</text>
+</svg>

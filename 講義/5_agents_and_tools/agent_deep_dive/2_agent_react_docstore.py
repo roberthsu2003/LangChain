@@ -1,13 +1,12 @@
 import os
 
 from dotenv import load_dotenv
-from langchain import hub
 from langchain.agents import AgentExecutor, create_react_agent
 from langchain.chains import create_history_aware_retriever, create_retrieval_chain
 from langchain.chains.combine_documents import create_stuff_documents_chain
 from langchain_community.vectorstores import Chroma
 from langchain_core.messages import AIMessage, HumanMessage
-from langchain_core.prompts import ChatPromptTemplate, MessagesPlaceholder
+from langchain_core.prompts import ChatPromptTemplate, MessagesPlaceholder, PromptTemplate
 from langchain_core.tools import Tool
 from langchain_openai import ChatOpenAI, OpenAIEmbeddings
 
@@ -103,7 +102,28 @@ rag_chain = create_retrieval_chain(
 
 # 設定具有文檔存儲檢索器的 ReAct Agent
 # 載入 ReAct Docstore Prompt
-react_docstore_prompt = hub.pull("hwchase17/react")
+# ReAct 提示樣板：{tools}、{tool_names} 會填入工具清單，{agent_scratchpad} 會填入先前的思考與工具結果
+# Thought / Action / Observation 等英文標記是代理解析回覆的依據，請勿改名
+REACT_TEMPLATE = """Answer the following questions as best you can. You have access to the following tools:
+
+{tools}
+
+Use the following format:
+
+Question: the input question you must answer
+Thought: you should always think about what to do
+Action: the action to take, should be one of [{tool_names}]
+Action Input: the input to the action
+Observation: the result of the action
+... (this Thought/Action/Action Input/Observation can repeat N times)
+Thought: I now know the final answer
+Final Answer: the final answer to the original input question
+
+Begin!
+
+Question: {input}
+Thought:{agent_scratchpad}"""
+react_docstore_prompt = PromptTemplate.from_template(REACT_TEMPLATE)
 
 tools = [
     Tool(

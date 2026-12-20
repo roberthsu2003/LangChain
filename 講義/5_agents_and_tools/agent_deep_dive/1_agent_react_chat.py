@@ -1,8 +1,8 @@
 from dotenv import load_dotenv
-from langchain import hub
 from langchain.agents import AgentExecutor, create_structured_chat_agent
 from langchain.memory import ConversationBufferMemory
 from langchain_core.messages import AIMessage, HumanMessage, SystemMessage
+from langchain_core.prompts import ChatPromptTemplate, MessagesPlaceholder
 from langchain_core.tools import Tool
 from langchain_openai import ChatOpenAI
 
@@ -44,8 +44,57 @@ tools = [
     ),
 ]
 
-# 從 hub 載入正確的 JSON Chat Prompt
-prompt = hub.pull("hwchase17/structured-chat-agent")
+# 結構化聊天提示樣板：要求模型以 JSON 指定工具（action）與輸入（action_input）
+# 雙大括號 {{ }} 代表文字中的大括號，單大括號則是執行時才填入的變數
+STRUCTURED_CHAT_SYSTEM = """Respond to the human as helpfully and accurately as possible. You have access to the following tools:
+
+{tools}
+
+Use a json blob to specify a tool by providing an action key (tool name) and an action_input key (tool input).
+
+Valid "action" values: "Final Answer" or {tool_names}
+
+Provide only ONE action per $JSON_BLOB, as shown:
+
+```
+{{
+  "action": $TOOL_NAME,
+  "action_input": $INPUT
+}}
+```
+
+Follow this format:
+
+Question: input question to answer
+Thought: consider previous and subsequent steps
+Action:
+```
+$JSON_BLOB
+```
+Observation: action result
+... (repeat Thought/Action/Observation N times)
+Thought: I know what to respond
+Action:
+```
+{{
+  "action": "Final Answer",
+  "action_input": "Final response to human"
+}}
+
+Begin! Reminder to ALWAYS respond with a valid json blob of a single action. Use tools if necessary. Respond directly if appropriate. Format is Action:```$JSON_BLOB```then Observation"""
+
+STRUCTURED_CHAT_HUMAN = """{input}
+
+{agent_scratchpad}
+ (reminder to respond in a JSON blob no matter what)"""
+
+prompt = ChatPromptTemplate.from_messages(
+    [
+        ("system", STRUCTURED_CHAT_SYSTEM),
+        MessagesPlaceholder("chat_history", optional=True),  # 先前的對話紀錄
+        ("human", STRUCTURED_CHAT_HUMAN),
+    ]
+)
 
 # 初始化 ChatOpenAI 模型
 llm = ChatOpenAI(model="gpt-4o")

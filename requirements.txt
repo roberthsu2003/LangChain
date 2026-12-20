@@ -13,7 +13,6 @@ langchain-huggingface>=0.3.1,<1.0
 langchain-chroma>=0.2.6,<1.0
 langchain-google-firestore
 google-cloud-firestore
-langchainhub
 chromadb>=1.1.1
 sentence-transformers>=5.1.1
 tiktoken
@@ -23,5 +22,5 @@ wikipedia
 ipywidgets
 ipykernel>=6.30.1
 requests
-gradio>=5.47.0,<6.0
+gradio>=6.16.0,<7.0
 opencc-python-reimplemented>=0.1.7

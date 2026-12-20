@@ -348,6 +348,42 @@ def find_free_port(start_port=7860, max_port=7900):
     return None
 
 # 建立 Gradio 介面
+# 自訂樣式，啟動時傳給 launch()
+CUSTOM_CSS = """
+.gradio-container {
+    max-width: 1400px !important;
+    margin: auto !important;
+}
+
+.template-card {
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    padding: 16px;
+    margin: 8px 0;
+    background-color: #fafafa;
+}
+
+.template-title {
+    font-weight: bold;
+    color: #2196f3;
+    margin-bottom: 8px;
+}
+
+.template-description {
+    color: #666;
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+
+.response-box {
+    background-color: #f5f5f5;
+    border-radius: 8px;
+    padding: 12px;
+    margin: 8px 0;
+    border-left: 4px solid #4caf50;
+}
+"""
+
 def create_gradio_interface():
     """建立 Gradio 介面"""
     
@@ -356,42 +392,7 @@ def create_gradio_interface():
     available_templates = template_manager.get_available_templates()
     
     with gr.Blocks(
-        title="LangChain Prompt Templates 應用程式",
-        theme=gr.themes.Soft(),
-        css="""
-        .gradio-container {
-            max-width: 1400px !important;
-            margin: auto !important;
-        }
-        
-        .template-card {
-            border: 1px solid #e0e0e0;
-            border-radius: 8px;
-            padding: 16px;
-            margin: 8px 0;
-            background-color: #fafafa;
-        }
-        
-        .template-title {
-            font-weight: bold;
-            color: #2196f3;
-            margin-bottom: 8px;
-        }
-        
-        .template-description {
-            color: #666;
-            font-size: 14px;
-            margin-bottom: 8px;
-        }
-        
-        .response-box {
-            background-color: #f5f5f5;
-            border-radius: 8px;
-            padding: 12px;
-            margin: 8px 0;
-            border-left: 4px solid #4caf50;
-        }
-        """
+        title="LangChain Prompt Templates 應用程式"
     ) as interface:
         
         gr.Markdown("""
@@ -613,6 +614,8 @@ def main():
     print("🌐 啟動 Web 介面...")
     try:
         interface.launch(
+            theme=gr.themes.Soft(),
+            css=CUSTOM_CSS,
             server_name="0.0.0.0",
             server_port=free_port,
             share=False,

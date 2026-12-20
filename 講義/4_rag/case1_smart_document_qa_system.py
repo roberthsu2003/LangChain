@@ -276,7 +276,7 @@ examples = [
 # 建立 Gradio 介面
 # 💡 AI 提示：加入進階功能
 # Prompt: "為介面加入文檔上傳功能，允許使用者上傳新的 PDF 或 TXT 檔案到向量資料庫"
-with gr.Blocks(title="智慧文檔問答系統", theme=gr.themes.Soft()) as demo:
+with gr.Blocks(title="智慧文檔問答系統") as demo:
     gr.Markdown("""
     # 📚 智慧文檔問答系統
     
@@ -341,7 +341,7 @@ with gr.Blocks(title="智慧文檔問答系統", theme=gr.themes.Soft()) as demo
             answer_output = gr.Textbox(
                 label="📖 回答結果",
                 lines=25,
-                show_copy_button=True
+                buttons=["copy"]
             )
     
     submit_btn.click(
@@ -384,5 +384,5 @@ with gr.Blocks(title="智慧文檔問答系統", theme=gr.themes.Soft()) as demo
     """)
 
 if __name__ == "__main__":
-    demo.launch(share=False, server_name="0.0.0.0", server_port=7860)
+    demo.launch(theme=gr.themes.Soft(), share=False, server_name="0.0.0.0", server_port=7860)
 

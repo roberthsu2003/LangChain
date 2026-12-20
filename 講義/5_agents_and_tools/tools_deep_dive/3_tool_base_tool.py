@@ -5,9 +5,9 @@ import os
 from typing import Type
 
 from dotenv import load_dotenv
-from langchain import hub
 from langchain.agents import AgentExecutor, create_tool_calling_agent
 from langchain.pydantic_v1 import BaseModel, Field
+from langchain_core.prompts import ChatPromptTemplate, MessagesPlaceholder
 from langchain_core.tools import BaseTool
 from langchain_openai import ChatOpenAI
 
@@ -30,8 +30,8 @@ class MultiplyNumbersArgs(BaseModel):
 
 
 class SimpleSearchTool(BaseTool):
-    name = "simple_search"
-    description = "當你需要回答有關時事的問題時使用"
+    name: str = "simple_search"
+    description: str = "當你需要回答有關時事的問題時使用"
     args_schema: Type[BaseModel] = SimpleSearchInput
 
     def _run(
@@ -49,8 +49,8 @@ class SimpleSearchTool(BaseTool):
 
 # 具有自訂輸入和輸出的自訂工具
 class MultiplyNumbersTool(BaseTool):
-    name = "multiply_numbers"
-    description = "用於將兩個數字相乘"
+    name: str = "multiply_numbers"
+    description: str = "用於將兩個數字相乘"
     args_schema: Type[BaseModel] = MultiplyNumbersArgs
 
     def _run(
@@ -72,8 +72,15 @@ tools = [
 # 初始化 ChatOpenAI 模型
 llm = ChatOpenAI(model="gpt-4o")
 
-# 從 hub 拉取 prompt 模板
-prompt = hub.pull("hwchase17/openai-tools-agent")
+# 工具呼叫提示樣板：agent_scratchpad 會填入模型先前的工具呼叫與結果
+prompt = ChatPromptTemplate.from_messages(
+    [
+        ("system", "You are a helpful assistant"),
+        MessagesPlaceholder("chat_history", optional=True),
+        ("human", "{input}"),
+        MessagesPlaceholder("agent_scratchpad"),
+    ]
+)
 
 # 使用 create_tool_calling_agent 函數建立 ReAct agent
 agent = create_tool_calling_agent(

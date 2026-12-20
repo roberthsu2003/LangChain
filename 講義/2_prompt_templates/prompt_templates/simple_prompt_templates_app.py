@@ -185,8 +185,7 @@ def create_simple_interface():
     available_templates = template_manager.get_available_templates()
     
     with gr.Blocks(
-        title="簡化版 Prompt Templates 應用程式",
-        theme=gr.themes.Soft()
+        title="簡化版 Prompt Templates 應用程式"
     ) as interface:
         
         gr.Markdown("""
@@ -346,6 +345,7 @@ def main():
     
     print("🌐 啟動 Web 介面...")
     interface.launch(
+        theme=gr.themes.Soft(),
         server_name="0.0.0.0",
         server_port=7862,  # 使用不同端口避免衝突
         share=False,

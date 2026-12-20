@@ -1,9 +1,9 @@
 # 文檔: https://python.langchain.com/v0.1/docs/modules/tools/custom_tools/
 
 # 匯入必要的函式庫
-from langchain import hub
 from langchain.agents import AgentExecutor, create_tool_calling_agent
 from langchain.pydantic_v1 import BaseModel, Field
+from langchain_core.prompts import ChatPromptTemplate, MessagesPlaceholder
 from langchain_core.tools import StructuredTool, Tool
 from langchain_openai import ChatOpenAI
 
@@ -58,8 +58,15 @@ tools = [
 # 初始化 ChatOpenAI 模型
 llm = ChatOpenAI(model="gpt-4o")
 
-# 從 hub 拉取 prompt 模板
-prompt = hub.pull("hwchase17/openai-tools-agent")
+# 工具呼叫提示樣板：agent_scratchpad 會填入模型先前的工具呼叫與結果
+prompt = ChatPromptTemplate.from_messages(
+    [
+        ("system", "You are a helpful assistant"),
+        MessagesPlaceholder("chat_history", optional=True),
+        ("human", "{input}"),
+        MessagesPlaceholder("agent_scratchpad"),
+    ]
+)
 
 # 使用 create_tool_calling_agent 函數建立 ReAct agent
 agent = create_tool_calling_agent(

@@ -158,6 +158,7 @@
 
 - 使用 Python 3.11，以 `uv sync` 安裝環境，用 `uv run python <檔案>` 執行。Conda 或 pip 使用者執行 `pip install -r requirements.txt`。
 - 課程目前使用 LangChain 0.3，`pyproject.toml` 已限制 `langchain<1.0`。教材不可出現未限制版本的 `pip install langchain`。
+- Gradio 使用第 6 版。佈景（`theme`）與樣式（`css`）傳給 `launch()`，聊天紀錄使用 `{"role": ..., "content": ...}` 格式，複製按鈕使用 `buttons=["copy"]`。
 - 新增套件時，同步更新 `pyproject.toml`、`requirements.txt` 與 `uv.lock`（執行 `uv lock`）。
 - 第 10 章後端獨立部署，套件寫在 `講義/6_deployment/backend/requirements.txt`。
 
@@ -167,6 +168,7 @@
 - 新程式的提示樣板、訊息、輸出解析器與 Runnable 從 `langchain_core` 匯入，文字分割器從 `langchain_text_splitters` 匯入，避免使用 1.x 已移除的 `langchain.prompts`、`langchain.schema` 與 `langchain.text_splitter`。
 - 鏈使用 LangChain 表達式語言（LCEL）的 `|` 串接。
 - 第 8 章目前使用 `AgentExecutor`。升級到 LangChain 1.x 時須連同教學內容與圖解一起改寫，不可只替換匯入路徑。
+- 代理的提示樣板直接寫在範例程式中，不使用 `hub.pull()`。新版 `langsmith` 預設禁止下載公開提示樣板，執行時會出錯。
 - 檔案路徑以程式所在位置推算，不寫死個人電腦的絕對路徑。
 - 修改 `.ipynb` 時保持 JSON 格式有效，只更動必要的儲存格。
 

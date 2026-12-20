@@ -24,8 +24,8 @@ import json
 import sqlite3
 from datetime import datetime
 from dotenv import load_dotenv
-from langchain import hub
 from langchain.agents import AgentExecutor, create_react_agent
+from langchain_core.prompts import PromptTemplate
 from langchain_core.tools import Tool
 from langchain_openai import ChatOpenAI
 
@@ -360,8 +360,28 @@ llm = ChatOpenAI(
     temperature=0,
 )
 
-# 載入 ReAct prompt 模板
-prompt = hub.pull("hwchase17/react")
+# ReAct 提示樣板：{tools}、{tool_names} 會填入工具清單，{agent_scratchpad} 會填入先前的思考與工具結果
+# Thought / Action / Observation 等英文標記是代理解析回覆的依據，請勿改名
+REACT_TEMPLATE = """Answer the following questions as best you can. You have access to the following tools:
+
+{tools}
+
+Use the following format:
+
+Question: the input question you must answer
+Thought: you should always think about what to do
+Action: the action to take, should be one of [{tool_names}]
+Action Input: the input to the action
+Observation: the result of the action
+... (this Thought/Action/Action Input/Observation can repeat N times)
+Thought: I now know the final answer
+Final Answer: the final answer to the original input question
+
+Begin!
+
+Question: {input}
+Thought:{agent_scratchpad}"""
+prompt = PromptTemplate.from_template(REACT_TEMPLATE)
 
 # 建立 Agent
 agent = create_react_agent(

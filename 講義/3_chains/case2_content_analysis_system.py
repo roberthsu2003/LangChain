@@ -180,7 +180,7 @@ examples = [
 ]
 
 # 建立 Gradio 介面
-with gr.Blocks(title="內容分析系統", theme=gr.themes.Soft()) as demo:
+with gr.Blocks(title="內容分析系統") as demo:
     gr.Markdown("""
     # 📊 內容分析與報告生成系統
 
@@ -215,7 +215,7 @@ with gr.Blocks(title="內容分析系統", theme=gr.themes.Soft()) as demo:
             report_output = gr.Textbox(
                 label="📊 分析報告",
                 lines=25,
-                show_copy_button=True
+                buttons=["copy"]
             )
 
     analyze_btn.click(
@@ -254,4 +254,4 @@ with gr.Blocks(title="內容分析系統", theme=gr.themes.Soft()) as demo:
     """)
 
 if __name__ == "__main__":
-    demo.launch(share=False, server_name="0.0.0.0", server_port=7861)
+    demo.launch(theme=gr.themes.Soft(), share=False, server_name="0.0.0.0", server_port=7861)

@@ -144,10 +144,11 @@ except Exception as e:
 
 ### 修改介面主題
 ```python
-with gr.Blocks(
+# Gradio 6 起，佈景與樣式改由 launch() 設定
+interface.launch(
     theme=gr.themes.Soft(),  # 或 gr.themes.Default()
-    css="""自訂 CSS 樣式"""
-) as interface:
+    css="""自訂 CSS 樣式""",
+)
 ```
 
 ## 🚀 部署

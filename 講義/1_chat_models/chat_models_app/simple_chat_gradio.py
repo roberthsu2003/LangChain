@@ -74,7 +74,8 @@ def chat_function(message: str, history: list) -> tuple:
     response = chat_manager.chat(message)
     
     # 更新 Gradio 歷史
-    history.append([message, response])
+    history.append({"role": "user", "content": message})
+    history.append({"role": "assistant", "content": response})
     
     return history, ""
 
@@ -87,8 +88,7 @@ def create_simple_interface():
     """建立簡化的 Gradio 介面"""
     
     with gr.Blocks(
-        title="簡化版 LangChain Chat 應用程式",
-        theme=gr.themes.Soft()
+        title="簡化版 LangChain Chat 應用程式"
     ) as interface:
         
         gr.Markdown("""
@@ -154,6 +154,7 @@ def main():
     
     print("🌐 啟動 Web 介面...")
     interface.launch(
+        theme=gr.themes.Soft(),
         server_name="0.0.0.0",
         server_port=7861,
         share=False,

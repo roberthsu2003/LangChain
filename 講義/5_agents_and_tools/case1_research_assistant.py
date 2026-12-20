@@ -21,8 +21,8 @@ Research Assistant Agent
 
 import os
 from dotenv import load_dotenv
-from langchain import hub
 from langchain.agents import AgentExecutor, create_react_agent
+from langchain_core.prompts import PromptTemplate
 from langchain_core.tools import Tool
 from langchain_openai import ChatOpenAI
 import gradio as gr
@@ -158,8 +158,28 @@ tools = [
     ),
 ]
 
-# 載入 ReAct prompt 模板
-prompt = hub.pull("hwchase17/react")
+# ReAct 提示樣板：{tools}、{tool_names} 會填入工具清單，{agent_scratchpad} 會填入先前的思考與工具結果
+# Thought / Action / Observation 等英文標記是代理解析回覆的依據，請勿改名
+REACT_TEMPLATE = """Answer the following questions as best you can. You have access to the following tools:
+
+{tools}
+
+Use the following format:
+
+Question: the input question you must answer
+Thought: you should always think about what to do
+Action: the action to take, should be one of [{tool_names}]
+Action Input: the input to the action
+Observation: the result of the action
+... (this Thought/Action/Action Input/Observation can repeat N times)
+Thought: I now know the final answer
+Final Answer: the final answer to the original input question
+
+Begin!
+
+Question: {input}
+Thought:{agent_scratchpad}"""
+prompt = PromptTemplate.from_template(REACT_TEMPLATE)
 
 # 初始化 LLM
 llm = ChatOpenAI(
@@ -209,13 +229,15 @@ def process_query(query: str, history: list) -> tuple:
         answer = response["output"]
         
         # 更新對話歷史
-        history.append((query, answer))
+        history.append({"role": "user", "content": query})
+        history.append({"role": "assistant", "content": answer})
         
         return history, "✅ 完成"
         
     except Exception as e:
         error_msg = f"❌ 處理時發生錯誤：{str(e)}"
-        history.append((query, error_msg))
+        history.append({"role": "user", "content": query})
+        history.append({"role": "assistant", "content": error_msg})
         return history, error_msg
 
 
@@ -235,7 +257,7 @@ example_questions = [
 
 
 # 建立 Gradio 介面
-with gr.Blocks(title="研究助手 Agent", theme=gr.themes.Soft()) as demo:
+with gr.Blocks(title="研究助手 Agent") as demo:
     gr.Markdown(
         """
         # 🔍 研究助手 Agent
@@ -360,6 +382,7 @@ if __name__ == "__main__":
     
     # 啟動 Gradio 應用
     demo.launch(
+        theme=gr.themes.Soft(),
         server_name="0.0.0.0",
         server_port=7860,
         share=False,

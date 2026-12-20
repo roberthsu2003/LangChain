@@ -77,8 +77,8 @@ LangChain 提供三種定義工具的寫法，可依複雜度選用：
 ```python
 import datetime
 from dotenv import load_dotenv
-from langchain import hub
 from langchain.agents import AgentExecutor, create_react_agent
+from langchain_core.prompts import PromptTemplate
 from langchain_core.tools import Tool
 from langchain_openai import ChatOpenAI
 
@@ -96,7 +96,28 @@ tools = [
     ),
 ]
 
-prompt = hub.pull("hwchase17/react")
+# ReAct 提示樣板：{tools}、{tool_names} 會填入工具清單，{agent_scratchpad} 會填入先前的思考與工具結果
+# Thought / Action / Observation 等英文標記是代理解析回覆的依據，請勿改名
+REACT_TEMPLATE = """Answer the following questions as best you can. You have access to the following tools:
+
+{tools}
+
+Use the following format:
+
+Question: the input question you must answer
+Thought: you should always think about what to do
+Action: the action to take, should be one of [{tool_names}]
+Action Input: the input to the action
+Observation: the result of the action
+... (this Thought/Action/Action Input/Observation can repeat N times)
+Thought: I now know the final answer
+Final Answer: the final answer to the original input question
+
+Begin!
+
+Question: {input}
+Thought:{agent_scratchpad}"""
+prompt = PromptTemplate.from_template(REACT_TEMPLATE)
 llm = ChatOpenAI(model="gpt-4o", temperature=0)
 
 agent = create_react_agent(llm=llm, tools=tools, prompt=prompt)
@@ -114,6 +135,7 @@ print(response["output"])
 
 #### 讀懂這段程式
 
+- **`REACT_TEMPLATE`**：規定模型依「思考 → 行動 → 觀察」的格式回覆，代理會依 `Action`、`Action Input` 等英文標記解析要呼叫的工具，因此標記名稱不可更改。想讓回答固定使用繁體中文，可在第一行後方加上「請用繁體中文回答 Final Answer」。
 - **`verbose=True`**：會在終端機印出代理的每一步思考（Thought）、選用的工具（Action）與工具回傳（Observation），是除錯時最重要的觀察工具。
 - **安全上限**：務必設定 `max_iterations` 與 `max_execution_time`，避免模型在工具結果不符合預期時陷入無限循環並消耗大量 API 額度。
 

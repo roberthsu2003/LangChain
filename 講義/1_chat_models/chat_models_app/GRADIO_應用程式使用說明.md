@@ -245,16 +245,18 @@ AI：@ 符號是 Python 的語法糖，用來應用裝飾器...
 ### 修改介面主題
 
 ```python
-# 在 create_gradio_interface() 函數中修改
-with gr.Blocks(
-    title="您的應用程式標題",
+# 修改 CUSTOM_CSS 的內容
+CUSTOM_CSS = """
+.gradio-container {
+    max-width: 1200px !important;
+}
+"""
+
+# 在 main() 函數中修改（Gradio 6 起，佈景與樣式改由 launch() 設定）
+interface.launch(
     theme=gr.themes.Default(),  # 或 gr.themes.Soft()
-    css="""
-    .gradio-container {
-        max-width: 1200px !important;
-    }
-    """
-) as interface:
+    css=CUSTOM_CSS,
+)
 ```
 
 ### 添加新模型

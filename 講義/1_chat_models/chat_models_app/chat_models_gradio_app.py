@@ -216,6 +216,76 @@ def get_model_info():
     return info
 
 # 建立 Gradio 介面
+# 自訂樣式，啟動時傳給 launch()
+CUSTOM_CSS = """
+.gradio-container {
+    max-width: 1400px !important;
+    margin: auto !important;
+}
+
+/* 聊天介面樣式 */
+.chatbot {
+    min-height: 500px !important;
+    max-height: 700px !important;
+}
+
+/* 對話訊息樣式 */
+.chat-message {
+    padding: 12px 16px !important;
+    margin: 8px 0 !important;
+    border-radius: 12px !important;
+    max-width: 100% !important;
+    word-wrap: break-word !important;
+    white-space: pre-wrap !important;
+}
+
+/* 用戶訊息樣式 */
+.chat-message.user {
+    background-color: #e3f2fd !important;
+    border-left: 4px solid #2196f3 !important;
+    margin-left: 20% !important;
+}
+
+/* AI 訊息樣式 */
+.chat-message.assistant {
+    background-color: #f3e5f5 !important;
+    border-left: 4px solid #9c27b0 !important;
+    margin-right: 20% !important;
+}
+
+/* 輸入框樣式 */
+.textbox {
+    min-height: 60px !important;
+}
+
+/* 按鈕樣式 */
+.btn {
+    border-radius: 8px !important;
+    padding: 8px 16px !important;
+}
+
+/* 右側面板樣式 */
+.panel {
+    background-color: #fafafa !important;
+    border-radius: 12px !important;
+    padding: 16px !important;
+    margin: 8px !important;
+}
+
+/* 響應式設計 */
+@media (min-width: 1200px) {
+    .gradio-container {
+        max-width: 1600px !important;
+    }
+}
+
+@media (min-width: 1400px) {
+    .gradio-container {
+        max-width: 1800px !important;
+    }
+}
+"""
+
 def create_gradio_interface():
     """建立 Gradio 介面"""
     
@@ -223,76 +293,7 @@ def create_gradio_interface():
     available_models = chat_manager.get_available_models()
     
     with gr.Blocks(
-        title="LangChain Chat Models 應用程式",
-        theme=gr.themes.Soft(),
-        css="""
-        .gradio-container {
-            max-width: 1400px !important;
-            margin: auto !important;
-        }
-        
-        /* 聊天介面樣式 */
-        .chatbot {
-            min-height: 500px !important;
-            max-height: 700px !important;
-        }
-        
-        /* 對話訊息樣式 */
-        .chat-message {
-            padding: 12px 16px !important;
-            margin: 8px 0 !important;
-            border-radius: 12px !important;
-            max-width: 100% !important;
-            word-wrap: break-word !important;
-            white-space: pre-wrap !important;
-        }
-        
-        /* 用戶訊息樣式 */
-        .chat-message.user {
-            background-color: #e3f2fd !important;
-            border-left: 4px solid #2196f3 !important;
-            margin-left: 20% !important;
-        }
-        
-        /* AI 訊息樣式 */
-        .chat-message.assistant {
-            background-color: #f3e5f5 !important;
-            border-left: 4px solid #9c27b0 !important;
-            margin-right: 20% !important;
-        }
-        
-        /* 輸入框樣式 */
-        .textbox {
-            min-height: 60px !important;
-        }
-        
-        /* 按鈕樣式 */
-        .btn {
-            border-radius: 8px !important;
-            padding: 8px 16px !important;
-        }
-        
-        /* 右側面板樣式 */
-        .panel {
-            background-color: #fafafa !important;
-            border-radius: 12px !important;
-            padding: 16px !important;
-            margin: 8px !important;
-        }
-        
-        /* 響應式設計 */
-        @media (min-width: 1200px) {
-            .gradio-container {
-                max-width: 1600px !important;
-            }
-        }
-        
-        @media (min-width: 1400px) {
-            .gradio-container {
-                max-width: 1800px !important;
-            }
-        }
-        """
+        title="LangChain Chat Models 應用程式"
     ) as interface:
         
         gr.Markdown("""
@@ -312,8 +313,7 @@ def create_gradio_interface():
                     label="💬 對話介面",
                     height=600,  # 增加高度
                     show_label=True,
-                    container=True,
-                    type="messages"
+                    container=True
                 )
                 
                 with gr.Row():
@@ -455,6 +455,8 @@ def main():
     print("🌐 啟動 Web 介面...")
     try:
         interface.launch(
+            theme=gr.themes.Soft(),
+            css=CUSTOM_CSS,
             server_name="0.0.0.0",
             server_port=free_port,
             share=False,

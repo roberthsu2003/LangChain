@@ -326,7 +326,7 @@ examples = [
 # 建立 Gradio 介面
 # 💡 AI 提示：加入進階功能
 # Prompt: "為介面加入比較結果匯出功能（PDF、Word），以及批次比較多個問題的功能"
-with gr.Blocks(title="多文檔智能比較系統", theme=gr.themes.Soft()) as demo:
+with gr.Blocks(title="多文檔智能比較系統") as demo:
     gr.Markdown("""
     # 🔍 多文檔智能比較分析系統
     
@@ -398,7 +398,7 @@ with gr.Blocks(title="多文檔智能比較系統", theme=gr.themes.Soft()) as d
             comparison_output = gr.Textbox(
                 label="📊 比較分析結果",
                 lines=30,
-                show_copy_button=True
+                buttons=["copy"]
             )
     
     compare_btn.click(
@@ -456,5 +456,5 @@ with gr.Blocks(title="多文檔智能比較系統", theme=gr.themes.Soft()) as d
     """)
 
 if __name__ == "__main__":
-    demo.launch(share=False, server_name="0.0.0.0", server_port=7861)
+    demo.launch(theme=gr.themes.Soft(), share=False, server_name="0.0.0.0", server_port=7861)
 

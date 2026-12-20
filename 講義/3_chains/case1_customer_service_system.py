@@ -132,7 +132,7 @@ examples = [
 ]
 
 # 建立 Gradio 介面
-with gr.Blocks(title="智能客服系統", theme=gr.themes.Soft()) as demo:
+with gr.Blocks(title="智能客服系統") as demo:
     gr.Markdown("""
     # 🤖 智能客服系統
 
@@ -160,7 +160,7 @@ with gr.Blocks(title="智能客服系統", theme=gr.themes.Soft()) as demo:
             response_output = gr.Textbox(
                 label="客服回覆",
                 lines=15,
-                show_copy_button=True
+                buttons=["copy"]
             )
 
     gr.Examples(
@@ -182,4 +182,4 @@ with gr.Blocks(title="智能客服系統", theme=gr.themes.Soft()) as demo:
     )
 
 if __name__ == "__main__":
-    demo.launch(share=False, server_name="0.0.0.0", server_port=7860)
+    demo.launch(theme=gr.themes.Soft(), share=False, server_name="0.0.0.0", server_port=7860)

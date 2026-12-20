@@ -4,6 +4,8 @@
 
 # 課程大綱與待規劃筆記
 
+> **自學提醒**：本文件為教師課程規劃草案與筆記，**自學者可略過此資料夾**，直接依 [課程總覽](../../README.md) 的第 0～10 章順序學習即可。
+
 ###  LangChain 官方文件  
 - https://docs.langchain.com  
 -  裡面有 “Getting Started”, “Use   Cases”, “Cookbook”, 等模組化教學。

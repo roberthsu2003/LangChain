@@ -72,9 +72,14 @@
 ### 執行應用程式
 
 #### 方法一：使用快速啟動腳本（最簡單）
+在專案根目錄執行，再依畫面選單選擇要啟動的應用程式：
+
 ```bash
-# 在專案根目錄執行
-./start_gradio.sh
+# macOS/Linux
+./講義/1_chat_models/chat_models_app/run_gradio_app.sh
+
+# Windows
+講義\1_chat_models\chat_models_app\run_gradio_app.bat
 ```
 
 #### 方法二：使用 uv 執行（推薦）
@@ -89,15 +94,6 @@ uv run python 講義/1_chat_models/chat_models_app/simple_chat_gradio.py
 uv run python 講義/1_chat_models/chat_models_app/test_gradio_app.py
 ```
 
-#### 方法三：使用子目錄中的啟動腳本
-```bash
-# macOS/Linux
-./講義/1_chat_models/chat_models_app/run_gradio_app.sh
-
-# Windows
-1_chat_models\chat_models_app\run_gradio_app.bat
-```
-
 #### 方法三：傳統方式執行
 ```bash
 # 先啟用虛擬環境
@@ -105,7 +101,7 @@ source .venv/bin/activate  # macOS/Linux
 # 或 .venv\Scripts\activate  # Windows
 
 # 然後執行應用程式
-cd 1_chat_models
+cd 講義/1_chat_models/chat_models_app
 python chat_models_gradio_app.py
 # 或
 python simple_chat_gradio.py

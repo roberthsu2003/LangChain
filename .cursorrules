@@ -1,10 +1,11 @@
 # LangChain 專案的 Cursor 規則
 
+完整的教材撰寫規範與程式慣例請見根目錄的 `AGENTS.md`。
+
 ## 專案的開發環境
-- 使用conda
-- 專案使用的虛擬環境的名稱是`langchain`
+- 使用 uv 管理 Python 3.11 與套件，虛擬環境位於專案根目錄的 `.venv`
+- 在專案根目錄執行 `uv sync` 安裝套件
 
 ## 終端機的執行
-- 必需先進入至`langchain`的虛擬環境
-- 務必先啟用 langchain 環境：conda activate langchain
-- 使用該環境中的 Python 3.11.13 進行開發
+- 使用 `uv run python <檔案>` 執行程式，不需手動啟用虛擬環境
+- 不要單獨執行 `pip install langchain`，課程使用 LangChain 0.3，未指定版本會裝到 1.x

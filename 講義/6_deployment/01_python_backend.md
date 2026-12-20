@@ -22,7 +22,7 @@
 1. **切換到後端資料夾並安裝套件**：
 
 ```bash
-cd 6_deployment/backend
+cd 講義/6_deployment/backend
 pip install -r requirements.txt
 ```
 
@@ -54,7 +54,7 @@ uvicorn app:app --reload --port 8000
 1. 將你的專案推送（Push）到 GitHub 儲存庫（確認 `.env` 已被 `.gitignore` 排除，不可上傳金鑰）。
 2. 註冊並登入 [Render](https://render.com/)，點選 `New +` → `Web Service`，連結你的 GitHub 儲存庫。
 3. 填入以下部署設定：
-   - **Root Directory**：`6_deployment/backend`
+   - **Root Directory**：`講義/6_deployment/backend`
    - **Runtime**：`Python 3`
    - **Build Command**：`pip install -r requirements.txt`
    - **Start Command**：`uvicorn app:app --host 0.0.0.0 --port $PORT`

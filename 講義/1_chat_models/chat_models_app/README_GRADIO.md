@@ -81,10 +81,10 @@ ANTHROPIC_API_KEY=your_anthropic_api_key
 #### 使用 uv 執行
 ```bash
 # 完整版
-uv run python 1_chat_models/chat_models_gradio_app.py
+uv run python 講義/1_chat_models/chat_models_app/chat_models_gradio_app.py
 
 # 簡化版
-uv run python 1_chat_models/simple_chat_gradio.py
+uv run python 講義/1_chat_models/chat_models_app/simple_chat_gradio.py
 ```
 
 ## 🎮 使用指南
@@ -119,7 +119,7 @@ uv run python 1_chat_models/simple_chat_gradio.py
 
 執行測試腳本檢查所有功能：
 ```bash
-uv run python 1_chat_models/test_gradio_app.py
+uv run python 講義/1_chat_models/chat_models_app/test_gradio_app.py
 ```
 
 測試項目包括：

@@ -10,7 +10,7 @@
 
 除了 LINE 聊天機器人之外，很多職場情境需要一個「專屬的網頁操作介面」（例如讓部門同事開啟連結就能輸入資料產生報告）。
 
-**Vercel** 提供免費的靜態網頁與前端託管服務，只要連結 GitHub 就能自動部署並獲得全球 HTTPS 網址。本課程在 `6_deployment/frontend/` 資料夾提供一個零相依套件、不需安裝 Node.js 也能直接上線的現代化聊天網頁。
+**Vercel** 提供免費的靜態網頁與前端託管服務，只要連結 GitHub 就能自動部署並獲得全球 HTTPS 網址。本課程在 `講義/6_deployment/frontend/` 資料夾提供一個零相依套件、不需安裝 Node.js 也能直接上線的現代化聊天網頁。
 
 ---
 
@@ -34,13 +34,13 @@ const data = await res.json();
 
 ## 部署到 Vercel 步驟
 
-1. 確認你已將修改好預設 `apiUrl` 的 `6_deployment/frontend/` 推送到 GitHub 儲存庫。
+1. 確認你已將修改好預設 `apiUrl` 的 `講義/6_deployment/frontend/` 推送到 GitHub 儲存庫。
 2. 前往 [Vercel](https://vercel.com/) 並使用 GitHub 帳號登入。
 3. 點選 `Add New...` → `Project`，從清單選擇你的課程 GitHub 儲存庫並按下 `Import`。
 4. 在專案設定畫面中，找到 **Root Directory** 欄位，點選 `Edit` 並指定為：
 
 ```text
-6_deployment/frontend
+講義/6_deployment/frontend
 ```
 
 5. 其他建置設定保持預設（Framework Preset 選 `Other`），點選 `Deploy`。

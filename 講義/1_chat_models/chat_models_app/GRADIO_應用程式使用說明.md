@@ -94,19 +94,19 @@
 #### 方法二：使用 uv 執行（推薦）
 ```bash
 # 完整版應用程式
-uv run python 1_chat_models/chat_models_app/chat_models_gradio_app.py
+uv run python 講義/1_chat_models/chat_models_app/chat_models_gradio_app.py
 
 # 簡化版應用程式
-uv run python 1_chat_models/chat_models_app/simple_chat_gradio.py
+uv run python 講義/1_chat_models/chat_models_app/simple_chat_gradio.py
 
 # 測試應用程式
-uv run python 1_chat_models/chat_models_app/test_gradio_app.py
+uv run python 講義/1_chat_models/chat_models_app/test_gradio_app.py
 ```
 
 #### 方法三：使用子目錄中的啟動腳本
 ```bash
 # macOS/Linux
-./1_chat_models/chat_models_app/run_gradio_app.sh
+./講義/1_chat_models/chat_models_app/run_gradio_app.sh
 
 # Windows
 1_chat_models\chat_models_app\run_gradio_app.bat

@@ -87,10 +87,10 @@ ANTHROPIC_API_KEY=your_anthropic_api_key
 #### 使用 uv 執行
 ```bash
 # 完整版應用程式
-uv run python 2_prompt_templates/prompt_templates/prompt_templates_gradio_app.py
+uv run python 講義/2_prompt_templates/prompt_templates/prompt_templates_gradio_app.py
 
 # 簡化版應用程式
-uv run python 2_prompt_templates/prompt_templates/simple_prompt_templates_app.py
+uv run python 講義/2_prompt_templates/prompt_templates/simple_prompt_templates_app.py
 ```
 
 ## 🎮 使用指南

@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 1200 640"
+     width="100%" height="100%"
+     preserveAspectRatio="xMidYMid meet"
+     style="background-color: #fff"
+     font-family="system-ui, -apple-system, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif">
+  <title>LangChain 開發環境建置方式比較</title>
+  <desc>比較方法一（本機安裝 Miniconda）與方法二（使用 Docker 容器）的建置步驟與適用情境。</desc>
+  <rect width="100%" height="100%" fill="#FFFFFF" />
+
+  <!-- 標題 -->
+  <text x="600" y="52" text-anchor="middle" font-size="26" font-weight="700" fill="#0F172A">建立 LangChain 開發環境：兩種方式比較</text>
+  <text x="600" y="84" text-anchor="middle" font-size="15" fill="#475569">請依自己的電腦習慣二擇一，兩種方式都能完成後續所有單元實作</text>
+
+  <!-- 左欄：方法一 本機 Miniconda -->
+  <rect x="60" y="120" width="510" height="460" rx="16" fill="#F8FAFC" stroke="#93C5FD" stroke-width="2" />
+  <rect x="60" y="120" width="510" height="58" rx="16" fill="#1D4ED8" />
+  <rect x="60" y="156" width="510" height="22" fill="#1D4ED8" />
+  <text x="315" y="156" text-anchor="middle" font-size="20" font-weight="700" fill="#FFFFFF">方法一：本機直接安裝（Miniconda）</text>
+
+  <rect x="90" y="198" width="450" height="54" rx="10" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1.5" />
+  <text x="315" y="222" text-anchor="middle" font-size="15" font-weight="700" fill="#1E3A8A">適合對象：初次接觸、不想額外安裝 Docker 的初學者</text>
+  <text x="315" y="242" text-anchor="middle" font-size="13" fill="#475569">直接在自己的電腦建立獨立的 Python 虛擬環境</text>
+
+  <rect x="90" y="272" width="450" height="46" rx="8" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5" />
+  <text x="112" y="300" font-size="15" fill="#1E293B">1. 安裝程式碼編輯器（VS Code 或 Cursor）與擴充套件</text>
+
+  <rect x="90" y="328" width="450" height="46" rx="8" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5" />
+  <text x="112" y="356" font-size="15" fill="#1E293B">2. 安裝版本控制工具 Git 與環境管理工具 Miniconda</text>
+
+  <rect x="90" y="384" width="450" height="46" rx="8" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5" />
+  <text x="112" y="412" font-size="15" fill="#1E293B">3. 下載（Clone）課程專案並安裝 LangChain 等套件</text>
+
+  <rect x="90" y="440" width="450" height="46" rx="8" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5" />
+  <text x="112" y="468" font-size="15" fill="#1E293B">4. 在本機安裝並啟動 Ollama（執行本機模型用）</text>
+
+  <rect x="90" y="502" width="450" height="54" rx="10" fill="#DBEAFE" />
+  <text x="315" y="535" text-anchor="middle" font-size="14" font-weight="600" fill="#1E40AF">優點：步驟直覺、本機硬體與 GPU 存取最直接</text>
+
+  <!-- 右欄：方法二 Docker 容器 -->
+  <rect x="630" y="120" width="510" height="460" rx="16" fill="#F8FAFC" stroke="#A7F3D0" stroke-width="2" />
+  <rect x="630" y="120" width="510" height="58" rx="16" fill="#0F766E" />
+  <rect x="630" y="156" width="510" height="22" fill="#0F766E" />
+  <text x="885" y="156" text-anchor="middle" font-size="20" font-weight="700" fill="#FFFFFF">方法二：使用容器環境（Docker）</text>
+
+  <rect x="660" y="198" width="450" height="54" rx="10" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1.5" />
+  <text x="885" y="222" text-anchor="middle" font-size="15" font-weight="700" fill="#134E4A">適合對象：希望環境完全一致、不污染本機系統者</text>
+  <text x="885" y="242" text-anchor="middle" font-size="13" fill="#475569">將開發環境打包在容器（Container）內運作</text>
+
+  <rect x="660" y="272" width="450" height="46" rx="8" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5" />
+  <text x="682" y="300" font-size="15" fill="#1E293B">1. 安裝編輯器與 Dev Containers 擴充套件</text>
+
+  <rect x="660" y="328" width="450" height="46" rx="8" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5" />
+  <text x="682" y="356" font-size="15" fill="#1E293B">2. 安裝 Docker 並啟動預設好的課程開發容器</text>
+
+  <rect x="660" y="384" width="450" height="46" rx="8" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5" />
+  <text x="682" y="412" font-size="15" fill="#1E293B">3. 連線 GitHub 下載專案並在容器內安裝套件</text>
+
+  <rect x="660" y="440" width="450" height="46" rx="8" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5" />
+  <text x="682" y="468" font-size="15" fill="#1E293B">4. 在本機安裝 Ollama 並讓容器與其連線</text>
+
+  <rect x="660" y="502" width="450" height="54" rx="10" fill="#CCFBF1" />
+  <text x="885" y="535" text-anchor="middle" font-size="14" font-weight="600" fill="#115E59">優點：跨作業系統環境一致、移除時不留殘餘套件</text>
+
+  <!-- 底部註記 -->
+  <text x="600" y="616" text-anchor="middle" font-size="14" fill="#64748B">無論採用哪一種方法，最後請務必在本機驗證 Python 與 LangChain 套件能正常匯入</text>
+</svg>

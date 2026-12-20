@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 1200 580"
+     width="100%" height="100%"
+     preserveAspectRatio="xMidYMid meet"
+     style="background-color: #fff"
+     font-family="system-ui, -apple-system, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif">
+  <title>嵌入模型與向量資料庫語意相似度原理圖</title>
+  <desc>展示嵌入模型如何將意思相近的句子轉換成相近的數字向量，並由向量資料庫根據距離找出最相關內容。</desc>
+  <rect width="100%" height="100%" fill="#FFFFFF" />
+
+  <defs>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563EB" />
+    </marker>
+  </defs>
+
+  <!-- 標題 -->
+  <text x="600" y="48" text-anchor="middle" font-size="26" font-weight="700" fill="#0F172A">嵌入模型（Embedding Model）與向量空間相似度</text>
+  <text x="600" y="80" text-anchor="middle" font-size="15" fill="#475569">意思相近的句子，轉換出來的數字向量在空間中的位置也會很接近</text>
+
+  <!-- 左側：文字輸入 -->
+  <rect x="60" y="130" width="320" height="360" rx="16" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="2" />
+  <text x="220" y="168" text-anchor="middle" font-size="17" font-weight="700" fill="#1E293B">1. 原始文字句子</text>
+
+  <rect x="85" y="195" width="270" height="72" rx="10" fill="#ECFDF5" stroke="#10B981" stroke-width="2" />
+  <text x="220" y="226" text-anchor="middle" font-size="15" font-weight="700" fill="#065F46">A：「我喜歡吃蘋果」</text>
+  <text x="220" y="250" text-anchor="middle" font-size="12" fill="#047857">主題：水果／飲食</text>
+
+  <rect x="85" y="288" width="270" height="72" rx="10" fill="#ECFDF5" stroke="#10B981" stroke-width="2" />
+  <text x="220" y="319" text-anchor="middle" font-size="15" font-weight="700" fill="#065F46">B：「蘋果很好吃」</text>
+  <text x="220" y="343" text-anchor="middle" font-size="12" fill="#047857">主題：水果／飲食（語意接近 A）</text>
+
+  <rect x="85" y="381" width="270" height="72" rx="10" fill="#FEF3C7" stroke="#F59E0B" stroke-width="2" />
+  <text x="220" y="412" text-anchor="middle" font-size="15" font-weight="700" fill="#92400E">C：「今天天氣很好」</text>
+  <text x="220" y="436" text-anchor="middle" font-size="12" fill="#78350F">主題：天氣（與水果無關）</text>
+
+  <!-- 中間：嵌入模型 -->
+  <line x1="388" y1="310" x2="442" y2="310" stroke="#2563EB" stroke-width="3" marker-end="url(#arrow-blue)" />
+
+  <rect x="450" y="205" width="220" height="210" rx="16" fill="#EFF6FF" stroke="#3B82F6" stroke-width="2" />
+  <text x="560" y="252" text-anchor="middle" font-size="17" font-weight="700" fill="#1E40AF">2. 嵌入模型</text>
+  <text x="560" y="278" text-anchor="middle" font-size="13" fill="#1E3A8A">（意思翻譯機）</text>
+  <rect x="474" y="302" width="172" height="84" rx="10" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.5" />
+  <text x="560" y="330" text-anchor="middle" font-size="13" fill="#334155">將文字轉換為</text>
+  <text x="560" y="352" text-anchor="middle" font-size="13" fill="#334155">固定長度的數字陣列</text>
+  <text x="560" y="374" text-anchor="middle" font-size="12" fill="#64748B">[0.8, 0.9, 0.1, ...]</text>
+
+  <line x1="678" y1="310" x2="732" y2="310" stroke="#2563EB" stroke-width="3" marker-end="url(#arrow-blue)" />
+
+  <!-- 右側：向量資料庫空間分佈 -->
+  <rect x="740" y="130" width="400" height="360" rx="16" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="2" />
+  <text x="940" y="168" text-anchor="middle" font-size="17" font-weight="700" fill="#1E293B">3. 向量資料庫（Vector Database）</text>
+
+  <!-- 座標軸示意 -->
+  <line x1="785" y1="440" x2="1100" y2="440" stroke="#94A3B8" stroke-width="1.5" />
+  <line x1="785" y1="440" x2="785" y2="195" stroke="#94A3B8" stroke-width="1.5" />
+
+  <!-- A 與 B 靠近 -->
+  <circle cx="885" cy="260" r="36" fill="#D1FAE5" stroke="#10B981" stroke-width="2" stroke-dasharray="4 3" />
+  <circle cx="870" cy="252" r="8" fill="#059669" />
+  <text x="890" y="246" font-size="13" font-weight="700" fill="#065F46">A [0.8, 0.9]</text>
+  <circle cx="900" cy="272" r="8" fill="#059669" />
+  <text x="918" y="278" font-size="13" font-weight="700" fill="#065F46">B [0.7, 0.8]</text>
+  <text x="890" y="315" text-anchor="middle" font-size="12" font-weight="600" fill="#047857">距離很近（高度相關）</text>
+
+  <!-- C 遠離 -->
+  <circle cx="1040" cy="390" r="8" fill="#D97706" />
+  <text x="1035" y="372" text-anchor="middle" font-size="13" font-weight="700" fill="#92400E">C [0.1, 0.2]</text>
+  <text x="1035" y="418" text-anchor="middle" font-size="12" fill="#78350F">距離很遠（不相關）</text>
+
+  <!-- 底部註記 -->
+  <text x="600" y="538" text-anchor="middle" font-size="14" fill="#64748B">搜尋時即使沒出現相同關鍵字（例如搜「如何沖泡」找「咖啡研磨」），也能靠向量距離精準命中</text>
+</svg>

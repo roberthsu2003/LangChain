@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 1200 600"
+     width="100%" height="100%"
+     preserveAspectRatio="xMidYMid meet"
+     style="background-color: #fff"
+     font-family="system-ui, -apple-system, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif">
+  <title>Ollama 連線架構對比圖</title>
+  <desc>比較 Python 程式在本機直接連線 Ollama 與從 Docker 容器內連線至主機 Ollama 的位址差異。</desc>
+  <rect width="100%" height="100%" fill="#FFFFFF" />
+
+  <defs>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563EB" />
+    </marker>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0D9488" />
+    </marker>
+  </defs>
+
+  <!-- 標題 -->
+  <text x="600" y="50" text-anchor="middle" font-size="26" font-weight="700" fill="#0F172A">Ollama 連線方式：本機與 Docker 容器位址差異</text>
+  <text x="600" y="82" text-anchor="middle" font-size="15" fill="#475569">Ollama 預設在主機 11434 連接埠（Port）提供服務，請依 Python 執行位置選擇正確的連線網址</text>
+
+  <!-- 情境一：程式與 Ollama 都在本機 -->
+  <rect x="60" y="120" width="510" height="410" rx="16" fill="#F8FAFC" stroke="#93C5FD" stroke-width="2" />
+  <rect x="60" y="120" width="510" height="54" rx="16" fill="#1D4ED8" />
+  <rect x="60" y="152" width="510" height="22" fill="#1D4ED8" />
+  <text x="315" y="154" text-anchor="middle" font-size="19" font-weight="700" fill="#FFFFFF">情境 A：Python 與 Ollama 都在本機</text>
+
+  <rect x="115" y="210" width="400" height="84" rx="12" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="2" />
+  <text x="315" y="244" text-anchor="middle" font-size="16" font-weight="700" fill="#1E3A8A">Python 應用程式（本機終端機執行）</text>
+  <text x="315" y="270" text-anchor="middle" font-size="13" fill="#475569">使用 ollama 套件或 LangChain ChatOllama</text>
+
+  <line x1="315" y1="298" x2="315" y2="375" stroke="#2563EB" stroke-width="3" marker-end="url(#arrow-blue)" />
+  <rect x="175" y="318" width="280" height="36" rx="8" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1" />
+  <text x="315" y="341" text-anchor="middle" font-size="14" font-weight="700" fill="#1D4ED8">http://localhost:11434</text>
+
+  <rect x="115" y="382" width="400" height="106" rx="12" fill="#DBEAFE" stroke="#60A5FA" stroke-width="2" />
+  <text x="315" y="420" text-anchor="middle" font-size="17" font-weight="700" fill="#1E40AF">Ollama 伺服器（本機背景服務）</text>
+  <text x="315" y="448" text-anchor="middle" font-size="13" fill="#1E3A8A">載入大型語言模型（LLM）並進行推論運算</text>
+  <text x="315" y="470" text-anchor="middle" font-size="13" fill="#475569">例如：llama3.2:latest</text>
+
+  <!-- 情境二：Python 在 Docker 容器內 -->
+  <rect x="630" y="120" width="510" height="410" rx="16" fill="#F8FAFC" stroke="#99F6E4" stroke-width="2" />
+  <rect x="630" y="120" width="510" height="54" rx="16" fill="#0F766E" />
+  <rect x="630" y="152" width="510" height="22" fill="#0F766E" />
+  <text x="885" y="154" text-anchor="middle" font-size="19" font-weight="700" fill="#FFFFFF">情境 B：Python 在 Docker 容器內執行</text>
+
+  <rect x="685" y="202" width="400" height="96" rx="12" fill="#FFFFFF" stroke="#5EEAD4" stroke-width="2" stroke-dasharray="6 4" />
+  <text x="885" y="232" text-anchor="middle" font-size="15" font-weight="700" fill="#134E4A">Docker 容器（Dev Container）</text>
+  <text x="885" y="256" text-anchor="middle" font-size="14" fill="#334155">Python 應用程式（容器內部）</text>
+  <text x="885" y="278" text-anchor="middle" font-size="12" fill="#B91C1C">注意：在容器內寫 localhost 會連不到主機</text>
+
+  <line x1="885" y1="302" x2="885" y2="375" stroke="#0D9488" stroke-width="3" marker-end="url(#arrow-teal)" />
+  <rect x="720" y="318" width="330" height="36" rx="8" fill="#ECFDF5" stroke="#5EEAD4" stroke-width="1" />
+  <text x="885" y="341" text-anchor="middle" font-size="14" font-weight="700" fill="#0F766E">http://host.docker.internal:11434</text>
+
+  <rect x="685" y="382" width="400" height="106" rx="12" fill="#CCFBF1" stroke="#2DD4BF" stroke-width="2" />
+  <text x="885" y="420" text-anchor="middle" font-size="17" font-weight="700" fill="#115E59">Ollama 伺服器（安裝在主機電腦）</text>
+  <text x="885" y="448" text-anchor="middle" font-size="13" fill="#134E4A">直接使用主機顯示卡（GPU）與記憶體效能</text>
+  <text x="885" y="470" text-anchor="middle" font-size="13" fill="#475569">容器透過特殊網域名稱連線至主機</text>
+
+  <!-- 底部註記 -->
+  <text x="600" y="568" text-anchor="middle" font-size="14" fill="#64748B">常見錯誤排除：若出現 Connection Refused，請檢查 Ollama 是否已啟動，以及是否選對上方的連線網址</text>
+</svg>

@@ -1,3 +1,7 @@
+[課程總覽](../../README.md) › [第 4 章 聊天模型](../README.md) › Gradio 應用程式使用說明
+
+[⬅️ 返回第 4 章 聊天模型](../README.md)
+
 # LangChain Chat Models Gradio 應用程式使用說明
 
 ## 📋 概述

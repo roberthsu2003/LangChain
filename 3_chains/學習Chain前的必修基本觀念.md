@@ -1,10 +1,10 @@
-# 學習Chain前的必修基本觀念
+[課程總覽](../README.md) › [第 6 章 鏈（Chains）](./README.md) › 學習 Chain 前的必修基本觀念
 
-> 📖 **學習目標**：掌握 LangChain Chain 的核心概念與基礎語法
-> 
-> 🎯 **適合對象**：LangChain 完全初學者
-> 
-> ⏱️ **預估時間**：30-45 分鐘
+# 學習 Chain 前的必修基本觀念
+
+**本章導覽** ｜ [第一課：什麼是 Chain](#第一課什麼是-chain) ｜ [第二課：LCEL 語法深度解析](#第二課lcel-語法深度解析) ｜ [第三課：資料流轉換](#第三課資料流轉換) ｜ [第四課：Runnable 介面](#第四課runnable-介面) ｜ [第五課：實作練習](#第五課實作練習) ｜ [總結與下一步](#總結與下一步)
+
+> **學習目標**：掌握 **鏈（Chain）** 的核心概念與基礎語法，適合 LangChain 初學者。
 
 ## 📚 為什麼需要學習這些基本觀念？
 
@@ -25,15 +25,9 @@
 
 **Chain = 把多個處理步驟串聯起來的自動化流程**
 
-想像 Chain 就像是一條生產線：
-```
-原料 → 加工 → 包裝 → 出貨
-```
+就像工廠的自動化生產線（從原料進場、加工、包裝到出貨），在 LangChain 中則是把「使用者輸入」、「**提示樣板（Prompt Template）** 格式化」、「**大型語言模型（LLM）** 處理」與「輸出解析」串接成一條自動執行的管線：
 
-在 LangChain 中：
-```
-使用者輸入 → Prompt 格式化 → LLM 處理 → 輸出解析 → 最終結果
-```
+![LangChain 鏈與 LCEL 管線運作示意圖](./images/lcel-chain-pipeline.svg)
 
 ### **小範例 1：理解 Chain 的概念**
 
@@ -581,23 +575,23 @@ def student_exercise_3():
 
 ### **常見錯誤與解決方法**
 
-1. **忘記導入套件**：確保導入 `langchain_core.runnables`
-2. **函數參數錯誤**：檢查函數的輸入和輸出格式
+1. **忘記匯入套件**：確保匯入 `langchain_core.runnables`
+2. **函式參數錯誤**：檢查函式的輸入和輸出格式
 3. **Chain 順序錯誤**：確認 Chain 中步驟的邏輯順序
 4. **錯誤處理不足**：加入適當的錯誤處理機制
 
 ---
 
-## 🎯 準備好了嗎？
+## 準備好了嗎？
 
 現在你已經掌握了 Chain 的基本觀念，可以開始學習實際的 Chain 實作了！
 
 **建議學習順序：**
-1. [1_chains_basics_ollama.ipynb](1_chains_basics_ollama.ipynb) - 基礎鏈
-2. [2_chains_extended_ollama.ipynb](2_chains_extended_ollama.ipynb) - 擴展鏈
-3. [3_chains_parallel_ollama.ipynb](3_chains_parallel_ollama.ipynb) - 並行鏈
-4. [4_chains_branching_ollama.ipynb](4_chains_branching_ollama.ipynb) - 分支鏈
+1. [1_chains_basics_ollama.ipynb](./1_chains_basics_ollama.ipynb) - 基礎鏈
+2. [2_chains_extended_ollama.ipynb](./2_chains_extended_ollama.ipynb) - 擴展鏈
+3. [3_chains_parallel_ollama.ipynb](./3_chains_parallel_ollama.ipynb) - 並行鏈
+4. [4_chains_branching_ollama.ipynb](./4_chains_branching_ollama.ipynb) - 分支鏈
 
-**記住：** 學習 Chain 最好的方法就是動手實作！每個範例都包含可以修改和實驗的程式碼，不要害怕嘗試不同的組合方式。
+---
 
-🚀 **開始你的 Chain 學習之旅吧！**
+[⬅️ 返回第 6 章 鏈（Chains）](./README.md) ｜ [🏠 回課程總覽](../README.md)

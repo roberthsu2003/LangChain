@@ -1,4 +1,8 @@
-# 📝 Chains 章節測驗 - 10 題精選
+[課程總覽](../README.md) › [第 6 章 鏈（Chains）](./README.md) › Chains 章節測驗
+
+[⬅️ 返回第 6 章 鏈（Chains）](./README.md)
+
+# Chains 章節測驗 - 10 題精選
 
 測驗目的：幫助學生融會貫通不同類型的 Chain 使用方式和應用場景
 

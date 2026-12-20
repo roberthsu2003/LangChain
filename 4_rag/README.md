@@ -1,443 +1,167 @@
-# RAG - 檢索增強生成
-# Retrieval Augmented Generation
+[課程總覽](../README.md) › [第 6 章 鏈（Chains）](../3_chains/README.md) › 第 7 章 檢索增強生成（RAG）
 
-> 📖 **閱讀時間**：10 分鐘 | 🎯 **適合對象**：AI 開發初學者到進階開發者
+**學習進度**：[第 6 章 鏈（Chains）](../3_chains/README.md) ➔ **第 7 章 檢索增強生成（RAG）** ➔ [第 8 章 代理與工具](../5_agents_and_tools/README.md)
 
-## 📚 什麼是 RAG？
+# 第 7 章 檢索增強生成（RAG）
 
-**RAG (Retrieval Augmented Generation)** 是一種結合檢索系統與生成式 AI 的技術，讓 LLM 能夠存取外部知識庫來生成更準確、更有根據的回答。
+**本章導覽** ｜ [什麼是 RAG](#什麼是-rag) ｜ [兩階段運作流程圖解](#兩階段運作流程圖解) ｜ [教學範例一覽](#教學範例一覽) ｜ [實戰案例與測驗](#實戰案例與測驗) ｜ [快速動手試試](#快速動手試試) ｜ [繁體中文嵌入模型選型](#繁體中文嵌入模型選型) ｜ [自我檢核](#自我檢核)
 
-工作流程：
-```
-使用者問題 → 向量檢索 → 相關文檔 → LLM 生成 → 有根據的答案
-```
+## 什麼是 RAG
 
-**核心優勢**：
-- ✅ **知識更新**：無需重新訓練模型即可更新知識
-- ✅ **準確性高**：基於實際文檔生成答案
-- ✅ **可追溯性**：可以追蹤資訊來源
-- ✅ **成本效益**：比微調模型更經濟
+在公司導入 AI 問答時，直接問 **大型語言模型（LLM）**「本公司的報帳規定是什麼？」或「這台冷氣機的濾網怎麼拆洗？」，模型往往會回答不知道，甚至自己編造看似合理的錯誤答案。
 
----
+**檢索增強生成（RAG，Retrieval-Augmented Generation）** 是一種結合「外部知識庫檢索」與「模型生成」的技術，讓模型先從你提供的手冊或合約中找到相關段落，再根據實際文字內容回答問題：
 
-## ➡️[了解向量資料庫和嵌入式模型](./向量資料庫與嵌入模型.md)
+- **知識隨時可更新**：只要更新資料夾中的文件並重新建立索引，無須重新訓練模型。
+- **回答有憑有據**：可追溯來源檔案與段落，大幅降低 AI 編造內容的風險。
+- **導入成本低**：相較於模型 **微調（Fine-tuning）**，建立知識庫更經濟且易於維護。
 
-## 🗺️ RAG 教學範例速覽
-
-### 📓 Jupyter Notebook 互動式教學（推薦學生使用）
-
-| Notebook | 難度 | 核心內容 | 檔案 | 學習目標 |
-|----------|------|----------|------|----------|
-| 1. RAG 基礎入門 | ⭐ | 建立 + 查詢 + Chain | [1_rag_basics.ipynb](1_rag_basics.ipynb) | 理解向量資料庫的建立與檢索 |
-| 2. 多檔案與元數據 | ⭐⭐ | 多檔案 + 元數據 + Chain | [2_rag_basics_metadata.ipynb](2_rag_basics_metadata.ipynb) | 學習處理多來源文件 |
-| 3. 文本分割策略 | ⭐⭐⭐ | 5種分割策略比較 | [3_text_splitting.ipynb](3_text_splitting.ipynb) | 理解分割對檢索的影響 |
-| 4. Embedding 模型比較 | ⭐⭐⭐ | 4種 Embedding 模型 | [4_embedding_comparison.ipynb](4_embedding_comparison.ipynb) | 選擇最適合的嵌入模型 |
-| 5. 檢索器策略 | ⭐⭐⭐⭐ | Similarity、MMR、Threshold | [5_retriever_strategies.ipynb](5_retriever_strategies.ipynb) | 掌握進階檢索技術 |
-| 6. 單次問答系統 | ⭐⭐⭐⭐ | 檢索 + RAG Chain | [6_one_off_question.ipynb](6_one_off_question.ipynb) | 建立完整問答系統 |
-| 7. 對話式 RAG | ⭐⭐⭐⭐⭐ | 載入 + 對話鏈 | [7_conversational_rag.ipynb](7_conversational_rag.ipynb) | 實作多輪對話系統 |
-| 8. 網頁爬取 RAG | ⭐⭐⭐⭐ | WebBaseLoader + RAG | [8_web_scraping.ipynb](8_web_scraping.ipynb) | 整合網頁內容到 RAG |
-
-**每個 Notebook 的結構設計：**
-- 📦 **第1格**：建立/載入向量資料庫（資料準備）
-- 🔍 **第2格**：查詢與檢索演示（理解檢索機制）
-- 🔗 **第3格**：整合 RAG Chain（實際應用，部分 Notebook 包含）
-
-**所有 Notebook 都有：**
-- ✅ 完整的程式碼註解
-- ✅ 清楚的執行步驟說明
-- ✅ 實用的範例與提示
-- ✅ 使用 books/ 目錄中的繁體中文真實情境資料
+> **先備觀念**：開始實作前，建議先閱讀 [了解向量資料庫與嵌入模型](./向量資料庫與嵌入模型.md)。
 
 ---
 
-### 🔧 進階 Python 範例（選學）
+## 兩階段運作流程圖解
 
-| 範例 | 難度 | 核心技術 | 檔案 | 主要用途 |
-|------|------|----------|------|----------|
-| Firecrawl 爬取 | ⭐⭐⭐⭐ | Firecrawl API | [8_rag_web_scrape_firecrawl.py](8_rag_web_scrape_firecrawl.py) | 進階網頁爬取與動態內容處理 |
-
-💡 **說明**: 此 Python 範例展示如何使用 Firecrawl 處理需要 JavaScript 渲染的動態網頁，是 Notebook 8 的進階擴展。
+![檢索增強生成（RAG）準備知識庫與線上問答檢索兩階段流程圖](./images/rag-workflow.svg)
 
 ---
 
-### 🎯 實戰案例（Gradio 介面）
+## 教學範例一覽
 
-| 案例 | 難度 | 核心技術 | 檔案 | 應用場景 |
-|------|------|----------|------|----------|
-| 案例 1：智慧文檔問答系統 | ⭐⭐⭐⭐ | Chroma + RAG Chain + Metadata 過濾 | [case1_smart_document_qa_system.py](case1_smart_document_qa_system.py) | 企業知識庫、客服系統、技術文檔查詢 |
-| 案例 2：多文檔智能比較系統 | ⭐⭐⭐⭐⭐ | 並行檢索 + RunnableParallel + RAG | [case2_document_comparison_system.py](case2_document_comparison_system.py) | 產品比較、合約分析、政策對照 |
+### 互動式筆記本教學（Jupyter Notebook）
 
-**案例特色**：
-- 🖥️ **完整 Gradio 介面**：可直接運行的 Web 應用
-- 📚 **使用真實資料**：基於 books/ 資料夾的 8 本使用手冊
-- 🎨 **專業設計**：包含範例問題、進階設定、結果格式化
-- 💡 **AI 輔助提示**：每個案例都附有 AI 輔助開發提示
-- 📖 **詳細註解**：完整的程式碼說明和技術解析
+本章使用 `books/` 目錄下的真實繁體中文手冊（家電、交通、信用卡、租屋契約等）作為練習資料：
 
-**運行方式**：
-```bash
-# 啟用 langchain 環境
-## mac
-source .venv/bash/activate
+| 單元 | 主題 | 核心內容 | 檔案 | 完成後能學會 |
+| :--- | :--- | :--- | :--- | :--- |
+| **1. RAG 基礎入門** | 建立與查詢 | 建立向量資料庫並進行相似搜尋 | [1_rag_basics.ipynb](./1_rag_basics.ipynb) | 理解 **向量資料庫（Vector Database）** 的建立與檢索 |
+| **2. 多檔案與中繼資料** | **中繼資料（Metadata）** | 標記文件來源檔案並過濾查詢 | [2_rag_basics_metadata.ipynb](./2_rag_basics_metadata.ipynb) | 處理多個檔案並追蹤回答來源 |
+| **3. 文字分割策略** | 分割比較 | 比較 5 種文字分割器的切分效果 | [3_text_splitting.ipynb](./3_text_splitting.ipynb) | 理解 `chunk_size` 與重疊對檢索準確度的影響 |
+| **4. 嵌入模型比較** | 模型評測 | 比較 4 種 **嵌入模型（Embedding Model）** | [4_embedding_comparison.ipynb](./4_embedding_comparison.ipynb) | 針對繁體中文挑選合適的模型 |
+| **5. 檢索器策略** | 進階檢索 | 比較 Similarity、MMR 與門檻過濾 | [5_retriever_strategies.ipynb](./5_retriever_strategies.ipynb) | 調整檢索參數提升命中率 |
+| **6. 單次問答系統** | 完整問答鏈 | 結合檢索器與 RAG 鏈回答問題 | [6_one_off_question.ipynb](./6_one_off_question.ipynb) | 建立可運作的知識庫問答系統 |
+| **7. 對話式 RAG** | 多輪對話 | 結合對話歷史進行追問 | [7_conversational_rag.ipynb](./7_conversational_rag.ipynb) | 實作能記住上下文的多輪問答機器人 |
+| **8. 網頁內容 RAG** | 網頁載入 | 使用 `WebBaseLoader` 抓取網頁內容 | [8_web_scraping.ipynb](./8_web_scraping.ipynb) | 將線上網頁知識整合進 RAG 系統 |
 
-## window
-.venv\Script\activate
+- **進階網頁爬取範例（選修）**：[8_rag_web_scrape_firecrawl.py](./8_rag_web_scrape_firecrawl.py) 示範如何透過 Firecrawl **應用程式介面（API）** 處理需要 JavaScript 渲染的動態網頁。
 
-# 案例 1：智慧文檔問答系統（Port 7860）
-cd 4_rag
-python case1_smart_document_qa_system.py
-
-# 案例 2：多文檔智能比較系統（Port 7861）
-python case2_document_comparison_system.py
-```
-
-📖 **[完整案例使用說明文檔](RAG_實戰案例使用說明.md)**
+[↑ 回到本章導覽](#第-7-章-檢索增強生成rag)
 
 ---
 
-### 📝 學習測驗
+## 實戰案例與測驗
 
-**[📋 RAG 章節測驗 - 10 題精選](quiz_rag.md)**
+### Gradio 互動實戰案例
 
-測驗涵蓋：
-- ✅ RAG 基礎概念與優勢
-- ✅ 向量資料庫操作（Chroma）
-- ✅ Embedding 模型選擇
-- ✅ 文本分割策略
-- ✅ 檢索策略（Similarity、MMR、Threshold）
-- ✅ Metadata 過濾應用
-- ✅ RAG Chain 架構
-- ✅ 對話式 RAG
-- ✅ 網頁爬取整合
-- ✅ 實際應用場景分析
-
-**學習建議**：
-1. 完成所有 Notebook（1-8）後進行測驗
-2. 運行兩個實戰案例，理解實際應用
-3. 根據測驗結果調整學習重點
-4. 分數 7 分以下建議重新複習相關章節
-
----
-
-## 🚀 5 分鐘快速開始
-
-### 1. 環境設定
-
-```bash
-# 安裝必要套件
-pip install langchain langchain-community langchain-huggingface chromadb sentence-transformers
-
-# 設定環境變數（如需要）
-echo "HUGGINGFACE_API_KEY=your_api_key" > .env
-```
-
-### 2. 尋找適合繁體中文的嵌入模型(embedding model)
-
-#### 模型比較
-
-**BAAI/bge-m3(BAAI 北京智源)**
-- 參數量: ~569M (約 5.69 億)
-- Embedding 維度: 1024
-- 最大序列長度: 8192 tokens
-- 語言支援: 100+ 語言
-- 特點: BAAI (北京智源)開發, SOTA 多語言模型, 支援長文本 (8K) 且具備多功能 (稠密/稀疏) 檢索
-- 基礎架構(Base Architecture):XLM-RoBERTa
-- 基礎架構開發者: Meta (Facebook AI) 
-
-**intfloat/multilingual-e5-large(Microsoft開發)**
-- 參數量: 560M (24層)
-- Embedding 維度: 1024
-- 最大序列長度: 512 tokens
-- 語言支援: 100+ 語言
-- 特點: 微軟開發,在多語言基準測試上表現優異
-- 基礎架構(Base Architecture):XLM-RoBERTa
-- 基礎架構開發者: Meta (Facebook AI)
-
-**jinaai/jina-embeddings-v2-base-zh(BaseModel:Qwen3.0)**
-- 參數量: 161M (更輕量)
-- Embedding 維度: 768
-- 最大序列長度: **8192 tokens** ⭐
-- 語言支援: 中英雙語專門優化
-- 特點: 專門為中英混合輸入訓練,減少語言偏差
-- 開發:阿里巴巴
-
-#### 推薦建議2個繁體中文
-
-**準確度**
-- **BAAI/bge-m3實測時,準確度最高**
-- **multilingual-e5-large實測時,準確度較高**
-- **jina-embeddings-v2-base-zh 實測時,準確度一般**
-
-
-### 🚀 Embedding 模型選擇指南：BGE-m3 vs. Jina-v2 vs. E5
-
-繁體中文、英文、日文 混合語言任務選擇 Embedding 模型時，效能、文本長度和部署成本是關鍵。
-
-#### 快速比較表
-
-| 特性 | `BAAI/bge-m3` (首選) | `jina-embeddings-v2-base-zh` (輕量首選) | `intfloat/multilingual-e5-large` (舊) |
+| 案例 | 核心技術 | 檔案 | 職場應用場景 |
 | :--- | :--- | :--- | :--- |
-| **多語言性能** | 🥇 **頂尖 (SOTA)** | 🥈 優秀 (專精中英) | 🥉 良好 (舊 SOTA) |
-| **最大長度** | **8192 tokens** | **8192 tokens** | 512 tokens |
-| **參數量** | ~569M (大型) | **~161M (輕量級)** | ~560M (大型) |
-| **Embedding 維度**| 1024 | 768 | 1024 |
-| **核心優勢** | 精度最高、長文本、多功能 | 速度最快、長文本、中英優化 | 多語言支援 |
-| **主要缺點** | 模型體積大 | 多語言泛用性(非中英)稍弱 | **僅支援短文本 (512)** |
+| **案例 1：智慧文件問答系統** | Chroma ＋ RAG 鏈 ＋ 中繼資料過濾 | [case1_smart_document_qa_system.py](./case1_smart_document_qa_system.py) | 企業知識庫、客服手冊查詢 |
+| **案例 2：多文件智慧比較系統** | 並行檢索 ＋ `RunnableParallel` ＋ RAG | [case2_document_comparison_system.py](./case2_document_comparison_system.py) | 產品規格比較、合約條文對照 |
+
+操作前可先閱讀 [RAG 實戰案例使用說明](./RAG_實戰案例使用說明.md)，並依下列指令啟動（請先啟用你的虛擬環境，例如 `source .venv/bin/activate` 或 `.venv\Scripts\activate`）：
+
+```bash
+cd 4_rag
+python case1_smart_document_qa_system.py   # 案例 1（瀏覽器開啟 7860 連接埠）
+python case2_document_comparison_system.py # 案例 2（瀏覽器開啟 7861 連接埠）
+```
+
+### 章節測驗
+
+- 完成實作後，可挑戰 [RAG 章節測驗（10 題選擇題）](./quiz_rag.md)，檢驗自己對 Chroma、文字分割、中繼資料過濾與檢索策略的掌握度。
 
 ---
 
-### 💡 情境分析與建議
+## 快速動手試試
 
-#### 1. 選擇 `BAAI/bge-m3` 的情況 (追求最強性能)
+### 1. 安裝必要套件
 
-`bge-m3` 是目前公認最強的**開源多語言**模型，它幾乎結合了另外兩者的所有優點。
+```bash
+pip install langchain langchain-community langchain-huggingface chromadb sentence-transformers
+```
 
-* **SOTA 多語言性能**：在 MTEB 等多語言基準測試上全面領先，支援 100+ 語言，處理繁中、日文、英文混合的精度最高。
-* **長文本支援 (8K)**：與 Jina 同級，達到 **8192 tokens**，適合處理長文檔、法律文件或技術手冊。
-* **多功能性**：不僅支援稠密檢索 (Dense)，還支援稀疏 (Sparse) 和多向量 (ColBERT) 檢索，功能最全面。
-* **模型體積**：與 E5 屬於同一個「大型」級別 (~569M 參數)，部署成本高於 Jina。
+### 2. 建立第一個 RAG 問答基礎流程
 
-> **結論：** 如果您的硬體資源允許，且追求**最佳的多語言混合精度**與**長文檔處理能力**，`bge-m3` 是 2024-2025 年的首選。
+```python
+import os
+from pathlib import Path
+from langchain_community.document_loaders import TextLoader
+from langchain_text_splitters import CharacterTextSplitter
+from langchain_community.vectorstores import Chroma
+from langchain_community.embeddings import HuggingFaceEmbeddings
 
-#### 2. 選擇 `jina-embeddings-v2-base-zh` 的情況 (追求效率與中英)
+# 1. 載入文件（範例位於 books/ 目錄）
+loader = TextLoader("books/智慧型手機使用手冊.txt")
+documents = loader.load()
 
-Jina 找到了效能與效率的最佳平衡點，特別適合中英混合場景。
+# 2. 分割文字：每段最多 1000 字元，段落間重疊 200 字元避免上下文斷裂
+text_splitter = CharacterTextSplitter(chunk_size=1000, chunk_overlap=200)
+docs = text_splitter.split_documents(documents)
 
-* **輕量高效 (161M)**：模型參數量僅約 161M (相較於 bge-m3 和 E5 的 ~560M)，推理速度快非常多，部署成本顯著降低。
-* **長文本支援 (8K)**：同樣支援 **8192 tokens**，在輕量級模型中極為罕見。
-* **中英混合優化**：專為中英混合輸入訓練，在中文相關任務上的表現優於 E5 Multilingual，非常適合台灣的繁體中文使用場景。
+# 3. 載入支援中文的嵌入模型
+embeddings = HuggingFaceEmbeddings(model_name="jinaai/jina-embeddings-v2-base-zh")
 
-> **結論：** 如果您的應用**高度專注於中英混合**，且**推理速度**、**部署成本**是重要考量，Jina v2 是兼具長文本能力的最佳選擇。
+# 4. 建立或載入持久化向量資料庫
+db_path = os.path.abspath("./db/mobile")
+if Path(db_path).exists():
+    db = Chroma(persist_directory=db_path, embedding_function=embeddings)
+else:
+    db = Chroma.from_documents(docs, embeddings, persist_directory=db_path)
 
-#### 3. 選擇 `multilingual-e5-large` 的情況 (舊專案或短文本)
+# 5. 檢索與「相機功能」最相似的 3 個段落
+results = db.similarity_search("相機功能", k=3)
+print(results)
+```
 
-E5 曾是 SOTA，但在當前已被超越，其最大的限制在於文本長度。
+#### 讀懂這段程式
 
-* **多語言支援**：支援 100+ 語言，是成熟的多語言模型。
-* **主要限制 (512 tokens)**：最大序列長度**僅 512 tokens**。在 RAG 應用中，這意味著您必須將所有文件切得非常碎，可能導致語義流失，不適合處理長文檔。
-* **性能**：已被 `bge-m3` 全面超越。
+- **避免重複建立資料庫**：透過 `Path(db_path).exists()` 檢查本機是否已存有 Chroma 資料庫；若已存在就直接載入，省下重新計算嵌入向量的時間。
+- **核心四元件**：文件載入器（`TextLoader`）→ 文字分割器（`CharacterTextSplitter`）→ 嵌入模型（`HuggingFaceEmbeddings`）→ 向量資料庫（`Chroma`）。
 
-> **結論：** 除非是維護舊專案，或您的任務 100% 確定**只會處理短句或標題** (例如：短句相似度比對)，否則**不建議**在新專案中選用。
+[↑ 回到本章導覽](#第-7-章-檢索增強生成rag)
 
+---
 
+## 繁體中文嵌入模型選型
 
-**使用範例:**
+處理繁體中文與中英混合文件時，可依硬體資源與準確度需求選擇以下三款開源模型：
+
+| 模型名稱 | 最大長度 | 參數量 | 向量維度 | 適用建議 |
+| :--- | :--- | :--- | :--- | :--- |
+| `BAAI/bge-m3` | 8192 tokens | 約 569M | 1024 | **追求最高準確度首選**：支援百種語言與長文件，支援 **稠密檢索（Dense Retrieval）** 與 **稀疏檢索（Sparse Retrieval）** |
+| `jinaai/jina-embeddings-v2-base-zh` | 8192 tokens | 約 161M | 768 | **追求速度與輕量首選**：專為中英雙語優化，體積小、推論快且支援長文件 |
+| `intfloat/multilingual-e5-large` | 512 tokens | 約 560M | 1024 | **僅限舊專案或短句**：上限僅 512 tokens，不適合長篇技術文件 |
+
+<details>
+<summary>展開查看模型實測細節與 SentenceTransformer 單獨測試程式碼</summary>
+
+- 若硬體記憶體充足且重視混合語言精準度，建議優先選用 `BAAI/bge-m3`。
+- 若希望在本機電腦快速跑通範例、減少記憶體佔用，建議選用 `jinaai/jina-embeddings-v2-base-zh`。
 
 ```python
 from sentence_transformers import SentenceTransformer
 
 model = SentenceTransformer(
     "jinaai/jina-embeddings-v2-base-zh",
-    trust_remote_code=True
+    trust_remote_code=True,
 )
-model.max_seq_length = 8192  # 可調整
-
-embeddings = model.encode([
-    '這是一段繁體中文測試',
-    'This is an English test'
-])
+model.max_seq_length = 8192
+embeddings = model.encode(["這是一段繁體中文測試", "This is an English test"])
 ```
 
+- **官方參考資源**：[LangChain RAG 官方文件](https://python.langchain.com/docs/use_cases/question_answering/)、[Chroma 官方文件](https://docs.trychroma.com/)、[HuggingFace 嵌入模型列表](https://huggingface.co/models?pipeline_tag=sentence-similarity)。
 
-### 2. 第一個 RAG 系統
-```python
-from langchain_community.document_loaders import TextLoader
-from langchain_text_splitters import CharacterTextSplitter
-from langchain_community.vectorstores import Chroma
-from langchain_community.embeddings import HuggingFaceEmbeddings
-import os
-from pathlib import Path
-
-
-# 載入文檔
-loader = TextLoader("books/智慧型手機使用手冊.txt")
-documents = loader.load()
-
-# 分割文檔
-# chunk_size=1000: 每個文本區塊最多 1000 個字元，避免超過模型限制
-# chunk_overlap=200: 區塊之間重疊 200 個字元，防止重要資訊在分割時被切斷
-text_spliter = CharacterTextSplitter(chunk_size=1000, chunk_overlap=200)
-docs = text_spliter.split_documents(documents)
-
-# 使用 HuggingFace 的中文 embedding 模型
-embeddings = HuggingFaceEmbeddings(
-    model_name = 'jinaai/jina-embeddings-v2-base-zh'
-)
-
-# 設定向量資料庫路徑（使用絕對路徑避免權限問題）
-db_path = os.path.abspath("./db/mobile")
-
-# 檢查資料庫是否已存在，避免每次都重建
-if Path(db_path).exists():
-    # 資料庫已存在，直接載入
-    db = Chroma(persist_directory=db_path, embedding_function=embeddings)
-    print("載入現有資料庫")
-else:
-    # 資料庫不存在，建立新的向量資料庫
-    db = Chroma.from_documents(docs, embeddings, persist_directory=db_path)
-    print("建立新資料庫")
-
-# 查詢與「相機功能」最相似的 3 個文本區塊
-results = db.similarity_search("相機功能", k=3)
-print(results)
-```
-
-### 3. 理解 RAG 關鍵組件
-```python
-# 文檔載入器 (Document Loader)
-loader = TextLoader("file.txt")  # 支援多種格式
-
-# 文本分割器 (Text Splitter)
-splitter = CharacterTextSplitter(chunk_size=1000, chunk_overlap=100)
-
-# 嵌入模型 (Embedding Model)
-embeddings = HuggingFaceEmbeddings(model_name="model-name")
-
-# 向量存儲 (Vector Store)
-db = Chroma.from_documents(docs, embeddings)
-
-# 檢索器 (Retriever)
-retriever = db.as_retriever(search_type="similarity", search_kwargs={"k": 3})
-```
+</details>
 
 ---
 
+## 自我檢核
 
-## ❓ 常見問題速答
-
-### Q1: 什麼時候使用 RAG？
-當你需要 LLM 回答特定領域知識或最新資訊時
-
-### Q2: RAG 和微調(Fine-tuning)的差別？
-- **RAG**：動態檢索外部知識，易於更新
-- **微調**：將知識固化到模型中，更新成本高
-
-### Q3: 如何選擇 Embedding 模型？
-- 中文內容：推薦 `jinaai/jina-embeddings-v2-base-zh`
-- 多語言和中文內容：推薦 `intfloat/multilingual-e5-large`
-- 效能優先：OpenAI `text-embedding-3-small`
-
-### Q4: 如何優化檢索效果？
-1. 調整 `chunk_size` 和 `chunk_overlap`
-2. 使用合適的檢索策略（similarity、MMR）
-3. 添加元數據過濾
-4. 調整 `k` 值（返回結果數量）
-
-### Q5: Chroma 資料如何持久化？
-```python
-# 持久化到本機
-db = Chroma.from_documents(
-    docs,
-    embeddings,
-    persist_directory="./chroma_db"
-)
-
-# 載入已存在的資料庫
-db = Chroma(
-    persist_directory="./chroma_db",
-    embedding_function=embeddings
-)
-```
+1. 成功執行 [1_rag_basics.ipynb](./1_rag_basics.ipynb)，確認程式能在 `db/` 目錄建立向量資料庫並回傳查詢結果。
+2. 執行 [6_one_off_question.ipynb](./6_one_off_question.ipynb) 與 [7_conversational_rag.ipynb](./7_conversational_rag.ipynb)，確認模型能依據手冊內容回答問題並支援連續追問。
+3. 啟動 [case1_smart_document_qa_system.py](./case1_smart_document_qa_system.py) 在瀏覽器開啟 Gradio 介面，選擇任一本手冊提問並核對答案來源。
+4. 完成 [RAG 章節測驗](./quiz_rag.md) 的 10 道題目。
 
 ---
 
-## 📦 資源與數據
-
-### books/ 目錄
-包含教學用的繁體中文使用手冊文本：
-- 家電類：智慧型手機使用手冊、洗衣機使用說明、冷氣機安裝維護手冊、路由器設定手冊
-- 交通類：電動機車使用手冊
-- 生活類：信用卡權益說明、健保就醫指南、租屋契約範本與說明
-
-### db/ 目錄
-自動生成的向量資料庫存儲位置（執行範例後會自動建立）
-
----
-
-## 🎯 學習路徑建議
-
-### 🎓 初學者路線（推薦使用 Jupyter Notebook）
-
-**Step 1: 基礎入門 (必學)**
-
-1. 📓 [1_rag_basics.ipynb](1_rag_basics.ipynb) - 理解向量資料庫基本概念
-2. 📓 [2_rag_basics_metadata.ipynb](2_rag_basics_metadata.ipynb) - 學習處理多檔案
-3. 📓 [3_text_splitting.ipynb](3_text_splitting.ipynb) - 理解文本分割策略
-
-**Step 2: 實用應用**
-
-4. 📓 [6_one_off_question.ipynb](6_one_off_question.ipynb) - 建立第一個問答系統
-5. 📓 [7_conversational_rag.ipynb](7_conversational_rag.ipynb) - 對話式 RAG 系統
-
-**Step 3: 進階學習 (選學)**
-
-7. 📓 [4_embedding_comparison.ipynb](4_embedding_comparison.ipynb) - 比較不同 Embedding 模型
-8. 📓 [5_retriever_strategies.ipynb](5_retriever_strategies.ipynb) - 學習檢索策略
-9. 📓 [8_web_scraping.ipynb](8_web_scraping.ipynb) - 網頁內容整合
-
-**學習時間**: 約 4-6 小時
-
----
-
-### 🚀 進階開發者路線
-
-**Notebook 完整學習**
-
-1. 📓 依序完成 1-8 所有 Notebook
-2. 📓 深入理解每個 Notebook 的程式碼實作
-3. 📓 重點學習 [7_conversational_rag.ipynb](7_conversational_rag.ipynb) - 實作對話系統
-
-**進階擴展**
-
-4. 🐍 研究 `8_rag_web_scrape_firecrawl.py` - 動態網頁爬取
-5. 🔨 將 Notebook 範例改寫為生產環境的 Python 模組
-6. 📦 整合到自己的專案中
-
-**學習時間**: 約 6-10 小時
-
----
-
-### 💼 實戰專案路線
-
-**應用 Notebook 1-8 建立自己的 RAG 系統**
-
-1. **文檔問答系統** - 使用 Notebook 1-6 建立公司內部文檔查詢系統
-2. **知識庫機器人** - 使用 Notebook 7 建立多輪對話知識助手
-3. **網頁內容分析** - 使用 Notebook 8 + Firecrawl 爬取並分析網頁內容
-4. **多模型比較** - 使用 Notebook 4 比較不同 Embedding 模型效果
-5. **自訂領域 RAG** - 整合到自己的專案中
-
-**學習時間**: 約 8-12 小時
-
-**專案建議**:
-- 使用 Notebook 1-8 作為基礎範本
-- 根據需求選擇合適的 Embedding 模型(Notebook 4)和檢索策略(Notebook 5)
-- 從簡單的單次問答(Notebook 6)開始,逐步擴展到對話式系統(Notebook 7)
-- 善用 books/ 資料夾的範例文本進行測試
-
----
-
-### 📚 學習建議
-
-- ✅ **優先使用 Jupyter Notebook** - 所有核心概念都已涵蓋(1-8)
-- ✅ **互動式學習** - 每個 Notebook 都可以邊學邊執行,立即看到結果
-- ✅ **循序漸進** - 按照編號順序學習,從基礎到進階
-- ✅ **實作優先** - 先動手做,再深入理解原理
-- ✅ **Firecrawl 選學** - 如需處理動態網頁,可參考進階 Python 範例
-
----
-
-## 🔗 相關資源
-
-- [LangChain 官方文檔](https://python.langchain.com/docs/use_cases/question_answering/)
-- [Chroma 官方文檔](https://docs.trychroma.com/)
-- [HuggingFace Embeddings](https://huggingface.co/models?pipeline_tag=sentence-similarity)
-
----
-
-## 💡 提示
-
-- 首次執行範例時會下載 Embedding 模型，可能需要較長時間
-- 建議使用 GPU 加速 Embedding 計算（特別是處理大量數據時）
-- 向量資料庫建立後可重複使用，無需每次重新建立
-- 實際應用中建議添加錯誤處理和日誌記錄
+[⬅️ 上一章：第 6 章 鏈（Chains）](../3_chains/README.md) ｜ [🏠 回課程總覽](../README.md) ｜ [下一章：第 8 章 代理與工具 ➔](../5_agents_and_tools/README.md)

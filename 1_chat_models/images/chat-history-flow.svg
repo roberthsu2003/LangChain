@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 1200 620"
+     width="100%" height="100%"
+     preserveAspectRatio="xMidYMid meet"
+     style="background-color: #fff"
+     font-family="system-ui, -apple-system, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif">
+  <title>聊天模型對話歷史管理機制圖</title>
+  <desc>比較無對話記憶的單次提問與透過訊息列表保存 SystemMessage、HumanMessage 與 AIMessage 的連續對話流程。</desc>
+  <rect width="100%" height="100%" fill="#FFFFFF" />
+
+  <defs>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569" />
+    </marker>
+    <marker id="arrow-indigo" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#4F46E5" />
+    </marker>
+  </defs>
+
+  <!-- 標題 -->
+  <text x="600" y="50" text-anchor="middle" font-size="26" font-weight="700" fill="#0F172A">為什麼需要對話管理？Chat Models 的訊息列表機制</text>
+  <text x="600" y="82" text-anchor="middle" font-size="15" fill="#475569">語言模型本身不會記住上一次的對話，必須由程式每次將完整訊息列表（messages）一併送出</text>
+
+  <!-- 左側：無記憶單次呼叫 -->
+  <rect x="60" y="120" width="440" height="430" rx="16" fill="#FEF2F2" stroke="#FECACA" stroke-width="2" />
+  <rect x="60" y="120" width="440" height="52" rx="16" fill="#DC2626" />
+  <rect x="60" y="150" width="440" height="22" fill="#DC2626" />
+  <text x="280" y="153" text-anchor="middle" font-size="18" font-weight="700" fill="#FFFFFF">無對話管理：模型會「忘記」剛才說的話</text>
+
+  <rect x="95" y="198" width="370" height="68" rx="10" fill="#FFFFFF" stroke="#FCA5A5" stroke-width="1.5" />
+  <text x="115" y="226" font-size="14" font-weight="700" fill="#1E293B">第 1 次呼叫：model.invoke("我叫小明")</text>
+  <text x="115" y="250" font-size="13" fill="#475569">AI 回覆：「你好，小明！」</text>
+
+  <line x1="280" y1="270" x2="280" y2="305" stroke="#475569" stroke-width="2" marker-end="url(#arrow-slate)" />
+
+  <rect x="95" y="312" width="370" height="80" rx="10" fill="#FFFFFF" stroke="#FCA5A5" stroke-width="1.5" />
+  <text x="115" y="340" font-size="14" font-weight="700" fill="#1E293B">第 2 次呼叫：model.invoke("我叫什麼名字？")</text>
+  <text x="115" y="366" font-size="13" font-weight="600" fill="#DC2626">AI 回覆：「抱歉，我不知道你的名字。」</text>
+
+  <rect x="95" y="420" width="370" height="96" rx="10" fill="#FEE2E2" />
+  <text x="280" y="454" text-anchor="middle" font-size="14" font-weight="700" fill="#991B1B">原因說明</text>
+  <text x="280" y="480" text-anchor="middle" font-size="13" fill="#7F1D1D">每次 API 呼叫都是獨立請求，</text>
+  <text x="280" y="500" text-anchor="middle" font-size="13" fill="#7F1D1D">伺服器端預設不會保留前一次的對話狀態</text>
+
+  <!-- 右側：使用 chat_history 列表 -->
+  <rect x="540" y="120" width="600" height="430" rx="16" fill="#EEF2FF" stroke="#C7D2FE" stroke-width="2" />
+  <rect x="540" y="120" width="600" height="52" rx="16" fill="#4338CA" />
+  <rect x="540" y="150" width="600" height="22" fill="#4338CA" />
+  <text x="840" y="153" text-anchor="middle" font-size="18" font-weight="700" fill="#FFFFFF">有對話管理：使用訊息列表（chat_history）保存上下文</text>
+
+  <!-- 訊息堆疊 -->
+  <rect x="575" y="196" width="310" height="56" rx="8" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1.5" />
+  <text x="595" y="220" font-size="14" font-weight="700" fill="#92400E">1. SystemMessage（系統設定）</text>
+  <text x="595" y="240" font-size="12" fill="#78350F">「你是一位專業的客服助理」</text>
+
+  <rect x="575" y="264" width="310" height="56" rx="8" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.5" />
+  <text x="595" y="288" font-size="14" font-weight="700" fill="#1E40AF">2. HumanMessage（使用者提問）</text>
+  <text x="595" y="308" font-size="12" fill="#475569">「我叫小明，想詢問退貨流程」</text>
+
+  <rect x="575" y="332" width="310" height="56" rx="8" fill="#ECFDF5" stroke="#34D399" stroke-width="1.5" />
+  <text x="595" y="356" font-size="14" font-weight="700" fill="#065F46">3. AIMessage（模型先前回答）</text>
+  <text x="595" y="376" font-size="12" fill="#475569">「小明你好！退貨請提供訂單編號」</text>
+
+  <rect x="575" y="400" width="310" height="56" rx="8" fill="#FFFFFF" stroke="#6366F1" stroke-width="2" />
+  <text x="595" y="424" font-size="14" font-weight="700" fill="#3730A3">4. HumanMessage（最新提問）</text>
+  <text x="595" y="444" font-size="12" fill="#475569">「我剛才說我叫什麼名字？」</text>
+
+  <!-- 右側送出箭頭與結果 -->
+  <line x1="895" y1="330" x2="945" y2="330" stroke="#4F46E5" stroke-width="3" marker-end="url(#arrow-indigo)" />
+
+  <rect x="955" y="245" width="160" height="170" rx="12" fill="#FFFFFF" stroke="#4F46E5" stroke-width="2" />
+  <text x="1035" y="284" text-anchor="middle" font-size="15" font-weight="700" fill="#312E81">ChatModel</text>
+  <text x="1035" y="314" text-anchor="middle" font-size="13" fill="#475569">一次讀取完整</text>
+  <text x="1035" y="334" text-anchor="middle" font-size="13" fill="#475569">1 ~ 4 筆紀錄</text>
+  <rect x="970" y="354" width="130" height="44" rx="8" fill="#D1FAE5" />
+  <text x="1035" y="381" text-anchor="middle" font-size="13" font-weight="700" fill="#065F46">「你叫小明！」</text>
+
+  <rect x="575" y="476" width="540" height="48" rx="10" fill="#E0E7FF" />
+  <text x="845" y="505" text-anchor="middle" font-size="14" font-weight="600" fill="#312E81">進階作法：可將歷史訊息存進 Firebase Firestore，讓對話紀錄永久保存</text>
+
+  <!-- 底部註記 -->
+  <text x="600" y="586" text-anchor="middle" font-size="14" fill="#64748B">LangChain 透過統一的訊息物件格式，讓相同的對話管理邏輯可無縫切換不同模型廠商</text>
+</svg>

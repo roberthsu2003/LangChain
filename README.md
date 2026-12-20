@@ -1,102 +1,82 @@
-# 🚀 Python x LangChain 實作生成式AI
+# Python × LangChain 實作生成式 AI
 
-> [有經驗開發者的學習建議](./學習建議.md)
+從零開始學習 LangChain，將 **大型語言模型（LLM）** 與企業資料、外部工具串接，打造可實際解決職場問題的自動化應用。
 
-> **讓 AI 開發變得簡單而強大** - 從零開始學習 LangChain，打造專業級 AI 應用
+## 適用情境與先備知識
 
-大型語言模型的應用範圍非常廣泛，從虛擬助理到AI聊天機器人，再到AI搜索引擎和文本內容編輯器。這些應用在各行各業中發揮著重要作用，大大地提升了自動化和AI化的水準，實具有革命性意義，成為現代科技不可或缺的一部分。
+- **適用對象**：想把 **生成式人工智慧（Generative AI）** 導入日常工作的開發者與自學者（例如：自動整理文件問答、串接公司知識庫、打造自動執行任務的智慧助手）。
+- **先備知識**：具備基礎 Python 語法概念即可；不需具備機器學習或深度學習理論背景。
+- **環境需求**：Windows、macOS 或 Linux 電腦，並安裝編輯器（VS Code 或 Cursor）與 Python 環境（可參考 [第 1 章 建立開發環境](./建立langchain開發環境/README.md) 依步驟安裝）。
 
-在生成式 AI 應用開發中，隨著企業對 AI 應用的期望值提高以及 AI 技術的迅速發展，如何加快開發速度並降低 AI 模型整合門檻成為了關鍵。
-
-**LangChain 作為生成式 AI 開發的核心工具，將語言模型簡化為模組化組件，使您能夠迅速構建本地端(端到端)的 AI 應用。**
-
----
-
-## 📚 學習路徑導覽
-
-### 🎯 基礎概念
-| 章節 | 主題 | 功能說明 | 學習重點 |
-|------|------|----------|----------|
-| **第0章** | [何謂代理(agency workflow)](./何謂AIAgent) | 🤖 AI代理概念介紹 | 了解AI代理的工作原理和應用場景 |
-| **第1章** | [建立langchain開發環境](./建立langchain開發環境/README.md) | ⚙️ 環境建置與配置 | 安裝LangChain、設定開發環境 |
-
-### 🛠️ 核心技術
-| 章節 | 主題 | 功能說明 | 學習重點 |
-|------|------|----------|----------|
-| **第2章** | [Gradio介面使用](https://github.com/roberthsu2003/gradio) | 🎨 快速建立AI**介面** | 使用Gradio快速建立互動式AI應用 |
-| **第3章** | [本地端模型_連結ollama](./0_連結ollama/README.md) | 🏠 本地AI模型部署 | 安裝Ollama、使用本地LLM模型 |
-| **第4章** | [聊天模型(Chat Models)](./1_chat_models) | 💬 AI對話功能 | 整合各種AI模型API，實現智能對話 |
-| **第5章** | [提示樣版(Prompt Templates)](./2_prompt_templates/) | 📝 提示工程技術 | 結構化提示、動態輸入、提升重複使用性 |
-
-### 🔗 進階應用
-| 章節 | 主題 | 功能說明 | 學習重點 |
-|------|------|----------|----------|
-| **第6章** | [連結Chains](./3_chains/) | ⛓️ 工作流程串接 | 將多個AI元件串聯成自動化流程 |
-| **第7章** | [RAG (Retrieval-Augmented Generation)](./4_rag) | 🔍 檢索增強生成 | 向量資料庫、文本分割、Embedding模型、檢索策略、對話式RAG、網頁爬取整合 |
-| **第8章** | [Agents & Tools](./5_agents_and_tools) | 🤖 智能代理與工具 | Agent 類型（ReAct、Structured Chat）、工具建立（Constructor、Decorator、BaseTool）、多 Agent 協作、實戰案例（研究助手、客服系統） |
-
-### 🎯 實戰應用
-| 章節 | 主題 | 功能說明 | 學習重點 |
-|------|------|----------|----------|
-| **第9章(待完善)** | [簡單應用範例](簡單範例) | 🚀 實際專案案例 | 整合所學技術，建立完整AI應用 |
+> **💡 進階讀者參考**：如果你已經有開發經驗，想直接了解設計 **代理（Agent）** 的核心思維，建議先閱讀 [有經驗開發者的學習建議](./學習建議.md)。
 
 ---
 
-## 🎯 快速開始指南
+## 學習路徑總覽
 
-### 新手推薦學習順序
-1. **第1章** → 建立開發環境
-2. **第3章** → 學習本地模型使用
-3. **第4章** → 掌握聊天模型
-4. **第5章** → 學習提示工程
-5. **第6章** → 理解鏈的概念
-6. **第7章** → RAG應用（檢索增強生成）
-7. **第8章** → 智能代理開發（Agent 與 Tools）
-
-### 進階開發者快速通道
-- 已熟悉基礎？直接跳到 **第7章 RAG** 學習檢索增強生成
-- 想建立智能助手？前往 **第8章 Agents & Tools** 查看實戰案例
-- 需要快速原型？使用 **第2章 Gradio** 建立互動介面
----
-
-## 🔧 技術特色
-### 🌟 核心優勢
-- **模組化設計**: 每個元件都可獨立使用和組合
-- **多模型支援**: 支援OpenAI、Google、本地模型等
-- **簡化開發**: 降低AI應用開發門檻
-- **實戰導向**: 提供完整的實作範例
-
-### 🎨 介面工具
-- **Gradio**: 快速建立互動式AI介面
-- **Streamlit**: 建立數據科學應用
-- **Web介面**: 支援各種前端框架
-
-### 🏠 部署選項
-- **本地部署**: 使用Ollama在本地運行
-- **雲端部署**: 支援各種雲端平台
-- **混合部署**: 結合本地和雲端優勢
----
-
-## 📖 學習資源
-
-### 📚 參考資料
-- [LangChain 官方文檔](https://python.langchain.com/)
-- [LangChain Crash Course](https://github.com/bhancockio/langchain-crash-course)
-- [LangChain Crash Course 影片](https://youtu.be/yF9kGESAi3M?si=yfU54HMUf9yrm0kW)
-
-### 🎥 教學影片
-- [LangChain 基礎教學](https://youtu.be/yF9kGESAi3M?si=yfU54HMUf9yrm0kW)
-- [AI介面-gradio](https://github.com/roberthsu2003/gradio)
-
-### 💡 社群支援
-- [GitHub Issues](https://github.com/langchain-ai/langchain)
-- [Discord 社群](https://discord.gg/langchain)
-- [Stack Overflow](https://stackoverflow.com/questions/tagged/langchain)
+![Python × LangChain 四階段學習路徑總覽](./resources/diagrams/langchain-learning-path.svg)
 
 ---
 
+## 章節導覽
 
-> **💡 提示**: 建議從第1章開始，按順序學習，每個章節都有完整的範例和說明。
+### 階段 1：基礎概念與環境
 
+| 章節 | 主題 | 說明 | 完成後會看到 |
+| :--- | :--- | :--- | :--- |
+| **第 0 章** | [何謂 AI 代理](./何謂AIAgent/README.md) | 認識 **工作流（Workflow）** 與 **代理（Agent）** 的核心差異與常見架構模式 | 能分辨固定流程與自主決策代理的適用情境 |
+| **第 1 章** | [建立 LangChain 開發環境](./建立langchain開發環境/README.md) | 使用 Miniconda 或 Docker 建置 Python、LangChain 與本機模型環境 | 電腦可成功執行 Python 並匯入 LangChain 套件 |
 
+### 階段 2：核心元件操作
 
+| 章節 | 主題 | 說明 | 完成後會看到 |
+| :--- | :--- | :--- | :--- |
+| **第 2 章** | [Gradio 介面使用](https://github.com/roberthsu2003/gradio) | 使用 Gradio 快速建立互動式網頁 **圖形使用者介面（GUI）** | 在瀏覽器開啟可輸入文字並即時回覆的網頁介面 |
+| **第 3 章** | [本機端模型：連結 Ollama](./0_連結ollama/README.md) | 在自己電腦部署 Ollama 並執行開源的大型語言模型 | 不需連網與付費 **應用程式介面（API）** 即可與模型對話 |
+| **第 4 章** | [聊天模型（Chat Models）](./1_chat_models/README.md) | 整合多種雲端與本機模型，管理對話紀錄與角色設定 | 透過統一的程式碼介面切換不同語言模型 |
+| **第 5 章** | [提示樣板（Prompt Templates）](./2_prompt_templates/README.md) | 學習 **提示工程（Prompt Engineering）** 與動態變數樣板 | 透過一份樣板自動套用不同輸入資料產生結構化提示 |
+
+### 階段 3：進階串接應用
+
+| 章節 | 主題 | 說明 | 完成後會看到 |
+| :--- | :--- | :--- | :--- |
+| **第 6 章** | [鏈（Chains）](./3_chains/README.md) | 將提示樣板、模型與輸出解析器串接成自動化管線 | 單次呼叫即可完成多步驟資料轉換與文字處理 |
+| **第 7 章** | [檢索增強生成（RAG）](./4_rag/README.md) | 結合 **向量資料庫（Vector Database）**、文字分割與 **嵌入（Embedding）** 模型 | 讓模型依據你提供的 PDF 或網頁內容精準回答問題 |
+| **第 8 章** | [代理與工具（Agents & Tools）](./5_agents_and_tools/README.md) | 建立自訂 **工具（Tools）** 與多代理協作實戰（研究助手、客服系統） | 模型能自主決定何時呼叫外部工具查資料並完成任務 |
+
+### 階段 4：實戰整合
+
+| 章節 | 主題 | 說明 | 完成後會看到 |
+| :--- | :--- | :--- | :--- |
+| **第 9 章（建置中）** | [簡單應用範例](./簡單範例/README.md) | 整合模型、知識庫檢索與互動介面的完整實作案例 | 一個可直接演示的完整專案成品 |
+
+---
+
+## 快速開始指南
+
+- **零基礎初學者**：請依序從 [第 0 章 何謂 AI 代理](./何謂AIAgent/README.md) 與 [第 1 章 建立開發環境](./建立langchain開發環境/README.md) 開始，每章均附有可執行的範例程式與自我測驗。
+- **已熟悉 Python 與 API 的開發者**：
+  - 想讓模型讀取私有文件，請直接前往 [第 7 章 檢索增強生成（RAG）](./4_rag/README.md)。
+  - 想讓模型自動呼叫工具執行任務，請前往 [第 8 章 代理與工具](./5_agents_and_tools/README.md) 查看實戰案例。
+
+---
+
+## 技術架構特色與學習資源
+
+<details>
+<summary>展開查看本課程使用的核心工具、部署選項與外部參考資源</summary>
+
+### 核心技術與介面工具
+- **模組化開發**：以 LangChain 元件為核心，可獨立測試後再組合成完整流程。
+- **互動介面**：主要搭配 Gradio 快速建立網頁操作介面，亦相容 Streamlit 或其他前端框架。
+- **彈性部署**：支援 Ollama 本機離線運行、雲端模型 API，以及混合架構。
+
+### 參考資料與社群
+- [LangChain 官方文件](https://python.langchain.com/)
+- [LangChain Crash Course 教材庫](https://github.com/bhancockio/langchain-crash-course)
+- [LangChain 基礎教學影片](https://youtu.be/yF9kGESAi3M?si=yfU54HMUf9yrm0kW)
+- [AI 介面：Gradio 教學](https://github.com/roberthsu2003/gradio)
+- [LangChain GitHub Issues](https://github.com/langchain-ai/langchain)
+- [LangChain Discord 社群](https://discord.gg/langchain)
+
+</details>

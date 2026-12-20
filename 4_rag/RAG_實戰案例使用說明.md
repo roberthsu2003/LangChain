@@ -1,6 +1,10 @@
-# 📚 RAG 實戰案例使用說明
+[課程總覽](../README.md) › [第 7 章 檢索增強生成（RAG）](./README.md) › RAG 實戰案例使用說明
 
-> 本文檔說明如何運行和使用兩個 RAG 實戰案例
+# RAG 實戰案例使用說明
+
+> 本文件說明如何執行與使用兩個 **檢索增強生成（RAG）** 實戰案例。
+
+[⬅️ 返回第 7 章 檢索增強生成（RAG）](./README.md)
 
 ---
 
@@ -211,9 +215,9 @@ pip install python-dotenv
 
 ### Q1: 首次運行很慢？
 **A**: 首次運行需要：
-1. 下載 Embedding 模型（約 500MB）
-2. 建立向量資料庫（約 2-3 分鐘）
-3. 後續運行會直接載入，速度快很多
+1. 下載 **嵌入模型（Embedding Model）**（約 500MB）
+2. 首次建立 **向量資料庫（Vector Database）**
+3. 後續執行會直接載入現有資料庫，速度會明顯加快
 
 ### Q2: 顯示「向量資料庫未初始化」？
 **A**: 檢查：
@@ -259,52 +263,27 @@ python case1_smart_document_qa_system.py
 
 ## 💡 技術解析
 
-### 案例 1 的技術架構
+整體基礎流程可對照 [RAG 兩階段運作流程圖](./images/rag-workflow.svg)。兩個實戰案例的差異在於檢索器的組織方式：
 
-```
-使用者問題
-    ↓
-Metadata 過濾（選擇文檔）
-    ↓
-向量檢索（Chroma）
-    ↓
-格式化文檔（format_docs）
-    ↓
-RAG Prompt Template
-    ↓
-Ollama LLM
-    ↓
-格式化輸出
-    ↓
-顯示結果 + 來源
-```
+### 案例 1 的技術架構（單一檢索過濾）
+
+1. 接收使用者問題後，透過 **中繼資料（Metadata）** 過濾指定文件。
+2. 交由 Chroma 向量資料庫執行檢索，並以 `format_docs` 整理段落文字。
+3. 套用 RAG **提示樣板（Prompt Template）** 送交 Ollama 模型推論。
+4. 格式化輸出結果並附上參考來源。
 
 **關鍵技術**：
-- `filter={"source_name": doc_name}` - Metadata 過濾
+- `filter={"source_name": doc_name}` - 中繼資料過濾
 - `search_type="similarity"` 或 `"mmr"` - 檢索策略
 - `RunnablePassthrough` - 傳遞變數
-- RAG Chain 組合
+- RAG 鏈組合
 
-### 案例 2 的技術架構
+### 案例 2 的技術架構（多路並行檢索）
 
-```
-使用者問題
-    ↓
-建立多個檢索器（每個文檔一個）
-    ↓
-RunnableParallel（並行檢索）
-    ├─→ Retriever 1 → 文檔 1 內容
-    ├─→ Retriever 2 → 文檔 2 內容
-    └─→ Retriever 3 → 文檔 3 內容
-    ↓
-比較 Prompt Template
-    ↓
-Ollama LLM
-    ↓
-比較分析結果
-    ↓
-格式化顯示
-```
+1. 為每份目標文件分別建立獨立的檢索器（Retriever）。
+2. 使用 `RunnableParallel` 同步平行檢索多份文件的相關段落。
+3. 將多份檢索內容彙整後套用比較專用的提示樣板。
+4. 由 Ollama 模型產出結構化對比分析結果。
 
 **關鍵技術**：
 - `RunnableParallel` - 並行執行多個檢索

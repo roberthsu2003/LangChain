@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 1200 620"
+     width="100%" height="100%"
+     preserveAspectRatio="xMidYMid meet"
+     style="background-color: #fff"
+     font-family="system-ui, -apple-system, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif">
+  <title>檢索增強生成（RAG）兩階段運作流程圖</title>
+  <desc>展示 RAG 系統的離線建立知識庫階段（載入文件、文字分割、嵌入向量、存入向量資料庫）與線上問答檢索階段（使用者提問、檢索相關段落、結合提示送給大型語言模型產生回答）。</desc>
+  <rect width="100%" height="100%" fill="#FFFFFF" />
+
+  <defs>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563EB" />
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669" />
+    </marker>
+  </defs>
+
+  <!-- 標題 -->
+  <text x="600" y="48" text-anchor="middle" font-size="26" font-weight="700" fill="#0F172A">檢索增強生成（RAG）兩階段運作流程</text>
+  <text x="600" y="80" text-anchor="middle" font-size="15" fill="#475569">先將私有文件轉換為向量存入資料庫，提問時再檢索相關段落交給模型作答</text>
+
+  <!-- 階段一：建立知識庫 -->
+  <rect x="60" y="110" width="1080" height="200" rx="16" fill="#EFF6FF" stroke="#93C5FD" stroke-width="2" />
+  <text x="90" y="144" font-size="17" font-weight="700" fill="#1E40AF">階段一：準備知識庫（只需建立一次，後續可直接載入使用）</text>
+
+  <rect x="90" y="170" width="210" height="108" rx="12" fill="#FFFFFF" stroke="#60A5FA" stroke-width="2" />
+  <text x="195" y="206" text-anchor="middle" font-size="15" font-weight="700" fill="#1E3A8A">1. 載入文件（Loader）</text>
+  <text x="195" y="232" text-anchor="middle" font-size="13" fill="#475569">讀取手冊、PDF 或網頁</text>
+  <text x="195" y="254" text-anchor="middle" font-size="12" fill="#64748B">（例如 books/ 檔案）</text>
+
+  <line x1="305" y1="224" x2="345" y2="224" stroke="#2563EB" stroke-width="2.5" marker-end="url(#arrow-blue)" />
+
+  <rect x="350" y="170" width="220" height="108" rx="12" fill="#FFFFFF" stroke="#60A5FA" stroke-width="2" />
+  <text x="460" y="206" text-anchor="middle" font-size="15" font-weight="700" fill="#1E3A8A">2. 文字分割（Splitter）</text>
+  <text x="460" y="232" text-anchor="middle" font-size="13" fill="#475569">將長文件切成適中段落</text>
+  <text x="460" y="254" text-anchor="middle" font-size="12" fill="#64748B">設定 chunk_size 與重疊</text>
+
+  <line x1="575" y1="224" x2="615" y2="224" stroke="#2563EB" stroke-width="2.5" marker-end="url(#arrow-blue)" />
+
+  <rect x="620" y="170" width="225" height="108" rx="12" fill="#FFFFFF" stroke="#60A5FA" stroke-width="2" />
+  <text x="732" y="206" text-anchor="middle" font-size="15" font-weight="700" fill="#1E3A8A">3. 嵌入模型（Embedding）</text>
+  <text x="732" y="232" text-anchor="middle" font-size="13" fill="#475569">將文字轉換為語意向量</text>
+  <text x="732" y="254" text-anchor="middle" font-size="12" fill="#64748B">（例如 bge-m3 / jina-zh）</text>
+
+  <line x1="850" y1="224" x2="890" y2="224" stroke="#2563EB" stroke-width="2.5" marker-end="url(#arrow-blue)" />
+
+  <rect x="895" y="170" width="215" height="108" rx="12" fill="#DBEAFE" stroke="#3B82F6" stroke-width="2" />
+  <text x="1002" y="206" text-anchor="middle" font-size="15" font-weight="700" fill="#1E40AF">4. 向量資料庫</text>
+  <text x="1002" y="232" text-anchor="middle" font-size="13" fill="#1E3A8A">Vector Database（Chroma）</text>
+  <text x="1002" y="254" text-anchor="middle" font-size="12" fill="#475569">持久化儲存並支援快速搜尋</text>
+
+  <!-- 資料庫往下連接檢索 -->
+  <line x1="1002" y1="282" x2="1002" y2="395" stroke="#059669" stroke-width="2.5" stroke-dasharray="6 4" marker-end="url(#arrow-green)" />
+
+  <!-- 階段二：線上問答 -->
+  <rect x="60" y="340" width="1080" height="215" rx="16" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="2" />
+  <text x="90" y="374" font-size="17" font-weight="700" fill="#065F46">階段二：線上問答檢索（每次使用者提問時執行）</text>
+
+  <rect x="90" y="402" width="205" height="114" rx="12" fill="#FFFFFF" stroke="#34D399" stroke-width="2" />
+  <text x="192" y="440" text-anchor="middle" font-size="15" font-weight="700" fill="#065F46">1. 使用者提問</text>
+  <text x="192" y="466" text-anchor="middle" font-size="13" fill="#475569">「冷氣濾網多久洗一次？」</text>
+  <text x="192" y="490" text-anchor="middle" font-size="12" fill="#64748B">轉換為查詢向量</text>
+
+  <line x1="300" y1="459" x2="340" y2="459" stroke="#059669" stroke-width="2.5" marker-end="url(#arrow-green)" />
+
+  <rect x="345" y="402" width="235" height="114" rx="12" fill="#FFFFFF" stroke="#34D399" stroke-width="2" />
+  <text x="462" y="440" text-anchor="middle" font-size="15" font-weight="700" fill="#065F46">2. 檢索器（Retriever）</text>
+  <text x="462" y="466" text-anchor="middle" font-size="13" fill="#475569">比對向量資料庫找出最相關</text>
+  <text x="462" y="490" text-anchor="middle" font-size="12" fill="#64748B">的 k 個文件段落（可附中繼資料）</text>
+
+  <line x1="585" y1="459" x2="625" y2="459" stroke="#059669" stroke-width="2.5" marker-end="url(#arrow-green)" />
+
+  <rect x="630" y="402" width="235" height="114" rx="12" fill="#FFFFFF" stroke="#34D399" stroke-width="2" />
+  <text x="747" y="440" text-anchor="middle" font-size="15" font-weight="700" fill="#065F46">3. 大型語言模型（LLM）</text>
+  <text x="747" y="466" text-anchor="middle" font-size="13" fill="#475569">結合「問題 ＋ 檢索到的段落」</text>
+  <text x="747" y="490" text-anchor="middle" font-size="12" fill="#64748B">依據事實生成回答，減少幻覺</text>
+
+  <line x1="870" y1="459" x2="910" y2="459" stroke="#059669" stroke-width="2.5" marker-end="url(#arrow-green)" />
+
+  <rect x="915" y="402" width="195" height="114" rx="12" fill="#D1FAE5" stroke="#10B981" stroke-width="2" />
+  <text x="1012" y="440" text-anchor="middle" font-size="15" font-weight="700" fill="#065F46">4. 有根據的答案</text>
+  <text x="1012" y="466" text-anchor="middle" font-size="13" fill="#047857">準確回覆並可追溯</text>
+  <text x="1012" y="490" text-anchor="middle" font-size="12" fill="#065F46">來源手冊與頁碼</text>
+
+  <!-- 底部註記 -->
+  <text x="600" y="592" text-anchor="middle" font-size="14" fill="#64748B">無須重新訓練模型，只要更新向量資料庫中的文件，就能讓 AI 回答最新資訊</text>
+</svg>

@@ -1,7 +1,10 @@
-# Agents and Tools 實戰案例使用說明
-# Agents and Tools Case Studies User Guide
+[課程總覽](../README.md) › [第 8 章 代理與工具](./README.md) › Agents 與 Tools 實戰案例使用說明
 
-> 📖 **閱讀時間**：10 分鐘 | 🎯 **適合對象**：想要實際運行 Agent 應用的開發者
+# Agents and Tools 實戰案例使用說明
+
+> **適合對象**：想要實際運行 **代理（Agent）** 應用的開發者。
+
+[⬅️ 返回第 8 章 代理與工具](./README.md)
 
 ## 📋 目錄
 

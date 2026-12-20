@@ -1,156 +1,130 @@
-# Chains (鏈) - LangChain 完整學習指南
+[課程總覽](../README.md) › [第 5 章 提示樣板](../2_prompt_templates/README.md) › 第 6 章 鏈（Chains）
 
-> 📖 **閱讀時間**：5 分鐘 | 🎯 **適合對象**：AI 開發初學者到進階開發者
+**學習進度**：[第 5 章 提示樣板](../2_prompt_templates/README.md) ➔ **第 6 章 鏈（Chains）** ➔ [第 7 章 檢索增強生成（RAG）](../4_rag/README.md)
 
-## 📚 什麼是 Chain？
+# 第 6 章 鏈（Chains）
 
-**Chain** 是 LangChain 的核心概念，用於將多個 AI 元件（Prompt Templates、LLM、資料處理函數等）串聯成自動化的工作流程。
+**本章導覽** ｜ [什麼是鏈（Chain）](#什麼是鏈chain) ｜ [LCEL 管線運作圖解](#lcel-管線運作圖解) ｜ [十種 Chain 學習地圖](#十種-chain-學習地圖) ｜ [快速動手試試](#快速動手試試) ｜ [常見問題與實戰案例](#常見問題與實戰案例) ｜ [自我檢核](#自我檢核)
 
-想像 Chain 是一條生產線：
-```
-使用者輸入 → Prompt 格式化 → LLM 處理 → 輸出解析 → 最終結果
-```
+## 什麼是鏈（Chain）
 
-**核心優勢**：
-- ✅ **模組化**：將複雜任務拆解成可重複使用的元件
-- ✅ **自動化**：定義一次，自動執行整個流程
-- ✅ **易維護**：清晰的結構便於除錯和優化
-- ✅ **靈活性**：輕鬆替換或組合不同元件
+在日常工作中，我們很少只請 AI 回答一個問題就結束。更多時候，任務像是一條自動化生產線：收到客戶來信 → 套用提示樣板格式化 → 交給 **大型語言模型（LLM）** 分類或擬稿 → 解析輸出文字 → 產生最終報告。
 
----
-## ‼️[學習Chain前的必修基本觀念](./學習Chain前的必修基本觀念.md)
+**鏈（Chain）** 是 LangChain 的核心架構，用來將 **提示樣板（Prompt Templates）**、語言模型與資料處理函式串接成自動化工作流程，具備四項優勢：
 
-## 🗺️ 十種 Chain 類型速覽
+- **模組化**：把複雜任務拆成可重複使用的小元件。
+- **自動化**：組合一次之後，只要呼叫一次就能自動走完整條流程。
+- **好維護**：每個環節職責明確，方便單獨替換模型或調整提示詞。
+- **高彈性**：支援順序執行、同時多路平行運算與條件分支。
 
-| 類型 | 難度 | 核心技術 | 範例檔案 | 主要用途 |
-|------|------|----------|----------|----------|
-| 1️⃣ 基礎鏈 | ⭐ | LCEL 語法 | [Ollama](1_chains_basics_ollama.ipynb) \| [Gemini](1_chains_basics_gemini.ipynb) | 入門學習、簡單問答 |
-| 2️⃣ 擴展鏈 | ⭐⭐ | RunnableLambda | [Ollama](2_chains_extended_ollama.ipynb) \| [Gemini](2_chains_extended_gemini.ipynb) | 自定義處理、資料轉換 |
-| 3️⃣ 並行鏈 | ⭐⭐⭐ | RunnableParallel | [Ollama](3_chains_parallel_ollama.ipynb) \| [Gemini](3_chains_parallel_gemini.ipynb) | 多任務並行、效率優化 |
-| 4️⃣ 分支鏈 | ⭐⭐⭐ | RunnableBranch | [Ollama](4_chains_branching_ollama.ipynb) \| [Gemini](4_chains_branching_gemini.ipynb) | 智能路由、條件判斷 |
-| 5️⃣ 串聯模型鏈 | ⭐⭐⭐ | 多模型順序調用 | [Ollama](5_chains_sequential_model_ollama.ipynb) \| [Gemini](5_chains_sequential_model_gemini.ipynb) | 多步驟處理、內容優化 |
-| 6️⃣ 內部運作 | ⭐⭐⭐⭐ | RunnableSequence | [Ollama](6_chains_under_the_hood_ollama.ipynb) \| [Gemini](6_chains_under_the_hood_gemini.ipynb) | 深入理解、底層控制 |
-| 7️⃣ 閉包模型鏈 | ⭐⭐⭐⭐ | Lambda 閉包調用 | [Ollama](7_chains_closure_model_ollama.ipynb) \| [Gemini](7_chains_closure_model_gemini.ipynb) | 完全控制、複雜邏輯 |
-| 8️⃣ 並行模型鏈 | ⭐⭐⭐⭐ | 並行模型調用 | [Ollama](8_chains_parallel_model_ollama.ipynb) \| [Gemini](8_chains_parallel_model_gemini.ipynb) | 多維度分析、效能提升 |
-| 9️⃣ 動態提示鏈 | ⭐⭐⭐⭐⭐ | 動態 Prompt 準備 | [Ollama](9_chains_dynamic_prompt_ollama.ipynb) \| [Gemini](9_chains_dynamic_prompt_gemini.ipynb) | 智能自適應（推薦） |
-| 🔟 Lambda 模型整合 | ⭐⭐⭐⭐⭐ | 四種方法綜合 | [Ollama](10_chains_lambda_integration_ollama.ipynb) \| [Gemini](10_chains_lambda_integration_gemini.ipynb) | 學習參考、方法對比 |
+> **必修觀念**：開始實作前，建議先閱讀 [學習 Chain 前的必修基本觀念](./學習Chain前的必修基本觀念.md)，掌握 LangChain 運算語法基礎。
 
 ---
 
-## 🚀 5 分鐘快速開始
+## LCEL 管線運作圖解
 
-### 1. 環境設定
+LangChain 使用 **LangChain 表達式語言（LCEL，LangChain Expression Language）** 的管道運算子 `|`，將左邊元件的輸出自動傳遞給右邊元件作為輸入：
+
+![LangChain 鏈與 LCEL 管道運算子順序、並行與分支運作示意圖](./images/lcel-chain-pipeline.svg)
+
+---
+
+## 十種 Chain 學習地圖
+
+本章依由淺至深的順序提供十種實作模式，每種皆附帶 Ollama 本機模型與 Gemini 雲端模型兩個版本：
+
+| 類型 | 核心技術 | 範例檔案 | 主要職場用途 |
+| :--- | :--- | :--- | :--- |
+| **1. 基礎鏈** | **LCEL** 管道語法 | [Ollama](./1_chains_basics_ollama.ipynb) \| [Gemini](./1_chains_basics_gemini.ipynb) | 入門學習、單步驟問答與摘要 |
+| **2. 擴展鏈** | `RunnableLambda` | [Ollama](./2_chains_extended_ollama.ipynb) \| [Gemini](./2_chains_extended_gemini.ipynb) | 加入自訂 Python 資料清理或格式轉換函式 |
+| **3. 並行鏈** | `RunnableParallel` | [Ollama](./3_chains_parallel_ollama.ipynb) \| [Gemini](./3_chains_parallel_gemini.ipynb) | 同時執行多項分析（例如同步分析產品優缺點） |
+| **4. 分支鏈** | `RunnableBranch` | [Ollama](./4_chains_branching_ollama.ipynb) \| [Gemini](./4_chains_branching_gemini.ipynb) | 依條件動態選擇處理路徑（例如正負評分流回覆） |
+| **5. 串聯模型鏈** | 多模型順序呼叫 | [Ollama](./5_chains_sequential_model_ollama.ipynb) \| [Gemini](./5_chains_sequential_model_gemini.ipynb) | 前一個模型的輸出交由下一個模型翻譯或潤飾 |
+| **6. 內部運作原理** | `RunnableSequence` | [Ollama](./6_chains_under_the_hood_ollama.ipynb) \| [Gemini](./6_chains_under_the_hood_gemini.ipynb) | 理解管道運算子背後的底層物件運作方式 |
+| **7. 閉包模型鏈** | Lambda 閉包呼叫 | [Ollama](./7_chains_closure_model_ollama.ipynb) \| [Gemini](./7_chains_closure_model_gemini.ipynb) | 在函式內部保有完整邏輯控制權 |
+| **8. 並行模型鏈** | 多模型並行呼叫 | [Ollama](./8_chains_parallel_model_ollama.ipynb) \| [Gemini](./8_chains_parallel_model_gemini.ipynb) | 同時從多個角度產出分析報告，縮短等待時間 |
+| **9. 動態提示鏈（推薦）** | 動態提示準備 | [Ollama](./9_chains_dynamic_prompt_ollama.ipynb) \| [Gemini](./9_chains_dynamic_prompt_gemini.ipynb) | **最佳實踐**：Lambda 只負責準備資料，不直接呼叫模型 |
+| **10. Lambda 模型整合** | 四種方法綜合比較 | [Ollama](./10_chains_lambda_integration_ollama.ipynb) \| [Gemini](./10_chains_lambda_integration_gemini.ipynb) | 對照比較不同整合寫法的差異與適用場景 |
+
+[↑ 回到本章導覽](#第-6-章-鏈chains)
+
+---
+
+## 快速動手試試
+
+### 1. 確認必要套件與環境變數
+
 ```bash
-# 安裝必要套件
 pip install langchain langchain-ollama langchain-google-genai python-dotenv
-
-# 設定環境變數（如使用 Gemini）
-echo "GOOGLE_API_KEY=your_api_key" > .env
 ```
 
-### 2. 第一個 Chain
+若使用 Gemini，請確認專案根目錄的 `.env` 檔案已設定 `GOOGLE_API_KEY`。
+
+### 2. 執行第一個基礎鏈
+
 ```python
 from langchain.prompts import ChatPromptTemplate
 from langchain.schema.output_parser import StrOutputParser
 from langchain_ollama.llms import OllamaLLM
 
-# 建立模型
+# 1. 建立模型、提示樣板與輸出解析器
 model = OllamaLLM(model="llama3.2:latest")
+prompt = ChatPromptTemplate.from_template("請用三點條列介紹 {topic}")
+parser = StrOutputParser()
 
-# 建立提示模板
-prompt = ChatPromptTemplate.from_template("請介紹 {topic}")
+# 2. 使用 LCEL 管道符號 | 串接成鏈
+chain = prompt | model | parser
 
-# 使用 LCEL 語法建立鏈
-chain = prompt | model | StrOutputParser()
-
-# 執行
-result = chain.invoke({"topic": "人工智慧"})
+# 3. 執行並印出純文字結果
+result = chain.invoke({"topic": "人工智慧在辦公自動化的應用"})
 print(result)
 ```
 
-### 3. 理解 LCEL 語法
-```python
-# 管道符號 | 的意義：將左邊的輸出傳給右邊的輸入
-chain = prompt | model | parser
+#### 讀懂這段程式
 
-# 自動支援進階功能
-chain.stream(input)      # 串流輸出
-chain.batch([input1, input2])  # 批次處理
-await chain.ainvoke(input)     # 非同步調用
-```
+- **`StrOutputParser()`**：負責將模型回傳的訊息物件，自動擷取出純文字字串，方便直接印出或傳給下一個步驟。
+- **自動支援的三種執行方式**：只要是用 LCEL 組裝出的 `chain`，都會內建支援：
+  - `chain.invoke(input)`：單次呼叫並等待完整結果。
+  - `chain.stream(input)`：**串流（Streaming）** 逐字輸出結果。
+  - `chain.batch([input1, input2])`：**批次處理（Batch Processing）** 多筆資料。
 
 ---
 
-## ❓ 常見問題速答
+## 常見問題與實戰案例
 
-### Q1: Ollama 和 Gemini 該選哪個？
-- **Ollama**：本地部署、隱私保護、成本控制
-- **Gemini**：雲端服務、最新能力、多語言支援
+### 實戰案例程式
 
-### Q2: 什麼時候使用並行鏈？
-同時執行多個獨立分析任務時（如同時分析優缺點）
+- **案例 1：智慧客服分流系統（分支鏈 ＋ 擴展鏈）**：自動辨識客戶問題類型並提供對應回覆，程式位於 [case1_customer_service_system.py](./case1_customer_service_system.py)。
+- **案例 2：內容多維度分析與報告生成（並行鏈 ＋ 擴展鏈）**：同時分析文章優缺點並彙整報告，程式位於 [case2_content_analysis_system.py](./case2_content_analysis_system.py)。
 
-### Q3: 分支鏈和並行鏈的差別？
-- **分支鏈**：根據條件選擇**一個**處理路徑
-- **並行鏈**：**同時**執行多個處理路徑
+### 常見問題速查
 
-### Q4: 推薦使用哪種 Chain？
-**動態提示鏈（9️⃣）** - 最佳實踐，Lambda 只準備數據不直接調用模型
+- **Q1：什麼時候該用分支鏈，什麼時候用並行鏈？**
+  - **分支鏈**：依條件只挑選 **其中一條** 路徑執行（例如正面評價走致謝、負面評價走致歉）。
+  - **並行鏈**：對同一份資料 **同時執行多條** 路徑，最後再合併結果（例如同時做翻譯與摘要）。
+- **Q2：實務上最推薦哪一種寫法？**
+  - 建議優先採用第 9 個範例的 **動態提示鏈** 模式，讓資料整理函式只負責組裝資料字典，再交由標準的 `prompt | model` 處理，程式結構最清晰且支援串流與批次執行。
 
-### Q5: 可以混合使用不同類型的鏈嗎？
-可以！複雜應用通常會組合多種 Chain 類型
+<details>
+<summary>展開查看官方延伸學習文件連結</summary>
 
----
-
-## 💼 實戰案例
-
-### 案例 1：智能客服系統
-- **技術**：分支鏈 + 擴展鏈
-- **功能**：自動識別問題類型，提供專業回應
-- **檔案**：[case1_customer_service_system.py](case1_customer_service_system.py)
-
-### 案例 2：內容分析與報告生成
-- **技術**：並行鏈 + 擴展鏈
-- **功能**：多維度並行分析，自動生成報告
-- **檔案**：[case2_content_analysis_system.py](case2_content_analysis_system.py)
-
-
----
-
-## 📝 學習測驗
-
-完成學習後，測試你的掌握程度！
-
-- **檔案**：[quiz_chains.md](quiz_chains.md)
-- **題數**：10 題精選選擇題
-- **特色**：每題附詳細解析與程式碼範例
-
----
-
-## 🎓 下一步建議
-
-### 進階主題
-1. **RAG (檢索增強生成)** - 結合外部資料庫
-2. **Agents** - AI 自主決策與工具使用
-3. **Memory** - 對話記憶與上下文管理
-4. **Streaming** - 即時回應與串流輸出
-5. **Batch Processing** - 大量資料批次處理
-
-### 實戰專案
-1. 智能客服系統（分支鏈 + 記憶功能）
-2. 內容創作助手（並行鏈多版本生成）
-3. 資料分析工具（擴展鏈數據處理）
-4. 多語言翻譯系統（分支鏈語言選擇）
-
----
-
-## 📚 相關資源
-
-- [LangChain 官方文檔](https://python.langchain.com/)
+- [LangChain 官方文件](https://python.langchain.com/)
 - [LCEL 詳細指南](https://python.langchain.com/docs/expression_language/)
-- [LangChain GitHub](https://github.com/langchain-ai/langchain)
-- [Gradio 官方文檔](https://www.gradio.app/)
+- [LangChain GitHub 儲存庫](https://github.com/langchain-ai/langchain)
+- [Gradio 官方文件](https://www.gradio.app/)
+
+</details>
+
+[↑ 回到本章導覽](#第-6-章-鏈chains)
 
 ---
 
+## 自我檢核
 
+1. 成功執行 [1_chains_basics_ollama.ipynb](./1_chains_basics_ollama.ipynb) 或 Gemini 版本，確認能透過 `|` 符號串接 `prompt | model | parser` 並印出結果。
+2. 完成 [quiz_chains.md](./quiz_chains.md) 中的 10 題複習選擇題，檢驗自己對 `RunnableParallel` 與 `RunnableBranch` 的理解。
+3. 嘗試執行一個實戰案例（例如 [case1_customer_service_system.py](./case1_customer_service_system.py)），觀察不同輸入文字是否會觸發不同的分支回覆。
+
+---
+
+[⬅️ 上一章：第 5 章 提示樣板](../2_prompt_templates/README.md) ｜ [🏠 回課程總覽](../README.md) ｜ [下一章：第 7 章 檢索增強生成（RAG） ➔](../4_rag/README.md)

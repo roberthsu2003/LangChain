@@ -1,167 +1,96 @@
-# Chat Models — 範例與說明
+[課程總覽](../README.md) › [第 3 章 本機模型 Ollama](../0_連結ollama/README.md) › 第 4 章 聊天模型（Chat Models）
 
-使用 LangChain 與不同廠商的 chat 模型（OpenAI、Google Gemini、Anthropic、Ollama 等）、建立對話歷史與將訊息儲存到 Firebase/Firestore。
+**學習進度**：[第 3 章 本機模型 Ollama](../0_連結ollama/README.md) ➔ **第 4 章 聊天模型** ➔ [第 5 章 提示樣板](../2_prompt_templates/README.md)
 
-## 目錄
-1. [主要模型提供商的配置](#1_主要模型提供商的配置)
-2. [連結各家模型基本範例](#2_連結各家模型基本範例)
-3. [對話管理範例](#2對話管理範例)
-4. [替代_比較範例](#3替代_比較範例)
-5. [與使用者互動的對話範例（含 chat loop）](#4與使用者互動的對話範例)
-6. [儲存訊息歷史到 Firebase/Firestore](#5儲存訊息歷史到Firebase_Firestore)
-7. [Gradio應用程式實作](./chat_models_app/GRADIO_應用程式使用說明.md)
----
+# 第 4 章 聊天模型（Chat Models）
 
-## 1_主要模型提供商的配置
+**本章導覽** ｜ [模型與金鑰設定](#模型與金鑰設定) ｜ [連結各家模型基本範例](#連結各家模型基本範例) ｜ [整合 Gradio 互動介面](#整合-gradio-互動介面) ｜ [對話管理與記憶歷史紀錄](#對話管理與記憶歷史紀錄) ｜ [多模型回應比較](#多模型回應比較) ｜ [儲存歷史訊息至雲端資料庫](#儲存歷史訊息至雲端資料庫) ｜ [自我檢核](#自我檢核)
 
-**套件安裝**
+## 為什麼需要聊天模型介面
 
-```bash
-langchain-google-genai
-langchain-openai
-langchain-anthropic
-langchain-ollama
-```
+在職場上開發智慧客服或內部問答機器人時，常會遇到一個現實問題：測試階段用免費的本機模型，上線時想換成雲端模型以獲得更高的準確度，難道整份程式都要重寫嗎？
 
-> 主要模型商申請API網址
-> 1. 試用-[Google AI Studio](./https://aistudio.google.com/)
-> 2. 需付費-[OpenAI Platform](https://platform.openai.com/docs/overview)->點選右上角設定後,選取左邊欄位APIkey
-> 3. 需付費-[Anthropic console](https://console.anthropic.com/dashboard)->點選左邊的API keys
-		
-**env**
-
-```bash
-GOOGLE_API_KEY=XXXXXXXXX
-OPENAI_API_KEY=XXXXXXX
-ANTHROPIC_API_KEY=XXXXX
-```
+LangChain 的 **聊天模型（Chat Models）** 提供統一的呼叫介面。不論底層用的是 Google Gemini、OpenAI GPT 還是本機的 Ollama，你都可以用幾乎相同的程式碼呼叫模型、傳遞對話歷史紀錄，並在需要時輕鬆切換模型。
 
 ---
 
-## 2_連結各家模型基本範例
-- [1chat_model_basic.ipynb](./1chat_model_basic.ipynb)
+## 模型與金鑰設定
 
-用途：示範如何使用多家提供者的 chat model（OpenAI / Anthropic / Google / ollama）來呼叫並取得回應。
+### 1. 安裝對應的模型整合套件
 
-重點：
-- 以 `langchain_openai.ChatOpenAI`、`ChatAnthropic`、`ChatGoogleGenerativeAI` 等建立模型。
-- 範例使用 `SystemMessage` 與 `HumanMessage` 的 messages 列表作為輸入。
-- 示範單次呼叫與在 messages 中包含先前 AI 回應再續問的情境。
+依你預計使用的模型服務安裝套件：
 
-依賴：`python-dotenv`、`langchain_openai`、`langchain_anthropic`、`langchain_google_genai`、`langchain_core`。
+```bash
+pip install langchain-google-genai langchain-openai langchain-ollama python-dotenv
+```
 
-執行要點：載入 `.env` 後，用適當的環境變數（API key / project config）呼叫 `model.invoke(messages)`。
+### 2. 申請應用程式介面（API）金鑰
 
-### google
+- **Google Gemini（提供免費額度試用）**：前往 [Google AI Studio](https://aistudio.google.com/) 取得金鑰。
+- **OpenAI（需付費儲值）**：前往 [OpenAI Platform](https://platform.openai.com/docs/overview)，點選右上角設定後，於左側選單選取 API keys 建立金鑰。
+- **Ollama（本機執行，無須金鑰）**：請先完成 [第 3 章 本機模型 Ollama](../0_連結ollama/README.md) 的安裝。
 
-- [1chat_model_basic.ipynb](./1chat_model_basic.ipynb)
+### 3. 在 `.env` 檔案設定環境變數
+
+在專案根目錄的 `.env` 檔案中填入你的金鑰（切勿將 `.env` 上傳至公開的 GitHub 儲存庫）：
+
+```env
+GOOGLE_API_KEY=你的Google金鑰
+OPENAI_API_KEY=你的OpenAI金鑰
+```
+
+[↑ 回到本章導覽](#第-4-章-聊天模型chat-models)
+
+---
+
+## 連結各家模型基本範例
+
+完整範例請開啟 [1chat_model_basic.ipynb](./1chat_model_basic.ipynb)。你可以觀察到，三種不同來源的模型都統一使用 `.invoke()` 呼叫並透過 `.content` 取得文字結果：
+
+### Google Gemini
 
 ```python
-#google
-# Chat Model Documents:https://python.langchain.com/docs/integrations/chat/
-# Google Chat Model Documents: https://python.langchain.com/docs/integrations/chat/google_generative_ai/
-
 from dotenv import load_dotenv
 from langchain_google_genai import ChatGoogleGenerativeAI
 
-# Load environment variables from .env
-load_dotenv()
+load_dotenv()  # 讀取 .env 中的 GOOGLE_API_KEY
 
-# Create a ChatGoogleGenerativeAI model
 model = ChatGoogleGenerativeAI(model="gemini-2.5-flash")
-
-# Invoke the model with a message
 result = model.invoke("81除以9的答案是?")
-print("所有答案")
-print(result)
-print("回答內容是")
 print(result.content)
 ```
 
-### openAI
-
-- [1chat_model_basic.ipynb](./1chat_model_basic.ipynb)
+### OpenAI GPT
 
 ```python
-#openapi
-# Chat Model Documents:https://python.langchain.com/docs/integrations/chat/
-# Google Chat Model Documents:https://python.langchain.com/docs/integrations/chat/openai/ 
-
 from dotenv import load_dotenv
 from langchain_openai import ChatOpenAI
 
-# Load environment variables from .env
-load_dotenv()
+load_dotenv()  # 讀取 .env 中的 OPENAI_API_KEY
 
-# Create a ChatOpenAI model
 model = ChatOpenAI(model="gpt-5-mini")
-
-# Invoke the model with a message
 result = model.invoke("81除以9的答案是?")
-print("所有答案")
-print(result)
-print("回答內容是")
 print(result.content)
 ```
 
-### anthropic api
-
-- [1chat_model_basic.ipynb](./1chat_model_basic.ipynb)
+### Ollama 本機模型
 
 ```python
-#anthropic api
-# Chat Model Documents:https://python.langchain.com/docs/integrations/chat/
-# Google Chat Model Documents:https://python.langchain.com/docs/integrations/chat/anthropic/ 
-
-from dotenv import load_dotenv
-from langchain_anthropic import ChatAnthropic
-
-# Load environment variables from .env
-load_dotenv()
-
-# Create a ChatAnthropic model
-model = ChatAnthropic(model="claude-3-5-sonnet-latest")
-
-
-# Invoke the model with a message
-result = model.invoke("81除以9的答案是?")
-print("所有答案")
-print(result)
-print("回答內容是")
-print(result.content)
-```
-
-### ollama
-
-- [1chat_model_basic.ipynb](./1chat_model_basic.ipynb)
-
-```python
-#ollama api
-# Chat Model Documents:https://python.langchain.com/docs/integrations/chat/
-# Google Chat Model Documents:https://python.langchain.com/docs/integrations/chat/ollama/
-
-
 from langchain_ollama import ChatOllama
 
-
-# Create a ChatOllama model
-# 透過網址的方式連結ollama (指定 base_url 指向 Ollama server)
-# 預設 Ollama server 在本機的 11434 埠，若在其他主機或埠請改成相對應的網址
-
+# 若 Python 在本機執行，請改為 http://localhost:11434
 model = ChatOllama(model="llama3.2:latest", base_url="http://host.docker.internal:11434")
-
-
-# Invoke the model with a message
 result = model.invoke("81除以9的答案是?")
-print("所有答案")
-print(result)
-print("回答內容是")
 print(result.content)
 ```
 
-### olloma整合gradio
+> **常見問題排除**：若出現 `AuthenticationError` 或金鑰無效錯誤，請檢查 `.env` 是否放在正確的專案根目錄，以及變數名稱是否拼寫正確。
 
-- [1ollama_gradio.py](./1ollama_gradio.py)
+---
+
+## 整合 Gradio 互動介面
+
+將聊天模型包成網頁介面後，非技術背景的同事也能直接在瀏覽器中測試模型效果。範例程式位於 [1ollama_gradio.py](./1ollama_gradio.py)：
 
 ```python
 from langchain_ollama import ChatOllama
@@ -169,151 +98,115 @@ import gradio as gr
 from dotenv import load_dotenv
 import os
 
-# 載入環境變數（可用 OLLAMA_URL / OLLAMA_MODEL 覆蓋預設）
 load_dotenv()
 OLLAMA_URL = os.getenv("OLLAMA_URL", "http://host.docker.internal:11434")
 MODEL_NAME = os.getenv("OLLAMA_MODEL", "llama3.2:latest")
 
-# 使用最原始的呼叫方式：直接以字串 prompt 送到 Ollama
 model = ChatOllama(model=MODEL_NAME, base_url=OLLAMA_URL)
 
-
 def answer(prompt: str) -> str:
-    """最簡單的 wrapper：把 prompt 傳給 model.invoke，回傳文字回應。"""
+    """將使用者輸入送給模型並回傳文字結果。"""
     if not prompt:
         return ""
     res = model.invoke(prompt)
     return res.content if hasattr(res, "content") else str(res)
 
-
-# 最小的 Gradio 介面：一個輸入框 + 一個文字輸出
 iface = gr.Interface(
     fn=answer,
     inputs=gr.Textbox(lines=3, placeholder="在此輸入問題，按送出..."),
     outputs="text",
     title="Ollama 簡易 Gradio 範例",
-    description="示範如何把原先的 Ollama 呼叫整合到 Gradio。可用 OLLAMA_URL/OLLAMA_MODEL 環境變數覆蓋預設。",
+    description="示範如何將 Ollama 聊天模型整合到 Gradio 網頁介面。",
 )
 
 if __name__ == "__main__":
     iface.launch(server_name="0.0.0.0", server_port=7860)
 ```
 
-![](./images/pic1.png)
----
+![Ollama 整合 Gradio 網頁介面執行畫面](./images/pic1.png)
 
-## 2對話管理範例
+> **進階實作**：如果想體驗支援多模型切換與對話紀錄的完整 Gradio 應用程式，請參閱 [Gradio 聊天應用程式使用說明](./chat_models_app/GRADIO_應用程式使用說明.md)。
 
-LangChain 與 LLM模型的聊天模型進行對話,展示如何建立包含系統訊息、人類訊息和 AI 訊息的對話
-
-### 對話管理的好處：
-
-1. 🧠 上下文理解：AI 能夠理解對話的上下文
-2. 🔄 連續性：對話保持連貫，不會斷層
-3. 🎯 準確性：AI 的回答更準確，因為有完整背景
-4. 💡 個性化：可以記住用戶的偏好和之前的互動
-5. 🚀 效率：用戶不需要重複解釋相同的概念
-
-### 技術實現:
-
-- 使用 messages 列表保存對話歷史
-- 每次對話都將新的訊息加入列表
-- AI 模型能夠看到完整的對話脈絡
-
-### 實際應用場景
-
-- 客服聊天機器人
-- 教育輔助系統
-- 個人助理應用
-- 任何需要連續對話的 AI 系統
+[↑ 回到本章導覽](#第-4-章-聊天模型chat-models)
 
 ---
 
-### 簡單的對話管理
+## 對話管理與記憶歷史紀錄
 
-範例檔:[簡單的對話管理_gpt-4o](./2.簡單的對話管理_gpt-4o.ipynb)
+### 為什麼模型需要訊息列表
 
-範例檔:[簡單的對話管理_gemini](./2.簡單的對話管理_gemini.ipynb)
+語言模型本身沒有記憶能力，每次呼叫 `model.invoke()` 都是一次獨立的請求。為了讓模型記住上下文（例如客服機器人必須記得使用者剛才提供的訂單編號），我們必須將三種角色訊息放進 `messages` 列表中一併送出：
 
-範例檔:[簡單的對話管理_ollama](./2.簡單的對話管理_ollama.ipynb)
+- **`SystemMessage`（系統訊息）**：設定 AI 的角色定位與回答規則（例如「你是一位親切的客服專員」）。
+- **`HumanMessage`（使用者訊息）**：使用者每次輸入的問題。
+- **`AIMessage`（模型回應訊息）**：模型先前產生的回答，保留在列表中作為後續對話的上下文。
 
----
+![聊天模型無記憶單次呼叫與使用 chat_history 列表保存上下文的比較圖](./images/chat-history-flow.svg)
 
-### 了解對話管理的實用性
+### 實作練習檔案
 
-範例檔:[對話管理的實用性_gpt-4o](./2.對話管理的實用性_gpt-4o.py)
+1. **基礎對話管理（單輪設定系統角色與歷史訊息）**：
+   - [2.簡單的對話管理_gpt-4o.ipynb](./2.簡單的對話管理_gpt-4o.ipynb)
+   - [2.簡單的對話管理_gemini.ipynb](./2.簡單的對話管理_gemini.ipynb)
+   - [2.簡單的對話管理_ollama.ipynb](./2.簡單的對話管理_ollama.ipynb)
+2. **了解對話管理的實用性（比較有無歷史紀錄的回答差異）**：
+   - [2.對話管理的實用性_gpt-4o.py](./2.對話管理的實用性_gpt-4o.py)
+   - [2.對話管理的實用性_gemini.py](./2.對話管理的實用性_gemini.py)
+   - [2.對話管理的實用性_ollama.py](./2.對話管理的實用性_ollama.py)
+   - [對話管理的實用性輸出結果整理](./對話管理的實用性_輸出結果.md)
+3. **持續對話迴圈（透過 `while` 迴圈累積 `chat_history`，輸入 `exit` 結束）**：
+   - [4.記憶對話記錄_ollama.ipynb](./4.記憶對話記錄_ollama.ipynb)
+   - [4.記憶對話記錄_gemini.ipynb](./4.記憶對話記錄_gemini.ipynb)
 
-範例檔:[對話管理的實用性_gemini](./2.對話管理的實用性_gemini.py)
-
-範例檔:[對話管理的實用性_ollama](./2.對話管理的實用性_ollama.py)
-
-[**對話管理的實用性_輸出結果**](./對話管理的實用性_輸出結果.md)
-
----
-
-
-## 3多模型回應範例
-
-範例檔:[gemini_ollama同時回應](./3.多模型回應和比較_gemini_ollama.ipynb)
-
-
-重點：用於教學比較各模型在相同 prompt 下的差異。
-
----
-
-## 4記憶使用者對話內容範例
-
-### 範例檔:[4.記憶對話記錄_ollama](./4.記憶對話記錄_ollama.ipynb)
-### 範例檔:[4.記憶對話記錄_gemini](./4.記憶對話記錄_gemini.ipynb)
-
-用途：示範一個簡單的 chat loop（互動式），持續保存 `chat_history`（list），並將其作為上下文傳給模型取得回覆。
-
-重點：**‌**
-- 使用 `SystemMessage` 作為初始提示（例如：你是一個樂於助人的 AI 助手。）。
-- 以 while 迴圈讀取使用者輸入，送出 `chat_history` 呼叫 `model.invoke(chat_history)`，再把回覆加入 history。
-- 範例包含停止條件（使用者輸入 `exit` 結束）。
-
-依賴：`python-dotenv`、相應 provider 的 LangChain wrapper（OpenAI / Google / Ollama）。
-
-執行要點：適合做本地互動測試或教學示範。
+[↑ 回到本章導覽](#第-4-章-聊天模型chat-models)
 
 ---
 
+## 多模型回應比較
 
-## 5儲存歷史訊息至Firebase_Firestore
+在導入公司系統前，常需要比較不同模型在相同提示詞下的品質與速度。開啟 [3.多模型回應和比較_gemini_ollama.ipynb](./3.多模型回應和比較_gemini_ollama.ipynb)，即可同時向 Gemini 與 Ollama 發送相同問題並並列比較回答內容。
 
-### 申請Firestore步驟
-1. 建立一個 Firebase 帳號
-2. 建立一個新的 Firebase 專案
-    - 複製專案 ID
-3. 在 Firebase 專案中建立 Firestore 資料庫
-4. 在電腦上安裝 Google Cloud CLI
-    - https://cloud.google.com/sdk/docs/install
-    - mac可以使用homebrew安裝
-        - brew install google-cloud-cli
-    - windows可以使用chocolatey安裝
-        - choco install google-cloud-sdk
-        
-    - 使用 Google Cloud CLI 認證您的 Google 帳號(這叫ADC認證)
-        - https://cloud.google.com/docs/authentication/provide-credentials-adc#local-dev
-        - 使用指令`gcloud auth application-default login`認證
+---
 
-    - 設定您的預設專案為新建立的 Firebase 專案
-        - 使用指令`gcloud config set project <project_id>`設定預設專案
-    
-5. 在 Google Cloud Console 中啟用 Firestore API：
-    - https://console.cloud.google.com/apis/enableflow?apiid=firestore.googleapis.com&project=crewai-automation
+## 儲存歷史訊息至雲端資料庫
 
-		- 有設firestore database內的規則就可以了
+如果只是將對話存在 Python 列表（List）中，程式關閉後對話紀錄就會消失。在真實的客服或助理系統中，我們可以將歷史訊息儲存到雲端的 **資料庫（Database）**（本範例使用 Firebase Firestore），讓使用者下次登入時能接續之前的對話。
 
-### 需要安裝的套件
+完整範例請開啟 [5.儲存歷史訊息至Firebase_Firestore.ipynb](./5.儲存歷史訊息至Firebase_Firestore.ipynb)。
 
-```
-pip install google-cloud-firestore
-pip install langchain-google-firestore
-```
+<details>
+<summary>展開查看 Firebase Firestore 申請與 Google Cloud CLI 認證步驟</summary>
 
-### 範例檔:[5儲存歷史訊息至Firebase_Firestore](./5.儲存歷史訊息至Firebase_Firestore.ipynb)
+1. 建立 Firebase 帳號並新增一個 **專案（Project）**，記下你的專案 ID（Project ID）。
+2. 在 Firebase 專案中啟用 **Firestore Database**。
+3. 在電腦安裝 Google Cloud **命令列介面（CLI）**（參考 [官方安裝指南](https://cloud.google.com/sdk/docs/install)）：
+   - macOS：`brew install google-cloud-cli`
+   - Windows：`choco install google-cloud-sdk`
+4. 執行 **應用程式預設憑證（ADC，Application Default Credentials）** 登入認證：
+   ```bash
+   gcloud auth application-default login
+   ```
+5. 設定預設專案並啟用 Firestore API：
+   ```bash
+   gcloud config set project <你的專案ID>
+   ```
+6. 安裝 Python 套件：
+   ```bash
+   pip install google-cloud-firestore langchain-google-firestore
+   ```
 
+</details>
 
+---
 
+## 自我檢核
+
+完成本章後，請確認你能完成以下任務：
+
+1. 成功執行 [1chat_model_basic.ipynb](./1chat_model_basic.ipynb) 中的任一模型，並印出 `81除以9` 的正確答案 `9`。
+2. 執行 [4.記憶對話記錄_ollama.ipynb](./4.記憶對話記錄_ollama.ipynb) 或 Gemini 版本，先告訴 AI「我負責採購部門」，再問「我負責哪個部門？」，確認 AI 能正確回答「採購部門」。
+3. 成功啟動 [1ollama_gradio.py](./1ollama_gradio.py) 並在瀏覽器中完成一次提問。
+
+---
+
+[⬅️ 上一章：第 3 章 本機模型 Ollama](../0_連結ollama/README.md) ｜ [🏠 回課程總覽](../README.md) ｜ [下一章：第 5 章 提示樣板 ➔](../2_prompt_templates/README.md)

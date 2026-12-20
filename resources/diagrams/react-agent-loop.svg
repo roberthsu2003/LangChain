@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 1200 620"
+     width="100%" height="100%"
+     preserveAspectRatio="xMidYMid meet"
+     style="background-color: #fff"
+     font-family="system-ui, -apple-system, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif">
+  <title>ReAct 代理核心運作循環圖</title>
+  <desc>展示使用者輸入指令後，大型語言模型透過推理、呼叫工具與觀察結果的循環，直到完成任務並回覆使用者。</desc>
+  <rect width="100%" height="100%" fill="#FFFFFF" />
+
+  <defs>
+    <marker id="arrow-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155" />
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669" />
+    </marker>
+  </defs>
+
+  <!-- 標題 -->
+  <text x="600" y="52" text-anchor="middle" font-size="26" font-weight="700" fill="#0F172A">代理（Agent）的核心循環：ReAct 運作機制</text>
+  <text x="600" y="84" text-anchor="middle" font-size="15" fill="#475569">Reason（推理）＋ Act（行動）反覆循環，直到取得足夠資訊並回答使用者</text>
+
+  <!-- 左側：使用者輸入 -->
+  <rect x="60" y="240" width="200" height="110" rx="14" fill="#EFF6FF" stroke="#3B82F6" stroke-width="2" />
+  <text x="160" y="282" text-anchor="middle" font-size="17" font-weight="700" fill="#1E40AF">1. 接收指令</text>
+  <text x="160" y="310" text-anchor="middle" font-size="13" fill="#475569">使用者提出具體任務</text>
+  <text x="160" y="330" text-anchor="middle" font-size="13" fill="#475569">（例如：整理未讀信件）</text>
+
+  <!-- 箭頭：使用者 -> 模型 -->
+  <line x1="265" y1="295" x2="345" y2="295" stroke="#334155" stroke-width="2.5" marker-end="url(#arrow-dark)" />
+
+  <!-- 中央循環外框提示 -->
+  <rect x="330" y="130" width="540" height="420" rx="22" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="2" stroke-dasharray="8 6" />
+  <text x="600" y="160" text-anchor="middle" font-size="14" font-weight="600" fill="#64748B">核心思考與行動循環（直到任務完成）</text>
+
+  <!-- 上方：模型推理 (Reason) -->
+  <rect x="440" y="185" width="320" height="115" rx="14" fill="#FFFFFF" stroke="#6366F1" stroke-width="2.5" />
+  <text x="600" y="224" text-anchor="middle" font-size="18" font-weight="700" fill="#3730A3">2. 模型推理（Reason）</text>
+  <text x="600" y="252" text-anchor="middle" font-size="14" fill="#475569">大型語言模型（LLM）分析目前資訊</text>
+  <text x="600" y="276" text-anchor="middle" font-size="14" fill="#475569">判斷「還缺什麼資料」與「要用哪個工具」</text>
+
+  <!-- 右下箭頭：推理 -> 行動 -->
+  <path d="M 760 245 C 835 245, 835 375, 760 395" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#arrow-dark)" />
+  <text x="842" y="320" text-anchor="middle" font-size="13" font-weight="600" fill="#334155">需要工具</text>
+
+  <!-- 下方：工具行動 (Act) -->
+  <rect x="440" y="365" width="320" height="125" rx="14" fill="#FFFBEB" stroke="#D97706" stroke-width="2.5" />
+  <text x="600" y="403" text-anchor="middle" font-size="18" font-weight="700" fill="#92400E">3. 工具行動（Act）</text>
+  <text x="600" y="431" text-anchor="middle" font-size="14" fill="#475569">呼叫應用程式介面（API）或外部工具</text>
+  <text x="600" y="455" text-anchor="middle" font-size="13" fill="#78350F">例如：搜尋網頁、讀取 Gmail、讀寫檔案</text>
+
+  <!-- 左上箭頭：觀察結果 -> 推理 -->
+  <path d="M 440 425 C 365 425, 365 295, 435 255" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#arrow-dark)" />
+  <text x="362" y="330" text-anchor="middle" font-size="13" font-weight="600" fill="#334155">4. 觀察結果</text>
+  <text x="362" y="350" text-anchor="middle" font-size="12" fill="#64748B">回傳給模型</text>
+
+  <!-- 右側：完成任務 -->
+  <rect x="940" y="240" width="200" height="110" rx="14" fill="#ECFDF5" stroke="#10B981" stroke-width="2.5" />
+  <text x="1040" y="282" text-anchor="middle" font-size="17" font-weight="700" fill="#065F46">5. 回傳最終結果</text>
+  <text x="1040" y="310" text-anchor="middle" font-size="13" fill="#475569">資訊已充足，整理</text>
+  <text x="1040" y="330" text-anchor="middle" font-size="13" fill="#475569">並回覆給使用者</text>
+
+  <!-- 箭頭：模型判斷完成 -> 最終結果 -->
+  <line x1="765" y1="220" x2="932" y2="275" stroke="#059669" stroke-width="2.5" marker-end="url(#arrow-green)" />
+  <text x="860" y="228" text-anchor="middle" font-size="13" font-weight="600" fill="#059669">任務完成</text>
+
+  <!-- 底部提醒 -->
+  <text x="600" y="588" text-anchor="middle" font-size="14" fill="#64748B">提醒：初學者應先聚焦單一任務與少量工具，待循環穩定後再逐步擴充記憶與介面</text>
+</svg>

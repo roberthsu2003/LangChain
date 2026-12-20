@@ -1,4 +1,8 @@
-# 🎯 LangChain Prompt Templates Gradio 應用程式
+[課程總覽](../../README.md) › [第 5 章 提示樣板](../README.md) › Prompt Templates Gradio 應用程式說明
+
+[⬅️ 返回第 5 章 提示樣板](../README.md)
+
+# LangChain Prompt Templates Gradio 應用程式
 
 ## 📋 專案概述
 

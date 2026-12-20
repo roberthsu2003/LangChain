@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 1200 580"
+     width="100%" height="100%"
+     preserveAspectRatio="xMidYMid meet"
+     style="background-color: #fff"
+     font-family="system-ui, -apple-system, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif">
+  <title>提示樣板（Prompt Template）運作原理圖</title>
+  <desc>展示如何將固定的提示樣板結構與動態的使用者輸入變數組合成完整提示詞，並傳送給大型語言模型產生輸出。</desc>
+  <rect width="100%" height="100%" fill="#FFFFFF" />
+
+  <defs>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563EB" />
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669" />
+    </marker>
+  </defs>
+
+  <!-- 標題 -->
+  <text x="600" y="50" text-anchor="middle" font-size="26" font-weight="700" fill="#0F172A">提示樣板（Prompt Template）的組合運作流程</text>
+  <text x="600" y="82" text-anchor="middle" font-size="15" fill="#475569">將「固定的專業指令格式」與「每次變動的使用者輸入」分離，讓提示詞穩定又可重複使用</text>
+
+  <!-- 左上：固定樣板 -->
+  <rect x="60" y="130" width="330" height="205" rx="14" fill="#EFF6FF" stroke="#3B82F6" stroke-width="2" />
+  <text x="225" y="164" text-anchor="middle" font-size="17" font-weight="700" fill="#1E40AF">1. 預先設計的樣板（固定結構）</text>
+  <rect x="82" y="182" width="286" height="132" rx="8" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="1.5" />
+  <text x="98" y="210" font-size="13" fill="#334155">你是一位專業的繁體中文翻譯家。</text>
+  <text x="98" y="234" font-size="13" fill="#334155">請將以下英文句子翻譯成自然中文：</text>
+  <rect x="98" y="252" width="248" height="32" rx="6" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1.5" />
+  <text x="222" y="273" text-anchor="middle" font-size="14" font-weight="700" fill="#92400E">英文句子：{english_sentence}</text>
+  <text x="98" y="304" font-size="13" fill="#334155">繁體中文翻譯：</text>
+
+  <!-- 左下：動態變數 -->
+  <rect x="60" y="365" width="330" height="145" rx="14" fill="#FFFBEB" stroke="#F59E0B" stroke-width="2" />
+  <text x="225" y="400" text-anchor="middle" font-size="17" font-weight="700" fill="#92400E">2. 動態輸入變數（每次不同）</text>
+  <rect x="82" y="420" width="286" height="66" rx="8" fill="#FFFFFF" stroke="#FDE68A" stroke-width="1.5" />
+  <text x="225" y="448" text-anchor="middle" font-size="14" font-weight="600" fill="#1E293B">english_sentence =</text>
+  <text x="225" y="472" text-anchor="middle" font-size="14" font-weight="700" fill="#B45309">"Hello, how are you?"</text>
+
+  <!-- 箭頭匯合到中間 -->
+  <path d="M 395 232 L 470 295" fill="none" stroke="#2563EB" stroke-width="2.5" marker-end="url(#arrow-blue)" />
+  <path d="M 395 438 L 470 355" fill="none" stroke="#2563EB" stroke-width="2.5" marker-end="url(#arrow-blue)" />
+
+  <!-- 中間：組合後的完整提示 -->
+  <rect x="480" y="205" width="330" height="235" rx="14" fill="#F8FAFC" stroke="#6366F1" stroke-width="2" />
+  <text x="645" y="240" text-anchor="middle" font-size="17" font-weight="700" fill="#3730A3">3. 自動填入後的完整提示</text>
+  <rect x="502" y="260" width="286" height="158" rx="8" fill="#FFFFFF" stroke="#C7D2FE" stroke-width="1.5" />
+  <text x="518" y="290" font-size="13" fill="#334155">你是一位專業的繁體中文翻譯家。</text>
+  <text x="518" y="316" font-size="13" fill="#334155">請將以下英文句子翻譯成自然中文：</text>
+  <text x="518" y="346" font-size="13" font-weight="700" fill="#B45309">英文句子：Hello, how are you?</text>
+  <text x="518" y="376" font-size="13" fill="#334155">繁體中文翻譯：</text>
+  <text x="518" y="404" font-size="12" fill="#64748B">（由 format() 或 Chain 自動組合）</text>
+
+  <!-- 箭頭：完整提示 -> 模型 -->
+  <line x1="815" y1="322" x2="882" y2="322" stroke="#059669" stroke-width="3" marker-end="url(#arrow-green)" />
+
+  <!-- 右側：模型與輸出 -->
+  <rect x="890" y="220" width="250" height="205" rx="14" fill="#ECFDF5" stroke="#10B981" stroke-width="2" />
+  <text x="1015" y="256" text-anchor="middle" font-size="17" font-weight="700" fill="#065F46">4. 大型語言模型輸出</text>
+  <rect x="912" y="276" width="206" height="60" rx="8" fill="#FFFFFF" stroke="#A7F3D0" stroke-width="1.5" />
+  <text x="1015" y="302" text-anchor="middle" font-size="14" font-weight="600" fill="#047857">LLM 推論處理</text>
+  <text x="1015" y="324" text-anchor="middle" font-size="12" fill="#475569">（Ollama / Gemini 等）</text>
+  <rect x="912" y="352" width="206" height="52" rx="8" fill="#D1FAE5" />
+  <text x="1015" y="383" text-anchor="middle" font-size="15" font-weight="700" fill="#065F46">「你好，最近好嗎？」</text>
+
+  <!-- 底部註記 -->
+  <text x="600" y="546" text-anchor="middle" font-size="14" fill="#64748B">只需修改一次樣板文字，就能套用到成千上萬筆不同的輸入資料上</text>
+</svg>

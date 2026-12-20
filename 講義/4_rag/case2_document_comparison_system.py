@@ -22,6 +22,7 @@
    Prompt: "設計清晰的比較報告格式，包含相似點、差異點、優缺點分析，以及推薦建議"
 """
 
+from operator import itemgetter
 import gradio as gr
 from dotenv import load_dotenv
 from langchain_community.document_loaders import TextLoader
@@ -30,7 +31,7 @@ from langchain_community.vectorstores import Chroma
 from langchain_community.embeddings import HuggingFaceEmbeddings
 from langchain.prompts import ChatPromptTemplate
 from langchain.schema.output_parser import StrOutputParser
-from langchain.schema.runnable import RunnableParallel, RunnablePassthrough, RunnableLambda
+from langchain.schema.runnable import RunnableParallel, RunnableLambda
 from langchain_ollama.llms import OllamaLLM
 import os
 from pathlib import Path
@@ -84,8 +85,8 @@ def load_and_split_document(filename, doc_name):
         
         # 分割文檔
         text_splitter = CharacterTextSplitter(
-            chunk_size=1000,
-            chunk_overlap=200,
+            chunk_size=500,
+            chunk_overlap=100,
             separator="\n"
         )
         docs = text_splitter.split_documents(documents)
@@ -99,10 +100,11 @@ def load_and_split_document(filename, doc_name):
 # Prompt: "為每個文檔類別建立獨立的 collection，避免檢索時的相互干擾"
 def get_or_create_vectorstore():
     """取得或建立向量資料庫"""
-    db_path = os.path.abspath("./db")
+    # 每個案例使用獨立資料夾，避免與筆記本或其他案例的資料庫混用
+    db_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "db", "case2_comparison")
     
     embeddings = HuggingFaceEmbeddings(
-        model_name='jinaai/jina-embeddings-v2-base-zh'
+        model_name='intfloat/multilingual-e5-small'
     )
     
     # 如果資料庫已存在，直接載入
@@ -218,25 +220,26 @@ def compare_documents(question, doc1_name, doc2_name, doc3_name=None, num_result
         if not retriever1 or not retriever2:
             return "❌ 檢索器建立失敗"
         
-        # 準備並行檢索
+        # 準備並行檢索：itemgetter 從輸入字典取出指定欄位，檢索器只接收問題文字
         retrieval_dict = {
-            "doc1_name": RunnablePassthrough(),
-            "doc2_name": RunnablePassthrough(),
-            "question": RunnablePassthrough(),
-            "doc1_context": retriever1 | RunnableLambda(format_docs),
-            "doc2_context": retriever2 | RunnableLambda(format_docs),
+            "doc1_name": itemgetter("doc1_name"),
+            "doc2_name": itemgetter("doc2_name"),
+            "question": itemgetter("question"),
+            "doc1_context": itemgetter("question") | retriever1 | RunnableLambda(format_docs),
+            "doc2_context": itemgetter("question") | retriever2 | RunnableLambda(format_docs),
+            "doc3_section": RunnableLambda(lambda _: ""),
         }
         
         # 處理第三個文檔（可選）
-        doc3_section = ""
         if doc3_name and doc3_name != "不選擇":
             retriever3 = create_retriever_for_doc(doc3_name, num_results)
             if retriever3:
-                retrieval_dict["doc3_name"] = RunnablePassthrough()
-                retrieval_dict["doc3_context"] = retriever3 | RunnableLambda(format_docs)
-                doc3_section = "{doc3_name} 的相關資料：\n{doc3_context}\n"
-        
-        retrieval_dict["doc3_section"] = RunnablePassthrough()
+                retrieval_dict["doc3_section"] = (
+                    itemgetter("question")
+                    | retriever3
+                    | RunnableLambda(format_docs)
+                    | RunnableLambda(lambda context: f"{doc3_name} 的相關資料：\n{context}\n")
+                )
         
         # 建立並行檢索鏈
         parallel_retrieval = RunnableParallel(retrieval_dict)
@@ -253,17 +256,13 @@ def compare_documents(question, doc1_name, doc2_name, doc3_name=None, num_result
         input_data = {
             "question": question,
             "doc1_name": doc1_name,
-            "doc2_name": doc2_name,
-            "doc3_section": doc3_section
+            "doc2_name": doc2_name
         }
-        
-        if doc3_name and doc3_name != "不選擇":
-            input_data["doc3_name"] = doc3_name
         
         result = comparison_chain.invoke(input_data)
         
         # 格式化輸出
-        output = f"""
+        output = """
 ╔══════════════════════════════════════════════════════════════════╗
 ║                    多文檔智能比較分析系統                        ║
 ╚══════════════════════════════════════════════════════════════════╝

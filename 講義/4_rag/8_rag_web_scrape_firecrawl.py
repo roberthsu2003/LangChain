@@ -36,7 +36,7 @@ def create_vector_store():
                 doc.metadata[key] = ", ".join(map(str, value))
 
     # 步驟 2：將爬取的內容分割成塊
-    text_splitter = CharacterTextSplitter(chunk_size=1000, chunk_overlap=0)
+    text_splitter = CharacterTextSplitter(chunk_size=500, chunk_overlap=0)
     split_docs = text_splitter.split_documents(docs)
 
     # 顯示分割文件的資訊
@@ -45,7 +45,7 @@ def create_vector_store():
     print(f"範例塊：\n{split_docs[0].page_content}\n")
 
     # 步驟 3：為文件塊建立嵌入
-    embeddings = HuggingFaceEmbeddings(model_name="jinaai/jina-embeddings-v2-base-zh")
+    embeddings = HuggingFaceEmbeddings(model_name="intfloat/multilingual-e5-small")
 
     # 步驟 4：使用嵌入建立並持久化向量存儲
     print(f"\n--- 正在 {persistent_directory} 中建立向量存儲 ---")
@@ -63,7 +63,7 @@ else:
         f"向量存儲 {persistent_directory} 已存在。無需初始化。")
 
 # 使用嵌入載入向量存儲
-embeddings = HuggingFaceEmbeddings(model_name="jinaai/jina-embeddings-v2-base-zh")
+embeddings = HuggingFaceEmbeddings(model_name="intfloat/multilingual-e5-small")
 db = Chroma(persist_directory=persistent_directory,
             embedding_function=embeddings)
 

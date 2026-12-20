@@ -42,7 +42,7 @@
   <rect x="620" y="170" width="225" height="108" rx="12" fill="#FFFFFF" stroke="#60A5FA" stroke-width="2" />
   <text x="732" y="206" text-anchor="middle" font-size="15" font-weight="700" fill="#1E3A8A">3. 嵌入模型（Embedding）</text>
   <text x="732" y="232" text-anchor="middle" font-size="13" fill="#475569">將文字轉換為語意向量</text>
-  <text x="732" y="254" text-anchor="middle" font-size="12" fill="#64748B">（例如 bge-m3 / jina-zh）</text>
+  <text x="732" y="254" text-anchor="middle" font-size="12" fill="#64748B">（例如 bge-m3 / e5-small）</text>
 
   <line x1="850" y1="224" x2="890" y2="224" stroke="#2563EB" stroke-width="2.5" marker-end="url(#arrow-blue)" />
 

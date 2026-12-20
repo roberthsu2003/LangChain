@@ -13,7 +13,7 @@
    Prompt: "為文檔問答系統設計文檔處理流程，包含 TextLoader 載入多個檔案、CharacterTextSplitter 分割文本、以及添加 metadata"
 
 3. 向量資料庫建立
-   Prompt: "使用 Chroma 建立向量資料庫，並使用 jina-embeddings-v2-base-zh 作為 embedding 模型，支援持久化存儲"
+   Prompt: "使用 Chroma 建立向量資料庫，並使用 multilingual-e5-small 作為 embedding 模型，支援持久化存儲"
 
 4. RAG Chain 整合
    Prompt: "建立完整的 RAG Chain，包含 retriever、prompt template、model、以及 output parser，並格式化輸出結果"
@@ -92,11 +92,12 @@ def load_documents():
 # Prompt: "比較不同的 chunk_size (500, 1000, 1500) 和 chunk_overlap (50, 100, 200) 對檢索效果的影響"
 def create_vector_store():
     """建立或載入向量資料庫"""
-    db_path = os.path.abspath("./db")
+    # 每個案例使用獨立資料夾，避免與筆記本或其他案例的資料庫混用
+    db_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "db", "case1_smart_qa")
     
     # 使用 HuggingFace 的中文 embedding 模型
     embeddings = HuggingFaceEmbeddings(
-        model_name='jinaai/jina-embeddings-v2-base-zh'
+        model_name='intfloat/multilingual-e5-small'
     )
     
     # 檢查資料庫是否已存在
@@ -115,8 +116,8 @@ def create_vector_store():
     
     # 分割文檔
     text_splitter = CharacterTextSplitter(
-        chunk_size=1000,
-        chunk_overlap=200,
+        chunk_size=500,
+        chunk_overlap=100,
         separator="\n"
     )
     docs = text_splitter.split_documents(documents)
@@ -249,7 +250,7 @@ def answer_question(question, doc_filter, num_results, search_type):
 💡 技術說明
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 ✅ 向量資料庫：Chroma
-✅ Embedding 模型：jina-embeddings-v2-base-zh
+✅ Embedding 模型：multilingual-e5-small
 ✅ LLM 模型：Llama 3.2
 ✅ 檢索策略：{search_type}
 """.format(
@@ -365,9 +366,9 @@ with gr.Blocks(title="智慧文檔問答系統") as demo:
        - 儲存所有文檔的向量表示
        - 支援高效的相似度搜尋
     
-    2. **Embedding 模型 (Jina v2 Base ZH)**
-       - 專為中文優化的嵌入模型
-       - 支援最長 8192 tokens
+    2. **Embedding 模型 (Multilingual E5 Small)**
+       - 支援中文的輕量多語言嵌入模型
+       - 上限 512 tokens，因此每段約 500 字
     
     3. **檢索策略**
        - **Similarity**: 基於餘弦相似度的檢索

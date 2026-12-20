@@ -123,11 +123,11 @@ else:
 
 ## 第 3 題：Embedding 模型選擇
 
-**問題**：對於主要處理**繁體中文**長文檔的應用，應該選擇哪個 Embedding 模型？
+**問題**：要在一般個人電腦上建立**繁體中文**手冊的問答系統，應該選擇哪個 Embedding 模型？
 
-A. `intfloat/multilingual-e5-large` (最大 512 tokens)
-B. `jinaai/jina-embeddings-v2-base-zh` (最大 8192 tokens)
-C. `openai/text-embedding-ada-002`
+A. `sentence-transformers/all-MiniLM-L6-v2`
+B. `intfloat/multilingual-e5-small`
+C. 建立資料庫與查詢時各用不同模型
 D. 任何模型都一樣
 
 <details>
@@ -136,38 +136,36 @@ D. 任何模型都一樣
 **答案：B**
 
 **解析**：
-針對繁體中文長文檔，推薦 `jina-embeddings-v2-base-zh`。
+`multilingual-e5-small` 支援中文等多種語言，體積也適合一般電腦。`all-MiniLM-L6-v2` 主要針對英文訓練，處理中文時較難找到正確段落。
 
-**兩個主流中文模型比較**：
+**以本章 8 份手冊、每段 500 字、16 個問題測試**：
 
-| 特性 | Jina v2 Base ZH | Multilingual E5 Large |
-|------|----------------|---------------------|
-| 參數量 | 161M（輕量） | 560M（較大） |
-| Embedding 維度 | 768 | 1024 |
-| **最大長度** | **8192 tokens** ⭐ | 512 tokens |
-| 語言支援 | 中英雙語優化 | 100+ 語言 |
-| 中文效能 | ✅ 優秀 | ⚠️ 良好 |
-| 推理速度 | ✅ 快 | ⚠️ 較慢 |
+| 模型 | Embedding 維度 | 最大長度 | 第一名就找對 |
+|------|------|------|------|
+| `multilingual-e5-small` | 384 | 512 tokens | 15 題 |
+| `multilingual-e5-large` | 1024 | 512 tokens | 14 題 |
+| `all-mpnet-base-v2` | 768 | 384 tokens | 9 題 |
+| `all-MiniLM-L6-v2` | 384 | 256 tokens | 7 題 |
 
-**為什麼選 Jina？**
-1. **長文本支援** - 8K tokens 可處理長文檔、技術手冊、法律文件
-2. **中文專門優化** - 專為中英混合訓練，無語言偏差
-3. **輕量高效** - 模型更小，部署成本低
-4. **適合台灣** - 處理繁體中文表現優異
+題數不多，結果僅供參考。實際專案請用自己的文件與問題測試。
+
+**使用時要注意**：
+1. **控制段落長度** - 超過 512 tokens 的文字會被截斷，中文每段建議約 500 字
+2. **前後使用同一個模型** - 不同模型的向量無法互相比較，所以 C 不正確
+3. **更換模型就要重建資料庫** - 舊向量不能沿用
 
 **使用範例**：
 ```python
 from langchain_community.embeddings import HuggingFaceEmbeddings
 
 embeddings = HuggingFaceEmbeddings(
-    model_name='jinaai/jina-embeddings-v2-base-zh'
+    model_name='intfloat/multilingual-e5-small'
 )
 ```
 
-**何時選 E5？**
-- 需要處理多種語言（不只中英）
-- 文檔都很短（< 512 tokens）
-- 需要更高維度的 embedding
+**何時考慮 `BAAI/bge-m3`？**
+- 硬體資源充足
+- 每個段落需要保留較長的內容（上限 8192 tokens）
 
 **相關章節**：4️⃣ Embedding 模型比較、向量資料庫與嵌入模型.md
 </details>

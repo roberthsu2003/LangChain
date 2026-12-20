@@ -4,32 +4,32 @@ from dotenv import load_dotenv
 from langchain.agents import AgentExecutor, create_react_agent
 from langchain.chains import create_history_aware_retriever, create_retrieval_chain
 from langchain.chains.combine_documents import create_stuff_documents_chain
+from langchain_community.embeddings import HuggingFaceEmbeddings
 from langchain_community.vectorstores import Chroma
 from langchain_core.messages import AIMessage, HumanMessage
 from langchain_core.prompts import ChatPromptTemplate, MessagesPlaceholder, PromptTemplate
 from langchain_core.tools import Tool
-from langchain_openai import ChatOpenAI, OpenAIEmbeddings
+from langchain_openai import ChatOpenAI
 
 # 從 .env 檔案載入環境變數
 load_dotenv()
 
-# 載入現有的 Chroma 向量資料庫
+# 使用第 7 章 2_rag_basics_metadata.ipynb 建立的向量資料庫
 current_dir = os.path.dirname(os.path.abspath(__file__))
 db_dir = os.path.join(current_dir, "..", "..", "4_rag", "db")
-persistent_directory = os.path.join(db_dir, "chroma_db_with_metadata")
+persistent_directory = os.path.join(db_dir, "chroma_db_with_metadata_chinese_nb")
 
 # 檢查 Chroma 向量資料庫是否已存在
-if os.path.exists(persistent_directory):
-    print("載入現有向量資料庫...")
-    db = Chroma(persist_directory=persistent_directory,
-                embedding_function=None)
-else:
+if not os.path.exists(persistent_directory):
     raise FileNotFoundError(
-        f"目錄 {persistent_directory} 不存在。請檢查路徑。"
+        f"找不到向量資料庫：{persistent_directory}\n"
+        "請先執行第 7 章 講義/4_rag/2_rag_basics_metadata.ipynb 的第 1 個程式儲存格。"
     )
 
-# 定義嵌入模型
-embeddings = OpenAIEmbeddings(model="text-embedding-3-small")
+# 定義嵌入模型（必須與建立資料庫時使用的模型相同）
+embeddings = HuggingFaceEmbeddings(
+    model_name="intfloat/multilingual-e5-small"
+)
 
 # 使用嵌入函數載入現有的向量資料庫
 db = Chroma(persist_directory=persistent_directory,
@@ -125,13 +125,23 @@ Question: {input}
 Thought:{agent_scratchpad}"""
 react_docstore_prompt = PromptTemplate.from_template(REACT_TEMPLATE)
 
+# 對話紀錄，讓檢索鏈能理解「它」、「那個」等指涉前文的問題
+chat_history = []
+
+
+def answer_question(question: str) -> str:
+    """從產品手冊與說明文件中檢索內容並回答問題。"""
+    result = rag_chain.invoke(
+        {"input": question, "chat_history": chat_history}
+    )
+    return result["answer"]
+
+
 tools = [
     Tool(
         name="Answer Question",
-        func=lambda input, **kwargs: rag_chain.invoke(
-            {"input": input, "chat_history": kwargs.get("chat_history", [])}
-        ),
-        description="當你需要回答有關上下文的問題時使用",
+        func=answer_question,
+        description="當你需要查詢產品手冊、信用卡權益、就醫指南或租屋契約等文件內容時使用，輸入應為完整的問題",
     )
 ]
 
@@ -146,13 +156,11 @@ agent_executor = AgentExecutor.from_agent_and_tools(
     agent=agent, tools=tools, handle_parsing_errors=True, verbose=True,
 )
 
-chat_history = []
 while True:
     query = input("你: ")
     if query.lower() == "exit":
         break
-    response = agent_executor.invoke(
-        {"input": query, "chat_history": chat_history})
+    response = agent_executor.invoke({"input": query})
     print(f"AI: {response['output']}")
 
     # 更新歷史

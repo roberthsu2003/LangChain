@@ -176,6 +176,7 @@
 
 - Gemini 範例使用別名 `gemini-flash-latest`，避免特定版本停用後範例失效。尚未更新的章節在修改時一併調整。
 - Ollama 範例預設使用 `llama3.2:latest`。
+- 第 7 章與第 8 章文件檢索範例的嵌入模型使用 `intfloat/multilingual-e5-small`，上限 512 tokens，中文段落約 500 字。更換模型時，建庫與查詢須一起修改並重建資料庫，再用課程手冊測試檢索結果。
 - 金鑰存放在專案根目錄的 `.env`，以 `load_dotenv()` 讀取，不可寫進程式碼、筆記本輸出或前端。`.env` 不入版控。
 - 部署時金鑰存放在雲端平台的環境變數，前端只呼叫後端，不直接呼叫模型服務。
 - LINE 使用 Messaging API，Webhook 必須驗證簽章。

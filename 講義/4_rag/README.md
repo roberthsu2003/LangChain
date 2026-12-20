@@ -100,12 +100,12 @@ from langchain_community.embeddings import HuggingFaceEmbeddings
 loader = TextLoader("books/智慧型手機使用手冊.txt")
 documents = loader.load()
 
-# 2. 分割文字：每段最多 1000 字元，段落間重疊 200 字元避免上下文斷裂
-text_splitter = CharacterTextSplitter(chunk_size=1000, chunk_overlap=200)
+# 2. 分割文字：每段最多 500 字元（避免超過嵌入模型上限），段落間重疊 100 字元避免上下文斷裂
+text_splitter = CharacterTextSplitter(chunk_size=500, chunk_overlap=100)
 docs = text_splitter.split_documents(documents)
 
 # 3. 載入支援中文的嵌入模型
-embeddings = HuggingFaceEmbeddings(model_name="jinaai/jina-embeddings-v2-base-zh")
+embeddings = HuggingFaceEmbeddings(model_name="intfloat/multilingual-e5-small")
 
 # 4. 建立或載入持久化向量資料庫
 db_path = os.path.abspath("./db/mobile")
@@ -122,6 +122,7 @@ print(results)
 #### 讀懂這段程式
 
 - **避免重複建立資料庫**：透過 `Path(db_path).exists()` 檢查本機是否已存有 Chroma 資料庫；若已存在就直接載入，省下重新計算嵌入向量的時間。
+- **段落長度**：`multilingual-e5-small` 一次最多讀取 512 tokens，超過的文字不會納入搜尋。本章手冊每段 500 字約為 280 tokens，1000 字則多半會超過上限。
 - **核心四元件**：文件載入器（`TextLoader`）→ 文字分割器（`CharacterTextSplitter`）→ 嵌入模型（`HuggingFaceEmbeddings`）→ 向量資料庫（`Chroma`）。
 
 [↑ 回到本章導覽](#第-7-章-檢索增強生成rag)
@@ -135,23 +136,22 @@ print(results)
 | 模型名稱 | 最大長度 | 參數量 | 向量維度 | 適用建議 |
 | :--- | :--- | :--- | :--- | :--- |
 | `BAAI/bge-m3` | 8192 tokens | 約 569M | 1024 | **追求最高準確度首選**：支援百種語言與長文件，支援 **稠密檢索（Dense Retrieval）** 與 **稀疏檢索（Sparse Retrieval）** |
-| `jinaai/jina-embeddings-v2-base-zh` | 8192 tokens | 約 161M | 768 | **追求速度與輕量首選**：專為中英雙語優化，體積小、推論快且支援長文件 |
-| `intfloat/multilingual-e5-large` | 512 tokens | 約 560M | 1024 | **僅限舊專案或短句**：上限僅 512 tokens，不適合長篇技術文件 |
+| `intfloat/multilingual-e5-small` | 512 tokens | 約 118M | 384 | **一般電腦首選，本課程採用**：體積小、速度快，中文每段建議約 500 字 |
+| `intfloat/multilingual-e5-large` | 512 tokens | 約 560M | 1024 | **硬體充足時可比較**：下載約 2.3 GB，本章手冊的測試結果與小型版接近 |
+
+> **曾用舊版教材執行過本章嗎？** 課程已將嵌入模型由 `jinaai/jina-embeddings-v2-base-zh` 換成 `intfloat/multilingual-e5-small`。新版套件無法直接載入舊模型，兩者的向量維度也不同，舊資料庫不能沿用。若出現 `dimension of 768, got 384` 錯誤，請刪除 `講義/4_rag/db/` 資料夾，再從 [1_rag_basics.ipynb](./1_rag_basics.ipynb) 開始重新執行。
 
 <details>
 <summary>展開查看模型實測細節與 SentenceTransformer 單獨測試程式碼</summary>
 
 - 若硬體記憶體充足且重視混合語言精準度，建議優先選用 `BAAI/bge-m3`。
-- 若希望在本機電腦快速跑通範例、減少記憶體佔用，建議選用 `jinaai/jina-embeddings-v2-base-zh`。
+- 若希望在本機電腦快速跑通範例、減少記憶體佔用，建議選用 `intfloat/multilingual-e5-small`。
 
 ```python
 from sentence_transformers import SentenceTransformer
 
-model = SentenceTransformer(
-    "jinaai/jina-embeddings-v2-base-zh",
-    trust_remote_code=True,
-)
-model.max_seq_length = 8192
+model = SentenceTransformer("intfloat/multilingual-e5-small")
+print(model.max_seq_length)  # 512，超過的文字會被截斷
 embeddings = model.encode(["這是一段繁體中文測試", "This is an English test"])
 ```
 
